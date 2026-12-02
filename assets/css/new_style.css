@@ -7876,6 +7876,10 @@
     padding: 42px 0 62px;
 }
 
+.care-products-page .care-compact-hero .search-box::after {
+    content: none;
+}
+
 @media (max-width: 768px) {
     .care-products-page .care-compact-hero {
         padding: 32px 15px 68px;

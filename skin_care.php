@@ -1,7 +1,13 @@
 <?php include 'navbar.php'; ?>
 
+<style>
+    .skin-care-hero .search-box::after {
+        content: none;
+    }
+</style>
+
 <main class="skinthesis-page care-products-page">
-    <section class="index_straight-up_section skinthesis-hero">
+    <section class="index_straight-up_section skinthesis-hero skin-care-hero">
         <div class="container">
             <h5 class="text-uppercase ls-2 text-white">/Skin Care/</h5>
             <h2 class="fw-bold mb-4">Beautiful skin begins with the right care.</h2>

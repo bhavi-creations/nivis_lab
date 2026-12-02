@@ -13,48 +13,40 @@
     <h1 class="text-center">Refund Policy</h1>
     <div class="container">
         <h4>Wrong Item Delivered</h4>
-        <p><strong>Step 1</strong> - Raise a replacement request within 3 days from the date of delivery at Email - https://nivislabs.in/ or on this with the pictures of the wrong item delivered and your order ID.</p>
+        <p><strong>Step 1.</strong> Email <a href="mailto:contact@nivislabs.in">contact@nivislabs.in</a> within 3 days of delivery to request a replacement. Include your order ID and photos of the item you received.</p>
+        <p><strong>Step 2.</strong> Please allow 48 working hours for us to review your request.</p>
+        <p><strong>Step 3.</strong> After reviewing your request, we will arrange for our courier to collect the incorrect item.</p>
+        <p><strong>Step 4.</strong> If pickup is unavailable at your address, we will help arrange an alternative.</p>
+        <p><strong>Step 5.</strong> Once the incorrect item is collected, we will ship a replacement if it is in stock. If a replacement is unavailable, we will issue a refund.</p>
 
-        <p><strong>Step 2</strong> - Allow us 48 working hours to review your replacement request.</p>
-        <p><strong>Step 3</strong> - On reviewing your replacement request, we will send our courier partner to collect the wrong product delivered to you.</p>
-        <p><strong>Step 4</strong> - In case our reverse pick up service is not available at your location, we will assist you with an alternative option.</p>
-        <p><strong>Step 5</strong> - As soon as the wrong product is picked up from your location, we will ship your replacement product (depending on the stock availability or else we will refund).</p>
-        <p><strong></strong></p>
+        <h4>Damaged Item Delivered</h4>
+        <p><strong>Step 1.</strong> Email <a href="mailto:contact@nivislabs.in">contact@nivislabs.in</a> within 3 days of delivery to request a replacement. Include your order ID and photos showing the damage.</p>
+        <p><strong>Step 2.</strong> Please allow 48 working hours for us to review your request.</p>
+        <p><strong>Step 3.</strong> After reviewing your request, we will arrange for our courier to collect the damaged item.</p>
+        <p><strong>Step 4.</strong> If pickup is unavailable at your address, we will help arrange an alternative.</p>
+        <p><strong>Step 5.</strong> Once the damaged item is collected, we will ship a replacement if it is in stock. If a replacement is unavailable, we will issue a refund.</p>
 
-
-
-        <h4>Item Damaged</h4>
-
-        <p><strong>Step 1</strong> - Raise a replacement request within 3 days from the date of delivery at https://nivislabs.in/ or on this link: https://nivislabs.in/ with the pictures of the wrong item delivered and your order ID.</p>
-        <p><strong>Step 2</strong> - Allow us 48 working hours to review your replacement request.</p>
-        <p><strong>Step 3</strong> - On reviewing your replacement request, we will send our courier partner to collect the damaged product delivered to you.</p>
-        <p><strong>Step 4</strong> - In case our reverse pick up service is not available at your location, we will assist you with an alternative option.</p>
-        <p><strong>Step 5</strong> - As soon as the damaged product is picked up from your location, we will ship your replacement product (depending on the stock availability or else we will refund).</p>
-
-
-        <p>We will not be able to return/replace your products in the following cases</p>
-
+        <p>We cannot accept a return or replacement request in any of the following cases.</p>
         <ul>
-            <li> Opened/ used/ altered products</li>
-            <li>Original packaging (mono cartons, labels, etc) missing</li>
-            <li> The return/ replacement request is generated after 3 days from the date of delivery</li>
+            <li>The product has been opened, used or altered.</li>
+            <li>Any original packaging, such as the carton or labels, is missing.</li>
+            <li>You submitted the request more than 3 days after delivery.</li>
         </ul>
 
         <h4>Order Cancellation</h4>
-        <p>We allow order cancellation before your order is processed. Once the order has been processed we can not cancel the order</p>
-        <h4>Shipping charges on a purchase?</h4>
-        <p>We offer FREE Shipping on all orders above a minimum order amount, which is notified from time to time. We also offer Cash-On-Delivery. You should consider the shipping rates shown at the time of check-out to be final.</p>
+        <p>You can cancel your order before we process it. Once we have processed your order, it can no longer be cancelled.</p>
+
+        <h4>Shipping Charges</h4>
+        <p>Orders above the published minimum order amount qualify for free shipping. We also offer cash on delivery. The shipping charge shown at checkout is final.</p>
 
         <h4>Pricing Information</h4>
-        <p>While we make every effort to ensure the accuracy of product and pricing information, occasional pricing or typographical errors may occur. Please note that the price of a product cannot be confirmed until your order is placed.</p>
+        <p>We make every effort to keep product information and prices accurate. Errors may still occur. We can confirm the price only after you place your order.</p>
 
-        <p>If a product is listed with an incorrect price or incorrect information due to a pricing or product information error, we reserve the right, at our discretion, to decline or cancel any orders for that product, unless the product has already been shipped.</p>
-        <p>If an item is mispriced, we may, at our discretion, contact you for guidance or cancel your order, informing you of the cancellation. Until the product you've ordered is dispatched, your offer will not be considered accepted, and we may adjust the product's price and contact you for further instructions using the email address or contact number you provided during registration, or we may cancel the order and notify you accordingly.</p>
+        <p>We may decline or cancel an order for a product listed with an incorrect price or incorrect information before it ships. If the price is incorrect, we may use the email address or phone number you provided during registration to ask whether you want to proceed at the corrected price. If we cancel your order because of a pricing error, we will notify you.</p>
 
-        <p>If we accept your order, the payment will be charged to your credit or debit card and confirmed to you via email or the provided contact number. Payment processing may occur prior to product dispatch. Should we need to cancel your order after processing payment, the amount will be refunded to your credit or debit card.</p>
-        <p>We aim to provide you with the best value, but please be aware that prices and availability may change without notice. Our promotional offers and discounts are not applicable site-wide and are limited to specific categories. Additionally, coupon codes may not apply to certain categories and specific products.</p>
+        <p>We accept your order when we dispatch the product. If you pay by credit or debit card, we may charge your card before dispatch and confirm the payment by email or phone. If we cancel your order after charging your card, we will refund the amount to the same card.</p>
 
-
+        <p>Prices and availability may change without notice. Promotional offers and discounts apply only to selected categories. Some categories and products may be excluded from coupon offers.</p>
     </div>
 </section>
 
