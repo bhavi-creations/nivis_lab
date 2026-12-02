@@ -43,7 +43,7 @@
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-    <link rel="stylesheet" href="./assets/css/style.css?v=27">
+    <link rel="stylesheet" href="./assets/css/style.css?v=28">
     <?php if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'index.php'): ?>
     <!-- Slick and Swiper carousels are only used on the home page. -->
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" />
@@ -1086,67 +1086,96 @@
     <script src="./assets/js/search-suggestions.js?v=9"></script>
 
 
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const track = document.getElementById('newMarqueeTrack');
-            if (!track) return;
+  
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const track = document.getElementById('newMarqueeTrack');
+        if (!track) return;
 
-            const offer = {
-                text: 'GET 10% OFF',
-                code: 'BYEONE'
-            };
-            const copyStatus = document.getElementById('newMarqueeCopyStatus');
+        const offer = {
+            text: 'GET 10% OFF ON ALL ORDERS',
+            code: 'YEAREND26',
+            shipping: 'FREE SHIPPING ON ORDERS ABOVE ₹500'
+        };
 
-            track.innerHTML = Array.from({ length: 16 }, (_, index) => `
+        const copyStatus = document.getElementById('newMarqueeCopyStatus');
+
+        track.innerHTML = Array.from({ length: 16 }, (_, index) => `
             <div class="new-marquee-item">
                 <span class="new-marquee-separator">✦</span>
+
                 <span>${offer.text}</span>
+
                 <span class="new-marquee-coupon">
-                    USE COUPON CODE:
-                    <button type="button" class="new-marquee-copy" tabindex="${index === 0 ? 0 : -1}" aria-label="Copy coupon code ${offer.code}">${offer.code}</button>
+                    USE CODE:
+                    <button 
+                        type="button" 
+                        class="new-marquee-copy" 
+                        tabindex="${index === 0 ? 0 : -1}" 
+                        aria-label="Copy coupon code ${offer.code}">
+                        ${offer.code}
+                    </button>
                 </span>
+
                 <span class="new-marquee-separator">✦</span>
+
+                <span>${offer.shipping}</span>
             </div>
         `).join('');
 
-            async function copyOfferCode() {
-                try {
-                    if (navigator.clipboard?.writeText) {
-                        await navigator.clipboard.writeText(offer.code);
-                        return true;
-                    }
-                } catch {
-                    // Continue with the copy fallback for browsers that block clipboard access.
+        async function copyOfferCode() {
+            try {
+                if (navigator.clipboard?.writeText) {
+                    await navigator.clipboard.writeText(offer.code);
+                    return true;
                 }
-
-                const field = document.createElement('textarea');
-                field.value = offer.code;
-                field.readOnly = true;
-                field.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
-                const activeElement = document.activeElement;
-                document.body.append(field);
-                field.select();
-                field.setSelectionRange(0, field.value.length);
-                try {
-                    return document.execCommand('copy');
-                } catch {
-                    return false;
-                } finally {
-                    field.remove();
-                    activeElement?.focus({ preventScroll: true });
-                }
+            } catch {
+                // Continue with clipboard fallback.
             }
 
-            track.addEventListener('click', async event => {
-                const button = event.target.closest('.new-marquee-copy');
-                if (!button) return;
-                const copied = await copyOfferCode();
-                copyStatus.textContent = copied ? `Coupon code ${offer.code} copied.` : `Could not copy. Use code ${offer.code}.`;
-                button.textContent = copied ? 'Copied!' : 'Copy failed';
-                window.setTimeout(() => { button.textContent = offer.code; }, 1600);
-            });
+            const field = document.createElement('textarea');
+            field.value = offer.code;
+            field.readOnly = true;
+            field.style.cssText = 
+                'position:fixed;opacity:0;pointer-events:none';
+
+            const activeElement = document.activeElement;
+
+            document.body.append(field);
+            field.select();
+            field.setSelectionRange(0, field.value.length);
+
+            try {
+                return document.execCommand('copy');
+            } catch {
+                return false;
+            } finally {
+                field.remove();
+                activeElement?.focus({ preventScroll: true });
+            }
+        }
+
+        track.addEventListener('click', async event => {
+            const button = event.target.closest('.new-marquee-copy');
+            if (!button) return;
+
+            const copied = await copyOfferCode();
+
+            if (copyStatus) {
+                copyStatus.textContent = copied
+                    ? `Coupon code ${offer.code} copied.`
+                    : `Could not copy. Use code ${offer.code}.`;
+            }
+
+            button.textContent = copied ? 'Copied!' : 'Copy failed';
+
+            window.setTimeout(() => {
+                button.textContent = offer.code;
+            }, 1600);
         });
-    </script>
+    });
+</script>
+
 
 
     <script>

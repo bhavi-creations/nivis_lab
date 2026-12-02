@@ -618,15 +618,28 @@ if ($shippingMethodResult['http_code'] < 200 || $shippingMethodResult['http_code
     ], 500);
 }
 
+$shippingQuote = [
+    'name' => (string) ($shippingMethod['name'] ?? $shippingMethod['code']),
+    'amount' => (float) ($shippingMethod['cost']['value'] ?? 0),
+    'currency' => (string) ($shippingMethod['cost']['currency'] ?? RAZORPAY_CURRENCY)
+];
+if ($shippingQuote['amount'] === 0.0 && is_numeric($shippingMethod['cost']['value'] ?? null)) {
+    $paidMethods = array_filter($shippingMethods, static function (array $method): bool {
+        $cost = filter_var($method['cost']['value'] ?? null, FILTER_VALIDATE_FLOAT);
+        return $cost > 0;
+    });
+    $standardMethod = pickShippingMethod($paidMethods);
+    $regularAmount = $standardMethod['cost']['value'] ?? NIVIS_STANDARD_SHIPPING_AMOUNT;
+    if ($regularAmount !== null) {
+        $shippingQuote['regular_amount'] = (float) $regularAmount;
+    }
+}
+
 if ($action === 'calculate_shipping') {
     jsonResponse([
         'success' => true,
         'cart_id' => $cartId,
-        'shipping' => [
-            'name' => (string) ($shippingMethod['name'] ?? $shippingMethod['code']),
-            'amount' => (float) ($shippingMethod['cost']['value'] ?? 0),
-            'currency' => (string) ($shippingMethod['cost']['currency'] ?? RAZORPAY_CURRENCY)
-        ]
+        'shipping' => $shippingQuote
     ]);
 }
 
@@ -663,11 +676,7 @@ if ($paymentMethodCode === 'cod') {
         'order_id' => $evershopOrderId,
         'order_number' => $evershopOrder['order_number'] ?? null,
         'cart_id' => $cartId,
-        'shipping' => [
-            'name' => (string) ($shippingMethod['name'] ?? $shippingMethod['code']),
-            'amount' => (float) ($shippingMethod['cost']['value'] ?? 0),
-            'currency' => (string) ($shippingMethod['cost']['currency'] ?? RAZORPAY_CURRENCY)
-        ]
+        'shipping' => $shippingQuote
     ]);
 }
 
@@ -714,11 +723,7 @@ jsonResponse([
         'status' => $razorpayData['status'] ?? null
     ],
     'company' => RAZORPAY_COMPANY_NAME,
-    'shipping' => [
-        'name' => (string) ($shippingMethod['name'] ?? $shippingMethod['code']),
-        'amount' => (float) ($shippingMethod['cost']['value'] ?? 0),
-        'currency' => (string) ($shippingMethod['cost']['currency'] ?? RAZORPAY_CURRENCY)
-    ],
+    'shipping' => $shippingQuote,
     'shipping_warning' => $shippingWarning
 ]);
 ?>

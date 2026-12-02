@@ -173,6 +173,7 @@ include 'navbar.php';
 (() => {
     const draftKey = 'nivis_checkout_details';
     const freeShippingThreshold = 500;
+    const standardShippingAmount = <?= json_encode(NIVIS_STANDARD_SHIPPING_AMOUNT) ?>;
     const form = document.getElementById('checkoutForm');
     const layout = document.getElementById('checkoutLayout');
     const emptyState = document.getElementById('checkoutEmptyState');
@@ -253,15 +254,22 @@ include 'navbar.php';
         return amount === 0 ? '₹0.00' : formatPrice(amount);
     }
 
-    function renderShippingAmount(amount, name = '') {
-        shippingEl.textContent = amount === null ? 'Calculated at confirmation' : formatShipping(amount);
-        shippingEl.title = name;
+    function renderShippingAmount(element, amount, regularAmount = null, name = '') {
+        element.textContent = amount === null ? 'Calculated at confirmation' : formatShipping(amount);
+        element.title = name;
+        if (amount === 0 && Number.isFinite(regularAmount) && regularAmount > 0) {
+            const regular = document.createElement('s');
+            regular.className = 'small text-muted me-2';
+            regular.textContent = window.NivisPricing.format(regularAmount);
+            regular.setAttribute('aria-label', `Regular shipping ${regular.textContent}`);
+            element.prepend(regular);
+        }
     }
 
     function renderEstimatedShipping(cart) {
         if (quotedShipping) return;
         const subtotal = cartPricing?.subTotal?.value ?? window.NivisCart?.listTotal?.(cart.items) ?? cart.total;
-        renderShippingAmount(Number(subtotal) > freeShippingThreshold ? 0 : null);
+        renderShippingAmount(shippingEl, Number(subtotal) > freeShippingThreshold ? 0 : null, standardShippingAmount);
     }
 
     function getCart() {
@@ -434,7 +442,7 @@ include 'navbar.php';
         shippingConfirmSubtotalEl.textContent = priceText(summary?.subTotal, cart.total);
         shippingConfirmDiscountRowEl.classList.toggle('d-none', discount <= 0);
         shippingConfirmDiscountEl.textContent = `−${formatPrice(discount)}`;
-        shippingConfirmAmountEl.textContent = formatShipping(shippingAmount);
+        renderShippingAmount(shippingConfirmAmountEl, shippingAmount, quotedShipping?.regular_amount);
         shippingConfirmTotalEl.textContent = priceText(summary?.grandTotal, Math.max(0, subtotal - discount + shippingAmount));
     }
 
@@ -567,7 +575,7 @@ include 'navbar.php';
                     throw new Error('Shipping was calculated, but the amount was missing. Please try again.');
                 }
                 quotedShipping = orderResult.shipping;
-                renderShippingAmount(shippingAmount, quotedShipping.name);
+                renderShippingAmount(shippingEl, shippingAmount, quotedShipping.regular_amount, quotedShipping.name);
                 let summary = null;
                 try {
                     const pricingResult = await sendCouponAction('cart_summary');
@@ -607,7 +615,7 @@ include 'navbar.php';
             const shippingAmount = Number(orderResult.shipping?.amount ?? NaN);
             const payableAmount = Number(orderResult.gateway.amount) / 100;
             if (Number.isFinite(shippingAmount) && shippingEl) {
-                renderShippingAmount(shippingAmount, orderResult.shipping.name);
+                renderShippingAmount(shippingEl, shippingAmount, orderResult.shipping.regular_amount, orderResult.shipping.name);
             }
             if (Number.isFinite(payableAmount) && payableAmount > 0) {
                 totalEl.textContent = formatPrice(payableAmount);
