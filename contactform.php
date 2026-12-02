@@ -2,6 +2,12 @@
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST'
+    && (($_POST['form_type'] ?? '') === 'contact' || array_key_exists('message', $_POST))) {
+    require __DIR__ . '/contact-process.php';
+    exit;
+}
+
 require 'vendor/autoload.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -28,8 +34,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $mail->isSMTP();
         $mail->Host       = 'smtp.gmail.com';
         $mail->SMTPAuth   = true;
-        $mail->Username   = '@gmail.com';
-        $mail->Password   = 'yimoqjwaksrpchky'; // App Password
+        $mail->Username   = 'nivislabsinternational@gmail.com';
+        $contactMail = is_file(__DIR__ . '/contact_mail.local.php') ? (require __DIR__ . '/contact_mail.local.php') : [];
+
+        $mail->Password = str_replace(' ', '', getenv('NIVIS_CONTACT_SMTP_PASS') ?: ($contactMail['pass'] ?? '')); // App Password
         $mail->SMTPSecure = 'tls';
         $mail->Port       = 587;
 
@@ -43,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         // Recipients
         $mail->setFrom('@com', 'Nivis Labs');
-        $mail->addAddress('@gmail.com', 'Nivis Labs');
+        $mail->addAddress('nivislabsinternational@gmail.com', 'Nivis Labs');
 
         // Email content
         $mail->isHTML(true);

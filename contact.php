@@ -424,7 +424,8 @@ Vishakahapatnam -530045.
                         <p class="alert alert-warning" role="alert">We couldn't send your message. Please try again or email us at <a href="mailto:contact@nivislabs.in">contact@nivislabs.in</a>.</p>
                     <?php endif; ?>
 
-                    <form action="contact-process.php" method="post">
+                    <form action="contactform.php" method="post">
+                        <input type="hidden" name="form_type" value="contact">
 
                         <div class="mb-3">
                             <label class="contact-label">
