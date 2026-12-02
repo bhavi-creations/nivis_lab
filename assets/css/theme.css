@@ -1524,17 +1524,25 @@ body.nivis-theme {
     color: var(--nivis-muted) !important;
 }
 
+.nivis-theme .products-grid .product-info .product-price {
+    margin: 0 0 16px;
+    font-size: clamp(16px, 1.15vw, 18px);
+    font-weight: 500;
+    line-height: 1.4;
+}
+
 .nivis-theme #productsGrid .product-card .btn-cart {
-    border: 1px solid rgba(237, 197, 142, .78) !important;
+    border: 1px solid var(--nivis-primary) !important;
     border-radius: 10px !important;
-    background: linear-gradient(105deg, #f4dbb6, #d99f59) !important;
-    color: #06243a !important;
+    background: var(--nivis-primary) !important;
+    color: #ffffff !important;
+    letter-spacing: normal;
     box-shadow: none !important;
 }
 
 .nivis-theme #productsGrid .product-card .btn-cart:hover {
-    background: #0f172a !important;
-    color: #ffffff !important;
+    border-color: var(--nivis-dark) !important;
+    background: var(--nivis-dark) !important;
 }
 
 /* Move the navbar search icon to the top and reveal its search field beneath it. */

@@ -7835,7 +7835,6 @@
 
 .products-grid .product-coming-soon-card {
     display: grid;
-    min-height: 400px;
     padding: 24px;
     place-items: center;
     border: 1px dashed rgba(162, 215, 239, .3);

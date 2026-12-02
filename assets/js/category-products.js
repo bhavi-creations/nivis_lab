@@ -398,7 +398,6 @@
         style.textContent = `
             .product-card { isolation: isolate; }
             .product-card a { color: inherit; text-decoration: none; }
-            .product-card .product-info { min-height: 145px; }
             .product-img-wrap img {
                 background: #f6f6f6;
             }
@@ -406,7 +405,7 @@
                 position: absolute;
                 left: 10px;
                 right: 10px;
-                bottom: 54px;
+                bottom: 10px;
                 z-index: 4;
                 padding: 12px;
                 border: 1px solid rgba(10, 43, 74, .12);
@@ -461,16 +460,6 @@
                 font-weight: 600;
                 line-height: 1.4;
             }
-            .product-hover-popover__meta > .nivis-product-price {
-                flex: 0 0 100%;
-                justify-content: flex-start;
-                min-height: 0;
-                padding: 3px 0 0;
-                background: transparent;
-                color: #075563;
-                font-size: 13px;
-                font-weight: 700;
-            }
             .skincare-style-products-page .products-grid {
                 grid-template-columns: repeat(4, minmax(0, 1fr));
                 gap: 24px;
@@ -522,7 +511,6 @@
             }
             @media (hover: none) {
                 .product-hover-popover { display: none; }
-                .product-card .product-info { min-height: 0; }
             }
         `;
         document.head.appendChild(style);
@@ -861,6 +849,7 @@
         const detailHref = `product-detail.php?product=${encodeURIComponent(productKey)}`;
         const productSize = product.size || '';
         const priceNumber = productPriceNumber(product);
+        const priceLabel = window.NivisPricing.html(priceNumber);
 
         return `
             <div class="product-card"
@@ -878,22 +867,20 @@
                     <div class="product-img-wrap">
                         <img class="img-primary" src="${escapeHtml(primaryImage)}" alt="${escapeHtml(product.name)}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackImage}';" />
                         <img class="img-secondary" src="${escapeHtml(secondaryImage)}" alt="${escapeHtml(product.name)} alternate view" loading="lazy" onerror="this.onerror=null;this.src=this.closest('.product-img-wrap').querySelector('.img-primary').src;" />
+                        <div class="product-hover-popover">
+                            <div class="product-hover-popover__title">${escapeHtml(product.name)}</div>
+                            <p class="product-hover-popover__text">${escapeHtml(popupText)}</p>
+                            <div class="product-hover-popover__meta">
+                                <span>${escapeHtml(product.type || 'Product')}</span>
+                                ${productSize ? `<span>${escapeHtml(productSize)}</span>` : ''}
+                            </div>
+                        </div>
                     </div>
 
                     <div class="product-info">
                         <div class="product-name">${escapeHtml(product.name)}${productSize ? ` <span class="spotlight-product-size">${escapeHtml(productSize)}</span>` : ''}</div>
                         <div class="product-sub">${escapeHtml(product.subtitle || product.concern || 'Skincare')}</div>
-                       
-                    </div>
-
-                    <div class="product-hover-popover">
-                        <div class="product-hover-popover__title">${escapeHtml(product.name)}</div>
-                        <p class="product-hover-popover__text">${escapeHtml(popupText)}</p>
-                        <div class="product-hover-popover__meta">
-                            <span>${escapeHtml(product.type || 'Product')}</span>
-                            ${product.size ? `<span>${escapeHtml(product.size)}</span>` : ''}
-                            <span class="nivis-product-price">${window.NivisPricing.html(priceNumber)}</span>
-                        </div>
+                        ${priceLabel ? `<div class="product-price">${priceLabel}</div>` : ''}
                     </div>
                 </a>
 
