@@ -31,13 +31,17 @@ try {
     [, $html]=account_request('login.php?mode=login'); expect_account(strpos($html,'session expired')!==false,'CSRF protected');
     $phone = '+919876543210';
     $registrationChallenge = request_account_otp($csrf, $phone, 'registration');
-    [$status] = account_request('check_login.php', [
+    [$status, , $response] = account_request('check_login.php', [
         'csrf'=>$csrf,'mode'=>'signup','phone'=>$phone,'otp_code'=>'012345','challenge_id'=>$registrationChallenge,
         'name'=>'Backend Customer','email'=>'backend-test@example.invalid','address'=>'Backend address',
         'country'=>'IN','province'=>'IN-AP','postcode'=>'533101'
     ]);
-    [, $html] = account_request('login.php');
-    expect_account($status === 302 && strpos($html, 'Your account is ready.') !== false, 'Signup verifies the WhatsApp code and creates an account');
+    expect_account($status === 303 && str_contains($response, 'Location: index.php#accountDrawer'), 'Signup redirects directly to the dashboard');
+    [, $json] = account_request('account_dashboard.php?view=summary');
+    $summary = json_decode($json, true);
+    expect_account(($summary['customer']['name'] ?? '') === 'Backend Customer'
+        && ($summary['customer']['phone'] ?? '') === $phone
+        && str_contains($summary['notice'] ?? '', 'Your account is ready.'), 'Signup dashboard immediately has the verified customer details');
     account_request('logout.php');
 
     [, $html] = account_request('login.php?mode=login');
@@ -56,7 +60,12 @@ try {
     expect_account(strpos($html, 'Use the latest WhatsApp code') !== false
         && strpos($html, 'name="challenge_id" value="' . $latestChallenge . '"') !== false, 'Resending keeps the latest challenge after a stale submission');
     $login['challenge_id'] = $latestChallenge;
-    account_request('check_login.php', $login + ['otp_code'=>'654322']);
+    [$status, , $response] = account_request('check_login.php', $login + ['otp_code'=>'654322']);
+    expect_account($status === 303 && str_contains($response, 'Location: index.php#accountDrawer'), 'Login redirects directly to the dashboard');
+    [, $json] = account_request('account_dashboard.php?view=summary');
+    $summary = json_decode($json, true);
+    expect_account(($summary['customer']['email'] ?? '') === 'backend-test@example.invalid'
+        && ($summary['customer']['phone'] ?? '') === $phone, 'Login dashboard immediately has the verified customer details');
     [, $json]=account_request('account_dashboard.php'); $data=json_decode($json,true);
     expect_account(($data['customer']['name']??'')==='Backend Customer','Dashboard uses backend profile');
     expect_account(($data['orders'][0]['order_id']??'')==='BACKEND-001' && $data['orders'][0]['items'][0]['quantity']===2,'Dashboard uses backend orders and quantities');

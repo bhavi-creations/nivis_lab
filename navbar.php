@@ -75,6 +75,28 @@
             border-color: #075563 !important;
             color: #ffffff !important;
         }
+
+        .new-marquee-section:hover .new-marquee-track,
+        .new-marquee-section:focus-within .new-marquee-track {
+            animation-play-state: paused;
+        }
+
+        .new-marquee-section .new-marquee-copy {
+            background: transparent !important;
+            color: inherit !important;
+            border: 0;
+            padding: 2px 4px;
+            font: inherit !important;
+            letter-spacing: inherit;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            cursor: pointer;
+        }
+
+        .new-marquee-section .new-marquee-copy:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: 1px;
+        }
     </style>
 
 
@@ -192,6 +214,7 @@
 
             </div>
         </div>
+        <span class="visually-hidden" id="newMarqueeCopyStatus" role="status"></span>
     </section>
 
 
@@ -1068,25 +1091,60 @@
             const track = document.getElementById('newMarqueeTrack');
             if (!track) return;
 
-            const offers = [{
+            const offer = {
                 text: 'GET 10% OFF',
-                coupon: 'USE COUPON CODE: BYEONE'
-            }];
+                code: 'BYEONE'
+            };
+            const copyStatus = document.getElementById('newMarqueeCopyStatus');
 
-            const items = Array.from({
-                length: 16
-            }, () => offers).flat();
-
-            track.innerHTML = items.map(offer => `
+            track.innerHTML = Array.from({ length: 16 }, (_, index) => `
             <div class="new-marquee-item">
                 <span class="new-marquee-separator">✦</span>
                 <span>${offer.text}</span>
                 <span class="new-marquee-coupon">
-                    ${offer.coupon}
+                    USE COUPON CODE:
+                    <button type="button" class="new-marquee-copy" tabindex="${index === 0 ? 0 : -1}" aria-label="Copy coupon code ${offer.code}">${offer.code}</button>
                 </span>
                 <span class="new-marquee-separator">✦</span>
             </div>
         `).join('');
+
+            async function copyOfferCode() {
+                try {
+                    if (navigator.clipboard?.writeText) {
+                        await navigator.clipboard.writeText(offer.code);
+                        return true;
+                    }
+                } catch {
+                    // Continue with the copy fallback for browsers that block clipboard access.
+                }
+
+                const field = document.createElement('textarea');
+                field.value = offer.code;
+                field.readOnly = true;
+                field.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
+                const activeElement = document.activeElement;
+                document.body.append(field);
+                field.select();
+                field.setSelectionRange(0, field.value.length);
+                try {
+                    return document.execCommand('copy');
+                } catch {
+                    return false;
+                } finally {
+                    field.remove();
+                    activeElement?.focus({ preventScroll: true });
+                }
+            }
+
+            track.addEventListener('click', async event => {
+                const button = event.target.closest('.new-marquee-copy');
+                if (!button) return;
+                const copied = await copyOfferCode();
+                copyStatus.textContent = copied ? `Coupon code ${offer.code} copied.` : `Could not copy. Use code ${offer.code}.`;
+                button.textContent = copied ? 'Copied!' : 'Copy failed';
+                window.setTimeout(() => { button.textContent = offer.code; }, 1600);
+            });
         });
     </script>
 

@@ -177,6 +177,12 @@ cd C:\xampp\htdocs\nivis_lab
 composer install --no-interaction
 ```
 
+### Contact form email on the live host
+
+Set `NIVIS_CONTACT_SMTP_USER` and `NIVIS_CONTACT_SMTP_PASS` in the hosting environment. Set `NIVIS_CONTACT_TO` to the inbox that should receive enquiries. The default SMTP endpoint is `smtp.gmail.com` on port `587`. Use `NIVIS_CONTACT_SMTP_HOST` and `NIVIS_CONTACT_SMTP_PORT` to use a different endpoint. Port `465` uses implicit TLS.
+
+The form also supports the private `contact_mail.local.php` settings and an existing shared sender configured through `NIVIS_SMTP_USER` and `NIVIS_SMTP_PASS`. Check the host's PHP error log for `Contact form SMTP` entries when diagnosing a delivery failure.
+
 ---
 
 ## 🎯 Next Steps

@@ -14,197 +14,197 @@
    <div class="container">
     <!-- <h1>Privacy Policy</h1> -->
 <p>Last updated: <time datetime="2026-12-02">2 December 2026</time></p>
-<p>This Privacy Policy describes Our policies and procedures on the collection, use and disclosure of Your information when You use the Service and tells You about Your privacy rights and how the law protects You.</p>
-<p>We use Your Personal Data to provide and improve the Service. We collect, use, and disclose Your information as described in this Privacy Policy and, where required by applicable law, only where We have a valid legal basis to do so, including Your consent (where consent is required). This Privacy Policy has been created with the help of the <a href="https://www.termsfeed.com/privacy-policy-generator/" target="_blank">Privacy Policy Generator</a>.</p>
+<p>This Privacy Policy explains how Nivis Labs International collects, uses and discloses your information when you use our website. It also explains your privacy rights and how the law protects you.</p>
+<p>We use your personal data to provide and improve our service. We collect, use and disclose information as described in this policy. Where the law requires a valid legal basis, we process your information only when we have one, including your consent where required. We prepared this policy with the help of the <a href="https://www.termsfeed.com/privacy-policy-generator/" target="_blank">Privacy Policy Generator</a>.</p>
 <h2 id="contents">Contents</h2><ul class="toc-list"><li><a href="#interpretation-and-definitions">1. Interpretation and Definitions</a></li><li><a href="#collecting-and-using-your-personal-information">2. Collecting and Using Your Personal Information</a><ul class="toc-list"><li><a href="#types-of-data-collected">2.1 Types of Data Collected</a><ul class="toc-list"><li><a href="#personal-data">2.1.1 Personal Data</a></li><li><a href="#usage-data">2.1.2 Usage Data</a></li><li><a href="#tracking-technologies-and-cookies">2.1.3 Tracking Technologies and Cookies</a></li></ul></li><li><a href="#use-of-your-personal-data">2.2 Use of Your Personal Data</a></li><li><a href="#retention-of-your-personal-data">2.3 Retention of Your Personal Data</a></li><li><a href="#transfer-of-your-personal-data">2.4 Transfer of Your Personal Data</a></li><li><a href="#delete-your-personal-data">2.5 Delete Your Personal Data</a></li><li><a href="#disclosure-of-your-personal-data">2.6 Disclosure of Your Personal Data</a><ul class="toc-list"><li><a href="#business-transactions">2.6.1 Business Transactions</a></li><li><a href="#law-enforcement">2.6.2 Law Enforcement</a></li><li><a href="#other-legal-requirements">2.6.3 Other Legal Requirements</a></li></ul></li><li><a href="#security-of-your-personal-data">2.7 Security of Your Personal Data</a></li></ul></li><li><a href="#do-not-track-policy-as-required-by-california-online-privacy-protection-act-caloppa">3. "Do Not Track" Policy as Required by California Online Privacy Protection Act (CalOPPA)</a></li><li><a href="#children-s-and-minors-privacy">4. Children's and Minors' Privacy</a></li><li><a href="#links-to-other-websites">5. Links to Other Websites</a></li><li><a href="#changes-to-this-privacy-policy">6. Changes to this Privacy Policy</a></li><li><a href="#contact-us">7. Contact Us</a></li></ul>
 <h2 id="interpretation-and-definitions">1. Interpretation and Definitions<a class="heading-anchor" href="#interpretation-and-definitions" aria-label="Link to this section">#</a></h2>
 <h3>Interpretation</h3>
-<p>The words whose initial letters are capitalised have meanings defined under the following conditions. The following definitions shall have the same meaning regardless of whether they appear in singular or in plural.</p>
+<p>The definitions below apply to both the singular and plural forms of each term.</p>
 <h3>Definitions</h3>
-<p>For the purposes of this Privacy Policy:</p>
+<p>These terms have the following meanings in this policy.</p>
 <ul>
 <li>
-<p><strong>Account</strong> means a unique account created for You to access Our Service or parts of Our Service.</p>
+<p><strong>Account</strong> means a unique account created for you to access all or part of the service.</p>
 </li>
 <li>
-<p><strong>Affiliate</strong> means an entity that controls, is controlled by, or is under common control with a party, where "control" means ownership of 50% or more of the shares, equity interest or other securities entitled to vote for election of directors or other managing authority.</p>
+<p><strong>Affiliate</strong> means an entity that controls, is controlled by or is under common control with a party. Control means ownership of 50% or more of the shares, equity interests or other securities that carry the right to elect directors or another managing authority.</p>
 </li>
 <li>
-<p><strong>Company</strong> (referred to as either "the Company", "We", "Us" or "Our" in this Privacy Policy) refers to nivis labs international.</p>
+<p><strong>Company</strong>, also referred to as “we”, “us” or “our”, means Nivis Labs International.</p>
 </li>
 <li>
-<p><strong>Cookies</strong> are small files that are placed on Your computer, mobile device or any other device by a website, containing the details of Your browsing history on that website, among its many uses.</p>
+<p><strong>Cookies</strong> are small files a website places on your computer, mobile device or other device. Among other uses, they can store information about your browsing activity on that website.</p>
 </li>
 <li>
-<p><strong>Country/State</strong> refers to: Andhra Pradesh, India.</p>
+<p><strong>Country/State</strong> means Andhra Pradesh, India.</p>
 </li>
 <li>
-<p><strong>Device</strong> means any device that can access the Service, such as a computer, a cell phone or a digital tablet.</p>
+<p><strong>Device</strong> means any device that can access the service, such as a computer, smartphone or tablet.</p>
 </li>
 <li>
-<p><strong>Do Not Track</strong> (DNT) is a concept that has been promoted by U.S. regulatory authorities, in particular the U.S. Federal Trade Commission (FTC), for the Internet industry to develop and implement a mechanism for allowing Internet users to control the tracking of their online activities across websites.</p>
+<p><strong>Do Not Track</strong> (DNT) refers to an initiative promoted by US regulators, particularly the Federal Trade Commission (FTC), to let internet users signal their tracking preferences across websites.</p>
 </li>
 <li>
-<p><strong>Personal Data</strong> (or "Personal Information") is any information that relates to an identified or identifiable individual.</p>
-<p>We use "Personal Data" and "Personal Information" interchangeably unless a law uses a specific term.</p>
+<p><strong>Personal Data</strong> means information relating to an identified or identifiable individual.</p>
+<p>We use “personal data” and “personal information” interchangeably unless the applicable law uses a specific term.</p>
 </li>
 <li>
-<p><strong>Service</strong> refers to the Website.</p>
+<p><strong>Service</strong> means the website.</p>
 </li>
 <li>
-<p><strong>Service Provider</strong> means any natural or legal person who processes the data on behalf of the Company. It refers to third-party companies or individuals employed by the Company to facilitate the Service, to provide the Service on behalf of the Company, to perform services related to the Service or to assist the Company in analysing how the Service is used.</p>
+<p><strong>Service Provider</strong> means a person or organisation that processes data for the company. This includes third parties that facilitate or provide the service on our behalf, perform related tasks or help us analyse how the service is used.</p>
 </li>
 <li>
-<p><strong>Usage Data</strong> refers to data collected automatically, either generated by the use of the Service or from the Service infrastructure itself (for example, the duration of a page visit).</p>
+<p><strong>Usage Data</strong> means information collected automatically when you use the service or generated by the systems that support it, such as how long you spend on a page.</p>
 </li>
 <li>
-<p><strong>User</strong> means any individual who accesses or uses the Service.</p>
+<p><strong>User</strong> means anyone who accesses or uses the service.</p>
 </li>
 <li>
-<p><strong>Website</strong> refers to nivis labs international, accessible from <a href="https://nivislabs.in/" rel="external nofollow noopener" target="_blank">https://nivislabs.in/</a>.</p>
+<p><strong>Website</strong> means the Nivis Labs International website at <a href="https://nivislabs.in/" rel="external nofollow noopener" target="_blank">https://nivislabs.in/</a>.</p>
 </li>
 <li>
-<p><strong>You</strong> means the individual accessing or using the Service, or the company, or other legal entity on behalf of which such individual is accessing or using the Service, as applicable.</p>
+<p><strong>You</strong> means the person accessing or using the service, or the company or other legal entity that person represents.</p>
 </li>
 </ul>
 <h2 id="collecting-and-using-your-personal-information">2. Collecting and Using Your Personal Information<a class="heading-anchor" href="#collecting-and-using-your-personal-information" aria-label="Link to this section">#</a></h2>
 <h3 id="types-of-data-collected">2.1 Types of Data Collected <a class="heading-anchor" href="#types-of-data-collected" aria-label="Link to this section">#</a></h3>
 <h4 id="personal-data">2.1.1 Personal Data <a class="heading-anchor" href="#personal-data" aria-label="Link to this section">#</a></h4>
-<p>While using Our Service, We may ask You to provide Us with certain personally identifiable information that can be used to contact or identify You. Personally identifiable information may include, but is not limited to:</p>
+<p>When you use the service, we may ask for information we can use to identify or contact you. This may include the following.</p>
 <ul>
 <li>Email address</li>
 <li>First name and last name</li>
 <li>Phone number</li>
 </ul>
 <h4 id="usage-data">2.1.2 Usage Data <a class="heading-anchor" href="#usage-data" aria-label="Link to this section">#</a></h4>
-<p>Usage Data is collected automatically when using the Service.</p>
-<p>Usage Data may include information such as Your Device's Internet Protocol address (e.g. IP address), browser type, browser version, the pages of Our Service that You visit, the time and date of Your visit, the time spent on those pages, unique device identifiers and other diagnostic data.</p>
-<p>When You access the Service by or through a mobile device, We may collect certain information automatically, including, but not limited to, the type of mobile device You use, Your mobile device's unique ID, the IP address of Your mobile device, Your mobile operating system, the type of mobile Internet browser You use, unique device identifiers and other diagnostic data.</p>
-<p>We may also collect information that Your browser sends whenever You visit Our Service or when You access the Service by or through a mobile device.</p>
+<p>We collect usage data automatically when you use the service.</p>
+<p>Usage data may include your IP address, browser type and version, the pages you visit, the dates and times of your visits, the time you spend on each page, unique device identifiers and other diagnostic data.</p>
+<p>When you access the service on a mobile device, we may automatically collect data such as your device type, unique device ID, IP address, operating system, browser type, unique identifiers and other diagnostic information.</p>
+<p>We may also collect information your browser sends when you visit the service, including visits from a mobile device.</p>
 <h4 id="tracking-technologies-and-cookies">2.1.3 Tracking Technologies and Cookies <a class="heading-anchor" href="#tracking-technologies-and-cookies" aria-label="Link to this section">#</a></h4>
-<p>We use tracking technologies (such as cookies) to track the activity and to improve Our Service. The technologies We use may include:</p>
+<p>We use cookies and other tracking technologies to monitor activity and improve the service. These technologies may include the following.</p>
 <ul>
-<li><strong>Cookies or Browser Cookies.</strong> A cookie is a small file placed on Your Device. You can instruct Your browser to refuse all Cookies or to indicate when a Cookie is being sent. However, if You do not accept Cookies, You may not be able to use some parts of Our Service.</li>
-<li><strong>Web Beacons.</strong> Certain sections of Our Service may contain small electronic files known as web beacons (also referred to as clear gifs, pixel tags, and single-pixel gifs) that permit the Company, for example, to count users who have visited those pages and for other related website statistics (for example, recording the popularity of a certain section and verifying system and server integrity).</li>
+<li><strong>Browser cookies.</strong> You can configure your browser to reject cookies or alert you when a website sends one. Some parts of the service may be unavailable if you reject cookies.</li>
+<li><strong>Web beacons.</strong> Some parts of the service may contain small electronic files, also called clear GIFs, pixel tags or single-pixel GIFs. We use them to count page visits, measure interest in content and check that our systems and servers operate as intended.</li>
 </ul>
-<p>Cookies can be "Persistent" or "Session" Cookies. Persistent Cookies remain on Your personal computer or mobile device when You go offline, while Session Cookies are deleted as soon as You close Your web browser.</p>
-<p>Where required by law, We use non-essential cookies (that is, Cookies other than the Necessary / Essential Cookies described below) only with Your consent. You can withdraw or change Your consent at any time using Our cookie preferences tool (if available) or through Your browser/device settings. Withdrawing consent does not affect the lawfulness of processing based on consent before its withdrawal.</p>
-<p>We use both Session and Persistent Cookies for the purposes set out below:</p>
+<p>We use both persistent and session cookies. Persistent cookies stay on your device after you go offline. Session cookies are deleted when you close your browser.</p>
+<p>Where the law requires consent, we use non-essential cookies only with your consent. You can change or withdraw consent at any time through our cookie preferences tool, where available, or through your browser or device settings. Withdrawal does not affect the lawfulness of earlier processing based on your consent.</p>
+<p>The following cookies serve different purposes.</p>
 <ul>
 <li>
 <p><strong>Necessary / Essential Cookies</strong></p>
 <p>Type: Session Cookies</p>
-<p>Administered by: Us</p>
-<p>Purpose: These Cookies are essential to provide You with services available through the Website and to enable You to use some of its features. They help to authenticate users and prevent fraudulent use of user accounts. Without these Cookies, the services that You have asked for cannot be provided, and We only use these Cookies to provide You with those services.</p>
+<p>Administered by: Nivis Labs International</p>
+<p>These cookies keep the services you request available and enable essential features. They help us verify users and prevent fraudulent account use. We use them only to provide the services you request.</p>
 </li>
 <li>
-<p><strong>Cookies Policy / Notice Acceptance Cookies</strong></p>
+<p><strong>Cookie notice and consent cookies</strong></p>
 <p>Type: Persistent Cookies</p>
-<p>Administered by: Us</p>
-<p>Purpose: These Cookies identify whether users have accepted the use of cookies on the Website and record the consent choices You have made, so that We can honour those choices on future visits.</p>
+<p>Administered by: Nivis Labs International</p>
+<p>These cookies record whether you have accepted cookies and save your choices so we can honour them on future visits.</p>
 </li>
 <li>
 <p><strong>Functionality Cookies</strong></p>
 <p>Type: Persistent Cookies</p>
-<p>Administered by: Us</p>
-<p>Purpose: These Cookies allow Us to remember choices You make when You use the Website, such as remembering Your Account login details or language preference. The purpose of these Cookies is to provide You with a more personal experience and to avoid You having to re-enter Your preferences every time You use the Website.</p>
+<p>Administered by: Nivis Labs International</p>
+<p>These cookies remember choices such as your account login details and language so you can use the website without re-entering those preferences. They also help us personalise your experience.</p>
 </li>
 </ul>
 <h3 id="use-of-your-personal-data">2.2 Use of Your Personal Data <a class="heading-anchor" href="#use-of-your-personal-data" aria-label="Link to this section">#</a></h3>
-<p>The Company may use Personal Data for the following purposes:</p>
+<p>We may use personal data for the purposes below.</p>
 <ul>
 <li>
-<p><strong>To provide and maintain Our Service</strong>, including to monitor the usage of Our Service.</p>
+<p><strong>Service operation.</strong> We use this information to provide and maintain the service, including monitoring how it is used.</p>
 </li>
 <li>
-<p><strong>To manage Your Account:</strong> to manage Your registration as a user of the Service. The Personal Data You provide can give You access to different functionalities of the Service that are available to You as a registered user.</p>
+<p><strong>Account management.</strong> We use your information to manage your registration and give you access to features available to registered users.</p>
 </li>
 <li>
-<p><strong>For the performance of a contract:</strong> the development, compliance and undertaking of the purchase contract for the products, items or services You have purchased or of any other contract with Us through the Service.</p>
+<p><strong>Contracts.</strong> We use personal data to enter into and fulfil purchase agreements and other contracts you make with us through the service.</p>
 </li>
 <li>
-<p><strong>To contact You:</strong> To contact You by email, telephone calls, SMS, or other equivalent forms of electronic communication, such as a mobile application's push notifications regarding updates or informative communications related to the functionalities, products or contracted services, including the security updates, when necessary or reasonable for their implementation.</p>
+<p><strong>Service communications.</strong> We may contact you by email, phone, SMS or similar electronic channels, including app notifications, when necessary or appropriate to provide information and updates about products, services, features or security.</p>
 </li>
 <li>
-<p><strong>To provide You</strong> with news, special offers, and general information about other goods, services and events which We offer that are similar to those that You have already purchased or enquired about. We send such marketing communications only where permitted by applicable law: where prior consent is required (for example, under the laws applicable in the EEA and the UK), We will send them only with Your consent; otherwise, We may send them until You opt out. You may opt out or withdraw Your consent at any time by using the unsubscribe link in any marketing email We send or by contacting Us.</p>
+<p><strong>Marketing.</strong> We may send news, offers and information about goods, services and events similar to those you purchased or asked about. We send these messages only as permitted by law. Where prior consent is required, including where applicable in the EEA and UK, we obtain it before sending marketing. Otherwise, we may continue sending messages until you opt out. You can withdraw consent or opt out at any time using the unsubscribe link in our marketing emails or by contacting us.</p>
 </li>
 <li>
-<p><strong>To manage Your requests:</strong> To attend and manage Your requests to Us.</p>
+<p><strong>Customer requests.</strong> We use your information to respond to and manage the requests you send us.</p>
 </li>
 <li>
-<p><strong>For business transfers:</strong> We may use Your Personal Data to evaluate or conduct a merger, divestiture, restructuring, reorganisation, dissolution, or other sale or transfer of some or all of Our assets, whether as a going concern or as part of bankruptcy, liquidation, or similar proceeding, in which Personal Data held by Us about Our Service users is among the assets transferred.</p>
+<p><strong>Business transfers.</strong> We may use personal data to evaluate or carry out a merger, divestiture, restructuring, reorganisation, dissolution, sale or other transfer of some or all of our assets. This can occur while the company is operating or during bankruptcy, liquidation or a similar proceeding in which user data forms part of the assets transferred.</p>
 </li>
 <li>
-<p><strong>For other purposes</strong>: We may use Your information for other purposes, such as data analysis, identifying usage trends, determining the effectiveness of Our promotional campaigns, and evaluating and improving Our Service, products, services, marketing and Your experience.</p>
+<p><strong>Analysis and improvement.</strong> We may use your information to analyse data, identify usage trends, assess promotional campaigns and improve our service, products, marketing and your experience.</p>
 </li>
 </ul>
-<p>We may share Your Personal Data in the following situations:</p>
+<p>We may share personal data in the circumstances below.</p>
 <ul>
-<li><strong>With Service Providers:</strong> We may share Your Personal Data with Service Providers to monitor and analyse the use of Our Service, and to contact You.</li>
-<li><strong>For business transfers:</strong> We may share or transfer Your Personal Data in connection with, or during negotiations of, any merger, sale of Company assets, financing, or acquisition of all or a portion of Our business to another company.</li>
-<li><strong>With Affiliates:</strong> We may share Your Personal Data with Our affiliates, in which case We will require those affiliates to honour this Privacy Policy. Affiliates include Our parent company and any other subsidiaries, joint venture partners or other companies that We control or that are under common control with Us.</li>
-<li><strong>With other users:</strong> If Our Service offers public areas, when You share Personal Data or otherwise interact in the public areas with other users, such information may be viewed by all users and may be publicly distributed outside the Service.</li>
-<li><strong>With Your consent</strong>: We may disclose Your Personal Data for any other purpose with Your consent.</li>
+<li><strong>Service providers.</strong> We may share data with providers who monitor or analyse service use or contact you on our behalf.</li>
+<li><strong>Business transfers.</strong> We may share or transfer data in connection with, or during negotiations for, a merger, asset sale, financing or acquisition of some or all of our business.</li>
+<li><strong>Affiliates.</strong> We may share data with our parent company, subsidiaries, joint venture partners or other companies we control or are under common control with. We require our affiliates to follow this policy.</li>
+<li><strong>Other users.</strong> If we provide public areas, other users may see personal information you share or disclose through your interactions there. This information may also be shared publicly outside the service.</li>
+<li><strong>With your consent.</strong> We may disclose personal data for other purposes if you consent.</li>
 </ul>
 <h3 id="retention-of-your-personal-data">2.3 Retention of Your Personal Data <a class="heading-anchor" href="#retention-of-your-personal-data" aria-label="Link to this section">#</a></h3>
-<p>The Company will retain Your Personal Data only for as long as is necessary for the purposes set out in this Privacy Policy. We will retain and use Your Personal Data to the extent necessary to comply with Our legal obligations (for example, if We are required to retain Your data to comply with applicable laws), resolve disputes, and enforce Our legal agreements and policies.</p>
-<p>Where possible, We apply shorter retention periods and/or reduce identifiability by deleting, aggregating, or anonymising data. Unless otherwise stated, the retention periods below are maximum periods ("up to") and We may delete or anonymise data sooner when it is no longer needed for the relevant purpose. We apply different retention periods to different categories of Personal Data based on the purpose of processing and legal obligations:</p>
+<p>We retain personal data only for as long as necessary for the purposes described in this policy. We also retain and use it as needed to comply with our legal obligations, resolve disputes and enforce our agreements and policies.</p>
+<p>Where possible, we shorten retention periods or reduce identifiability by deleting, aggregating or anonymising data. Unless stated otherwise, the periods below are maximums. We may delete or anonymise data sooner when we no longer need it. Retention periods depend on the purpose of processing and applicable legal obligations.</p>
 <ul>
 <li>
 <p>Account Information</p>
 <ul>
-<li>User Accounts: retained for the duration of Your Account relationship plus up to 24 months after account closure to handle any post-termination issues or resolve disputes.</li>
+<li>We retain account information while your account is active and for up to 24 months after closure to address issues or resolve disputes.</li>
 </ul>
 </li>
 <li>
 <p>Customer Support Data</p>
 <ul>
-<li>Support tickets and correspondence: up to 24 months from the date of ticket closure to resolve follow-up enquiries, track service quality, and defend against potential legal claims.</li>
-<li>Chat transcripts: up to 24 months for quality assurance and staff training purposes.</li>
+<li>We retain support tickets and correspondence for up to 24 months after the ticket closes to respond to follow-up enquiries, track service quality and defend against potential legal claims.</li>
+<li>We retain chat transcripts for up to 24 months for quality assurance and staff training.</li>
 </ul>
 </li>
 <li>
 <p>Usage Data</p>
 <ul>
 <li>
-<p>Website analytics data (cookies, IP addresses, device identifiers): up to 24 months from the date of collection, which allows us to analyse trends while respecting privacy principles.</p>
+<p>Website analytics data (cookies, IP addresses and device identifiers) may be kept for up to 24 months from collection to analyse usage trends while respecting privacy principles.</p>
 </li>
 <li>
-<p>Server logs (IP addresses, access times): up to 24 months for security monitoring and troubleshooting purposes.</p>
+<p>Server logs (IP addresses and access times) may be kept for up to 24 months for security monitoring and troubleshooting.</p>
 </li>
 </ul>
 </li>
 </ul>
-<p>Usage Data is retained in accordance with the retention periods described above, and may be retained longer only where necessary for security, fraud prevention, or legal compliance.</p>
-<p>We may retain Personal Data beyond the periods stated above for different reasons:</p>
+<p>We retain usage data for the periods above. We may retain it longer only when necessary for security, fraud prevention or legal compliance.</p>
+<p>We may retain personal data beyond the stated periods for any of the following reasons.</p>
 <ul>
-<li>Legal obligation: We are required by law to retain specific data (e.g., financial records for tax authorities).</li>
-<li>Legal claims: Data is necessary to establish, exercise, or defend legal claims.</li>
-<li>Your explicit request: You ask Us to retain specific information.</li>
-<li>Technical limitations: Data exists in backup systems that are scheduled for routine deletion.</li>
+<li><strong>Legal obligations.</strong> The law may require us to retain specific records, such as financial records for tax authorities.</li>
+<li><strong>Legal claims.</strong> We may need the information to establish, exercise or defend legal claims.</li>
+<li><strong>Your request.</strong> You may expressly ask us to retain specific information.</li>
+<li><strong>Technical limitations.</strong> Some information may remain in backups scheduled for routine deletion.</li>
 </ul>
-<p>You may request information about how long We will retain Your Personal Data by contacting Us.</p>
-<p>When retention periods expire, We securely delete or anonymise Personal Data according to the following procedures:</p>
+<p>Contact us if you would like to know how long we will retain your personal data.</p>
+<p>When a retention period expires, we securely delete or anonymise personal data as described below.</p>
 <ul>
-<li>Deletion: Personal Data is removed from Our systems and no longer actively processed.</li>
-<li>Backup retention: Residual copies may remain in encrypted backups for a limited period consistent with Our backup retention schedule and are not restored except where necessary for security, disaster recovery, or legal compliance.</li>
-<li>Anonymisation: In some cases, We convert Personal Data into anonymous statistical data that cannot be linked back to You. This anonymised data may be retained indefinitely for research and analytics.</li>
+<li><strong>Deletion.</strong> We remove personal data from our systems and stop actively processing it.</li>
+<li><strong>Backup retention.</strong> Copies may remain in encrypted backups for a limited time under our backup retention schedule. We restore them only when necessary for security, disaster recovery or legal compliance.</li>
+<li><strong>Anonymisation.</strong> In some cases, we convert personal data into anonymous statistics that cannot be linked to you. We may keep these statistics indefinitely for research and analytics.</li>
 </ul>
 <h3 id="transfer-of-your-personal-data">2.4 Transfer of Your Personal Data <a class="heading-anchor" href="#transfer-of-your-personal-data" aria-label="Link to this section">#</a></h3>
-<p>Your information, including Personal Data, is processed at the Company's operating offices and in any other places where the parties involved in the processing are located. This means that this information may be transferred to — and maintained on — computers located outside of Your state, province, country or other governmental jurisdiction where the data protection laws may differ from those of Your jurisdiction.</p>
-<p>Where required by applicable law, We will ensure that international transfers of Your Personal Data are subject to appropriate safeguards and, where relevant, supplementary measures. The Company will take all steps reasonably necessary to ensure that Your data is treated securely and in accordance with this Privacy Policy and no transfer of Your Personal Data will take place to an organisation or a country unless there are adequate controls in place, including the security of Your data and other personal information.</p>
+<p>We process your information at our offices and at locations where other parties involved in processing operate. Your data may be transferred to and stored on systems outside your state, province, country or other jurisdiction. Data protection laws in those locations may differ from those where you live.</p>
+<p>Where the law requires it, we apply appropriate safeguards and, where relevant, supplementary measures to international transfers. We take reasonably necessary steps to handle your data securely and in accordance with this policy. We transfer your personal data to an organisation or country only when adequate controls are in place to protect it.</p>
 <h3 id="delete-your-personal-data">2.5 Delete Your Personal Data <a class="heading-anchor" href="#delete-your-personal-data" aria-label="Link to this section">#</a></h3>
-<p>You have the right to delete or request that We assist in deleting the Personal Data that We have collected about You.</p>
-<p>Our Service may give You the ability to delete certain information about You from within the Service.</p>
-<p>You may update, amend, or delete Your information at any time by signing in to Your Account, if You have one, and visiting the account settings section that allows You to manage Your personal information. You may also contact Us to request access to, correct, or delete any Personal Data that You have provided to Us.</p>
-<p>Please note, however, that We may need to retain certain information when We have a legal obligation or lawful basis to do so.</p>
+<p>You have the right to delete the personal data we have collected about you or ask us to help delete it.</p>
+<p>The service may let you delete certain personal information directly.</p>
+<p>If you have an account, you can sign in and use your account settings to update, correct or delete your information at any time. You can also contact us to request access to, correction of or deletion of personal data you provided.</p>
+<p>We may need to retain certain information where we have a legal obligation or other lawful basis to do so.</p>
 <h3 id="disclosure-of-your-personal-data">2.6 Disclosure of Your Personal Data <a class="heading-anchor" href="#disclosure-of-your-personal-data" aria-label="Link to this section">#</a></h3>
 <h4 id="business-transactions">2.6.1 Business Transactions <a class="heading-anchor" href="#business-transactions" aria-label="Link to this section">#</a></h4>
-<p>If the Company is involved in a merger, acquisition or asset sale, Your Personal Data may be transferred. We will provide notice before Your Personal Data is transferred and becomes subject to a different Privacy Policy.</p>
+<p>If the company is involved in a merger, acquisition or asset sale, we may transfer your personal data. We will notify you before the transfer and before a different privacy policy applies to the data.</p>
 <h4 id="law-enforcement">2.6.2 Law Enforcement <a class="heading-anchor" href="#law-enforcement" aria-label="Link to this section">#</a></h4>
-<p>Under certain circumstances, the Company may disclose Your Personal Data if required to do so by law or in response to valid requests by public authorities (e.g. a court or a government agency).</p>
+<p>We may disclose your personal data if the law requires it or in response to a valid request from a public authority, such as a court or government agency.</p>
 <h4 id="other-legal-requirements">2.6.3 Other Legal Requirements <a class="heading-anchor" href="#other-legal-requirements" aria-label="Link to this section">#</a></h4>
-<p>The Company may disclose Your Personal Data in the good-faith belief that such action is necessary to:</p>
+<p>We may disclose your personal data when we believe in good faith that disclosure is necessary for one of the purposes below.</p>
 <ul>
 <li>Comply with a legal obligation</li>
 <li>Protect and defend the rights or property of the Company</li>
@@ -213,25 +213,25 @@
 <li>Protect against legal liability</li>
 </ul>
 <h3 id="security-of-your-personal-data">2.7 Security of Your Personal Data <a class="heading-anchor" href="#security-of-your-personal-data" aria-label="Link to this section">#</a></h3>
-<p>The security of Your Personal Data is important to Us, but remember that no method of transmission over the Internet, or method of electronic storage, is 100% secure. While We strive to use commercially reasonable means to protect Your Personal Data, We cannot guarantee its absolute security.</p>
+<p>We use commercially reasonable measures to protect your personal data. Internet transmission and electronic storage carry security risks, so we cannot guarantee absolute security.</p>
 <h2 id="do-not-track-policy-as-required-by-california-online-privacy-protection-act-caloppa">3. "Do Not Track" Policy as Required by California Online Privacy Protection Act (CalOPPA)<a class="heading-anchor" href="#do-not-track-policy-as-required-by-california-online-privacy-protection-act-caloppa" aria-label="Link to this section">#</a></h2>
-<p>Our Service does not respond to Do Not Track signals.</p>
-<p>However, some third-party websites do keep track of Your browsing activities. If You are visiting such websites, You can set Your preferences in Your web browser to inform websites that You do not want to be tracked. You can enable or disable DNT by visiting the preferences or settings page of Your web browser.</p>
+<p>Our service does not respond to Do Not Track (DNT) signals.</p>
+<p>Some third-party websites may track your browsing activity. You can enable or disable DNT in your browser settings to signal your preferences to those websites.</p>
 <h2 id="children-s-and-minors-privacy">4. Children's and Minors' Privacy<a class="heading-anchor" href="#children-s-and-minors-privacy" aria-label="Link to this section">#</a></h2>
-<p>The Service is not directed to, and We do not knowingly collect Personal Information from, anyone under the age of 16.</p>
-<p>If You are a parent or guardian and You believe Your child has provided Us with Personal Information, please contact Us. If We become aware that We have collected Personal Information from anyone under the age of 16, We will take steps to remove that information from Our servers as soon as reasonably possible.</p>
-<p>Some countries and states set a higher age at which an individual can consent to the processing of their own Personal Information. Where We rely on consent as a legal basis and the law applicable to a User sets an age higher than 16, We may require the consent of that User's parent or guardian before We collect and use their Personal Information.</p>
+<p>Our service is intended for people aged 16 and older. We do not knowingly collect personal information from anyone under 16.</p>
+<p>If you are a parent or guardian and believe your child has provided us with personal information, please contact us. If we learn that we have collected personal information from someone under 16, we will take steps to remove it from our servers as soon as reasonably possible.</p>
+<p>Some jurisdictions set a higher minimum age for consenting to the processing of personal information. Where we rely on consent and the applicable law sets a minimum age above 16, we may require consent from the user’s parent or guardian before collecting and using the information.</p>
 <h2 id="links-to-other-websites">5. Links to Other Websites<a class="heading-anchor" href="#links-to-other-websites" aria-label="Link to this section">#</a></h2>
-<p>Our Service may contain links to other websites that are not operated by Us. If You click on a third-party link, You will be directed to that third party's site. We strongly advise You to review the Privacy Policy of every site You visit.</p>
-<p>We have no control over and assume no responsibility for the content, privacy policies or practices of any third-party sites or services.</p>
+<p>Our service may link to websites operated by third parties. We recommend reviewing the privacy policy of each website you visit.</p>
+<p>Third parties control their own websites and services. We assume no responsibility for their content, privacy policies or practices.</p>
 <h2 id="changes-to-this-privacy-policy">6. Changes to this Privacy Policy<a class="heading-anchor" href="#changes-to-this-privacy-policy" aria-label="Link to this section">#</a></h2>
-<p>We may update Our Privacy Policy from time to time. We will notify You of any changes by posting the new Privacy Policy on this page.</p>
-<p>We will let You know via email and/or a prominent notice on Our Service, prior to the change becoming effective and update the "Last updated" date at the top of this Privacy Policy.</p>
-<p>You are advised to review this Privacy Policy periodically for any changes. Changes to this Privacy Policy are effective when they are posted on this page.</p>
+<p>We may update this Privacy Policy from time to time. We will notify you by posting the revised policy on this page.</p>
+<p>Before a change takes effect, we will notify you by email or through a prominent notice on the service, or both. We will also update the date at the top of this policy.</p>
+<p>We encourage you to review this policy periodically. Changes take effect when we publish them on this page.</p>
 <h2 id="contact-us">7. Contact Us<a class="heading-anchor" href="#contact-us" aria-label="Link to this section">#</a></h2>
-<p>If You have any questions about this Privacy Policy, You can contact Us:</p>
+<p>If you have questions about this Privacy Policy, please contact us using the email address below.</p>
 <ul>
-<li>By email: <a href="mailto:nivislabsinternational@gmail.com" target="_blank">nivislabsinternational@gmail.com</a></li>
+<li>Email <a href="mailto:nivislabsinternational@gmail.com" target="_blank">nivislabsinternational@gmail.com</a>.</li>
 </ul>
    </div>
 </section>

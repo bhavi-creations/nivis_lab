@@ -16,12 +16,27 @@ if (
 
 $_SESSION['csrf'] = $_SESSION['csrf'] ?? bin2hex(random_bytes(32));
 
+$view = $_GET['view'] ?? '';
+if ($view === 'summary') {
+    $notice = $_SESSION['auth_notice'] ?? '';
+    unset($_SESSION['auth_notice']);
+    echo json_encode([
+        'authenticated' => true,
+        'notice' => $notice,
+        'customer' => [
+            'name' => $_SESSION['customer_name'] ?? '',
+            'email' => $_SESSION['customer_email'] ?? '',
+            'phone' => $_SESSION['customer_phone'] ?? '',
+        ],
+    ]);
+    exit;
+}
+
 try {
-    $profile = customer_backend_profile(true);
+    $profile = customer_backend_profile($view !== 'profile');
 
     if (!$profile) {
-        echo json_encode(['authenticated' => false]);
-        exit;
+        throw new CustomerBackendException('Your account details are temporarily unavailable. Please try again.', 503);
     }
 
     $addresses = $profile['addresses'] ?? [];
@@ -197,7 +212,7 @@ try {
         'customer' => [
             'name' => $profile['fullName'] ?? '',
             'email' => $profile['email'] ?? '',
-            'phone' => $address['telephone'] ?? '',
+            'phone' => ($address['telephone'] ?? '') ?: ($_SESSION['customer_phone'] ?? ''),
             'address' => implode(', ', array_filter([
                 $address['address1'] ?? '',
                 $address['address2'] ?? '',

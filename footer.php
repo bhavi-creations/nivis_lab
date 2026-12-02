@@ -45,20 +45,20 @@
 <footer class="nivis_footer_new_section">
 
     <!-- LEFT DECORATIVE COPY -->
-    <div class="nivis_footer_new_section__left_copy">
+    <!-- <div class="nivis_footer_new_section__left_copy">
         <span>SCIENCE</span>
         <span>FOR</span>
         <span>HEALTHIER</span>
         <span>SKIN</span>
         <i></i>
-    </div>
+    </div> -->
 
 
     <!-- RIGHT DECORATIVE COPY -->
     <div class="nivis_footer_new_section__right_copy">
-        <span>REAL</span>
-        <span>CARE</span>
-        <span>REAL</span>
+        <span> REAL </span>
+        <span> CARE </span>
+        <span>BETTER  </span>
         <span>RESULTS</span>
         <i></i>
     </div>
@@ -303,7 +303,7 @@
 
                 <li>
                     <a href="terms_condition.php">
-                        Terms And Conditions
+                        Terms & Conditions
                     </a>
                 </li>
 
@@ -347,20 +347,24 @@
                 </li>
 
                 <li>
-                    <a href="https://nivislabs.in/category?category=Foot%20Moisturizer">
+                    <!-- <a href="https://nivislabs.in/category?category=Foot%20Moisturizer">
                         Foot Moisturizer
+                    </a> -->
+
+                     <a href="hair_care.php">
+                        Hair Care
                     </a>
                 </li>
 
                 <li>
-                    <a href="https://nivislabs.in/category?category=Sunscreen%20Spray">
-                        Sunscreen Spray
+                    <a href="skin_care.php">
+                        Skin Care
                     </a>
                 </li>
 
                 <li>
-                    <a href="salicylic_acid.php">
-                        Salicylic Acid
+                    <a href="foot_care.php">
+                       Foot Care
                     </a>
                 </li>
 

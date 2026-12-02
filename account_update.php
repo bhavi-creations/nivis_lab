@@ -77,6 +77,7 @@ try {
     }
     $_SESSION['customer_name'] = $name;
     $_SESSION['customer_email'] = $email;
+    $_SESSION['customer_phone'] = $phone;
     account_update_response(['success' => true, 'message' => 'Your account details have been updated.']);
 } catch (CustomerBackendException $error) {
     account_update_response(['error' => $error->getMessage()], $error->getCode() >= 400 ? $error->getCode() : 503);

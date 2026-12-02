@@ -2,7 +2,7 @@
 require_once __DIR__ . '/customer_auth.php';
 $notice = $_SESSION['auth_notice'] ?? '';
 if (!empty($_SESSION['customer_id']) && $notice === '') {
-    header('Location: index.php');
+    header('Location: index.php#accountDrawer');
     exit;
 }
 unset($_SESSION['auth_notice']);
@@ -173,7 +173,7 @@ unset($_SESSION['auth_error'], $_SESSION['auth_old']);
         <?php if ($notice !== ''): ?>
             <h1>Welcome to Nivis Labs</h1>
             <p class="message" role="status"><?= customer_escape($notice) ?></p>
-            <a class="continue" href="index.php">Continue to website</a>
+            <a class="continue" href="index.php#accountDrawer">View account dashboard</a>
         <?php else: ?>
             <h1><?= $signup ? 'Create your account' : 'Welcome back' ?></h1>
             <p><?= $signup ? 'Create an account and verify your WhatsApp number.' : 'Sign in securely with a code sent to your WhatsApp number.' ?></p>

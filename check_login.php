@@ -19,6 +19,7 @@ $name = customer_value('name'); $address = customer_value('address'); $phone = c
 $challengeId = customer_value('challenge_id'); $otpCode = customer_value('otp_code');
 $country = strtoupper(customer_value('country')); $province = customer_value('province'); $postcode = customer_value('postcode');
 $_SESSION['auth_old'] = compact('email','name','address','phone','country','province','postcode');
+$welcomeEmail = null;
 try {
     if (($_SESSION['login_attempts'] ?? 0) >= 5 && time() - ($_SESSION['login_attempt_time'] ?? 0) < 300) throw new RuntimeException('Too many attempts. Please try again in five minutes.');
     if (time() - ($_SESSION['login_attempt_time'] ?? 0) >= 300) $_SESSION['login_attempts'] = 0;
@@ -47,8 +48,7 @@ try {
         } catch (Throwable $error) {
             $_SESSION['auth_notice'] .= ' Your account was created, but the backend could not save your address. Please add it in your backend account address book.';
         }
-        try { customer_welcome($name,$email); $_SESSION['auth_notice'] .= ' A welcome email has been sent.'; }
-        catch (Throwable $error) { $_SESSION['auth_notice'] .= ' The welcome email could not be sent.'; }
+        $welcomeEmail = [$name, $email];
     } else {
         if (!preg_match('/^\+[1-9][0-9]{7,14}$/D', $phone) || !preg_match('/^[0-9]{6}$/D', $otpCode) || !preg_match('/^[0-9a-f-]{36}$/iD', $challengeId)) throw new RuntimeException('Enter your WhatsApp number and the six-digit verification code.');
         try {
@@ -68,17 +68,27 @@ try {
         $_SESSION['auth_backend'] = 'evershop';
         unset($_SESSION['login_attempts'], $_SESSION['login_attempt_time']);
     }
+    $_SESSION['customer_phone'] = $phone;
     unset($_SESSION['auth_challenge_id'], $_SESSION['auth_challenge_purpose'], $_SESSION['auth_resend_at_ms'], $_SESSION['auth_resend_phone_hash']);
     unset($_SESSION['auth_old']);
+    $destination = 'index.php#accountDrawer';
     if ($returnToTracking) {
-        unset($_SESSION['auth_notice']);
-        header('Location: tracking.php?order_id=' . rawurlencode($returnOrderId)); exit;
+        $destination = 'tracking.php?order_id=' . rawurlencode($returnOrderId);
+    } elseif ($returnTo === 'checkout.php') {
+        $destination = 'checkout.php';
     }
-    if ($returnTo === 'checkout.php') {
-        unset($_SESSION['auth_notice']);
-        header('Location: checkout.php'); exit;
+    if ($returnToTracking || $returnTo === 'checkout.php') unset($_SESSION['auth_notice']);
+    header('Location: ' . $destination, true, 303);
+    session_write_close();
+    if ($welcomeEmail) {
+        if (function_exists('fastcgi_finish_request')) fastcgi_finish_request();
+        try {
+            customer_welcome(...$welcomeEmail);
+        } catch (Throwable $error) {
+            error_log('Could not send the account welcome email.');
+        }
     }
-    header('Location: login.php'); exit;
+    exit;
 } catch (RuntimeException $error) {
     $_SESSION['auth_error'] = $error->getMessage();
 }

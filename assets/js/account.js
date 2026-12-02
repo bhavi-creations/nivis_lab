@@ -7,6 +7,7 @@
     const appPath = path => `${basePath}/${path.replace(/^\/+/, '')}`;
     const footer = document.getElementById('accountDrawerFooter');
     let currentOrders = [];
+    let loadingAccount = false;
 
     const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -176,42 +177,73 @@
     window.NivisAccountOrders = Object.freeze({ open: openOrderDetail });
 
     content.addEventListener('click', event => {
+        if (event.target.closest('[data-retry-account]')) {
+            loadAccount();
+            return;
+        }
         const button = event.target.closest('[data-account-order]');
         if (!button) return;
         const order = currentOrders.find(entry => entry.uuid === button.dataset.accountOrder);
         if (order) openOrderDetail(order);
     });
 
-    function renderAccountAccess(message = '', isError = false) {
-        return `<div class="account-panel"><h3>Your Nivis account</h3>${message ? `<p role="${isError ? 'alert' : 'status'}">${escape(message)}</p>` : '<p>Log in to see your details and orders, or sign up to create an account.</p>'}<a class="account-action" href="${appPath('login.php?mode=login')}">Login</a><a class="account-action account-secondary" href="${appPath('login.php?mode=signup')}">Sign Up</a></div>`;
+    function renderAccountAccess() {
+        return `<div class="account-panel"><h3>Your Nivis account</h3><p>Log in to see your details and orders, or sign up to create an account.</p><a class="account-action" href="${appPath('login.php?mode=login')}">Login</a><a class="account-action account-secondary" href="${appPath('login.php?mode=signup')}">Sign Up</a></div>`;
+    }
+
+    function renderAccountInfo(customer, notice) {
+        const details = [['Email', customer.email], ['Phone', customer.phone], ['Address', customer.address]]
+            .filter(([, value]) => value)
+            .map(([label, value]) => `<dt>${label}</dt><dd>${escape(value)}</dd>`).join('');
+        const greeting = customer.name ? `Hello, ${escape(customer.name)}` : 'Your Nivis account';
+        return `<h3>${greeting}</h3>${notice ? `<p role="status">${escape(notice)}</p>` : ''}<dl>${details}</dl>`;
+    }
+
+    function renderAccountRetry(message) {
+        return `<div class="account-panel"><p role="alert">${escape(message)}</p><button type="button" class="account-retry" data-retry-account>Try again</button></div>`;
+    }
+
+    async function requestAccount(view = '') {
+        const response = await fetch(appPath(`account_dashboard.php${view ? '?view=' + view : ''}`), {
+            cache: 'no-store',
+            credentials: 'same-origin'
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Unable to load account details.');
+        if (typeof data.authenticated !== 'boolean') throw new Error('Unable to load account details.');
+        return data;
     }
 
     async function loadAccount() {
-        content.innerHTML = renderAccountAccess('Checking your account…');
+        if (loadingAccount) return;
+        loadingAccount = true;
+        let summary;
+        currentOrders = [];
+        content.innerHTML = '<div class="account-panel"><p role="status">Checking your account…</p></div>';
         footer.hidden = true;
         try {
-            let response;
-            try {
-                response = await fetch(appPath('account_dashboard.php'), {
-                    cache: 'no-store',
-                    credentials: 'same-origin'
-                });
-            } catch {
-                throw new Error('Unable to connect to the account dashboard. Please check your connection and try again.');
+            summary = await requestAccount('summary');
+            if (!summary.authenticated) {
+                content.innerHTML = renderAccountAccess();
+                return;
             }
+            footer.hidden = false;
+            content.innerHTML = `<section class="account-panel">${renderAccountInfo(summary.customer || {}, summary.notice)}<p role="status">Loading saved details and orders…</p></section>`;
+
             let data;
+            let ordersUnavailable = false;
             try {
-                data = await response.json();
+                data = await requestAccount();
             } catch {
-                throw new Error('The account dashboard returned an invalid response. Please try again.');
+                ordersUnavailable = true;
+                data = await requestAccount('profile');
             }
-            if (!response.ok) throw new Error(data.error || 'Unable to load account details.');
             if (!data.authenticated) {
+                footer.hidden = true;
                 content.innerHTML = renderAccountAccess();
                 return;
             }
 
-            footer.hidden = false;
             const customer = data.customer || {};
             currentOrders = Array.isArray(data.orders) ? data.orders : [];
             const paid = Array.isArray(data.paid_orders)
@@ -225,8 +257,7 @@
                 : paid.reduce((sum, order) => sum + Number(order.quantity || (order.items || []).reduce((n, item) => n + Number(item.quantity || 0), 0)), 0);
 
             content.innerHTML = `<section class="account-panel">
-                <h3>Hello, ${escape(customer.name)}</h3>
-                <dl>${[['Email', customer.email], ['Phone', customer.phone], ['Address', customer.address]].map(([label, value]) => `<dt>${label}</dt><dd>${escape(value)}</dd>`).join('')}</dl>
+                ${renderAccountInfo(customer, summary.notice)}
                 <button type="button" class="account-retry" id="editAccountToggle">Edit Account Details</button>
                 <form id="editAccountForm" class="account-edit-form" hidden>
                     <p class="account-form-message" id="accountFormMessage" role="status"></p>
@@ -243,9 +274,9 @@
                     <button type="submit" class="account-retry">Save account details</button>
                 </form>
             </section>
-            <div class="account-stats"><div><strong>${paidCount}</strong><span>Paid orders</span></div><div><strong>${quantity}</strong><span>Products purchased</span></div></div>
+            ${ordersUnavailable ? renderAccountRetry('Your orders are temporarily unavailable.') : `<div class="account-stats"><div><strong>${paidCount}</strong><span>Paid orders</span></div><div><strong>${quantity}</strong><span>Products purchased</span></div></div>
             <section class="account-order-section"><h3>Paid orders (${paidCount})</h3>${paid.length ? paid.map(renderOrderRow).join('') : '<div class="account-panel"><p>No paid orders yet.</p></div>'}</section>
-            <section class="account-order-section"><h3>My orders (${currentOrders.length})</h3>${currentOrders.length ? currentOrders.map(renderOrderRow).join('') : '<div class="account-panel"><p>No orders linked to this account yet. New checkout orders will appear here.</p></div>'}</section>`;
+            <section class="account-order-section"><h3>My orders (${currentOrders.length})</h3>${currentOrders.length ? currentOrders.map(renderOrderRow).join('') : '<div class="account-panel"><p>No orders linked to this account yet. New checkout orders will appear here.</p></div>'}</section>`}`;
 
             document.getElementById('editAccountToggle').addEventListener('click', () => {
                 const form = document.getElementById('editAccountForm');
@@ -276,11 +307,19 @@
                     button.disabled = false;
                 }
             });
-        } catch (error) {
-            content.innerHTML = `${renderAccountAccess(error.message, true)}<button type="button" class="account-retry" id="accountRetry">Try again</button>`;
-            document.getElementById('accountRetry').addEventListener('click', loadAccount);
+        } catch {
+            const identity = summary?.authenticated
+                ? `<section class="account-panel">${renderAccountInfo(summary.customer || {}, summary.notice)}</section>`
+                : '';
+            content.innerHTML = identity + renderAccountRetry('Unable to load account details. Please try again.');
+        } finally {
+            loadingAccount = false;
         }
     }
 
     drawer.addEventListener('show.bs.offcanvas', loadAccount);
+    if (window.location.hash === '#accountDrawer' && window.bootstrap?.Offcanvas) {
+        window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+        window.bootstrap.Offcanvas.getOrCreateInstance(drawer).show();
+    }
 })();

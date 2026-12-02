@@ -22,12 +22,12 @@
                         <h1>Terms & Conditions</h1>
 
                         <p>
-                            Please read these terms carefully before using our website,
-                            placing an order, or purchasing any skincare and cosmetic products.
+                            Please read these terms before using our website, placing an order or
+                            purchasing skincare or cosmetic products from Nivis Labs.
                         </p>
 
                         <div class="terms-condition-updated">
-                            Last Updated: October 24, 2026
+                            Last updated: <time datetime="2026-10-24">24 October 2026</time>
                         </div>
 
                     </div>
@@ -75,19 +75,19 @@
 
                     <a href="#terms-introduction">Introduction</a>
                     <a href="#terms-eligibility">Eligibility</a>
-                    <a href="#terms-products">Products & Information</a>
+                    <a href="#terms-products">Product Information</a>
                     <a href="#terms-payments">Pricing & Payments</a>
                     <a href="#terms-orders">Orders</a>
                     <a href="#terms-shipping">Shipping & Delivery</a>
                     <a href="#terms-returns">Returns & Refunds</a>
-                    <a href="#terms-cancellations">Cancellations</a>
+                    <a href="#terms-cancellations">Order Cancellations</a>
                     <a href="#terms-coupons">Promotions & Coupons</a>
                     <a href="#terms-product-usage">Product Usage</a>
                     <a href="#terms-skin-safety">Skin Safety</a>
-                    <a href="#terms-website">Website Usage</a>
+                    <a href="#terms-website">Website Use</a>
                     <a href="#terms-privacy">Privacy</a>
                     <a href="#terms-liability">Limitation of Liability</a>
-                    <a href="#terms-changes">Changes to Terms</a>
+                    <a href="#terms-changes">Changes to These Terms</a>
                     <a href="#terms-contact">Contact Us</a>
 
                 </div>
@@ -102,7 +102,7 @@
 
                     <div class="terms-condition-sidebar">
 
-                        <h4>Quick Navigation</h4>
+                        <h4>On This Page</h4>
 
                         <nav class="terms-condition-navigation">
 
@@ -119,7 +119,7 @@
 
                             <a href="#terms-products">
                                 <span>03</span>
-                                Products & Information
+                                Product Information
                             </a>
 
                             <a href="#terms-payments">
@@ -144,7 +144,7 @@
 
                             <a href="#terms-cancellations">
                                 <span>08</span>
-                                Cancellations
+                                Order Cancellations
                             </a>
 
                             <a href="#terms-coupons">
@@ -164,7 +164,7 @@
 
                             <a href="#terms-website">
                                 <span>12</span>
-                                Website Usage
+                                Website Use
                             </a>
 
                             <a href="#terms-privacy">
@@ -174,11 +174,15 @@
 
                             <a href="#terms-liability">
                                 <span>14</span>
-                                Liability
+                                Limitation of Liability
                             </a>
 
-                            <a href="#terms-contact">
+                            <a href="#terms-changes">
                                 <span>15</span>
+                                Changes to These Terms
+                            </a>
+                            <a href="#terms-contact">
+                                <span>16</span>
                                 Contact Us
                             </a>
 
@@ -208,14 +212,13 @@
                                 <h2>Introduction</h2>
 
                                 <p>
-                                    Welcome to Nivis Labs. These Terms & Conditions govern
-                                    your access to and use of our website, services and
-                                    skincare or cosmetic products.
+                                    These Terms &amp; Conditions govern your access to and use of the Nivis Labs
+                                    website, services , skincare and cosmetic products.
                                 </p>
 
                                 <p>
-                                    By accessing our website, creating an account or placing
-                                    an order, you agree to comply with these Terms & Conditions.
+                                    By using our website, creating an account or placing an order, you agree to
+                                    these terms.
                                 </p>
 
                             </div>
@@ -236,14 +239,13 @@
                                 <h2>Eligibility</h2>
 
                                 <p>
-                                    Users purchasing products through our website must be
-                                    legally capable of entering into a purchase agreement.
+                                    To buy products through our website, you must be legally able to enter into
+                                    a purchase agreement.
                                 </p>
 
                                 <p>
-                                    If you are purchasing on behalf of another person,
-                                    you confirm that you have permission to provide their
-                                    delivery and contact details.
+                                    If you order on someone else’s behalf, you confirm that you have their
+                                    permission to provide their contact and delivery details.
                                 </p>
 
                             </div>
@@ -261,31 +263,29 @@
 
                             <div class="terms-condition-card-content">
 
-                                <h2>Products & Information</h2>
+                                <h2>Product Information</h2>
 
                                 <p>
-                                    We aim to provide accurate descriptions, images,
-                                    ingredient information, usage details and product
-                                    information for our skincare and cosmetic products.
+                                    We aim to provide accurate product descriptions, images, ingredient lists
+                                    and directions for use.
                                 </p>
 
                                 <p>
-                                    Product packaging, colour, texture or appearance may
-                                    occasionally vary slightly from images displayed on
-                                    the website due to packaging updates, photography,
-                                    screen settings or manufacturing changes.
+                                    Product packaging, colour, texture or appearance may vary slightly from the
+                                    images on our website due to packaging updates, photography, screen settings
+                                    or manufacturing changes.
                                 </p>
 
                                 <div class="terms-condition-highlight">
 
-                                    Products may include:
+                                    Our product range may include the following.
 
                                     <ul>
                                         <li>Sunscreens</li>
-                                        <li>Face Washes</li>
-                                        <li>Face Serums</li>
-                                        <li>Night Creams</li>
-                                        <li>Moisturizers</li>
+                                        <li>Face washes</li>
+                                        <li>Face serums</li>
+                                        <li>Night creams</li>
+                                        <li>Moisturisers</li>
                                         <li>Other skincare and cosmetic products</li>
                                     </ul>
 
@@ -309,35 +309,33 @@
                                 <h2>Pricing & Payments</h2>
 
                                 <p>
-                                    All prices displayed on the website are shown in Indian
-                                    Rupees (INR) unless otherwise mentioned.
+                                    We display prices in Indian rupees (INR) unless we indicate otherwise.
                                 </p>
 
                                 <p>
-                                    Taxes and applicable charges may be included or displayed
-                                    separately during checkout.
+                                    We may include taxes and applicable charges in the displayed price or show
+                                    them separately at checkout.
                                 </p>
 
-                                <h5>Accepted payment methods may include:</h5>
+                                <h5>Payment Options at Checkout</h5>
 
                                 <ul class="terms-condition-list">
                                     <li>UPI</li>
-                                    <li>Credit Cards</li>
-                                    <li>Debit Cards</li>
-                                    <li>Net Banking</li>
+                                    <li>Credit cards</li>
+                                    <li>Debit cards</li>
+                                    <li>Net banking</li>
                                     <li>Wallets</li>
                                     <li>Other supported secure payment methods</li>
                                 </ul>
 
                                 <p>
-                                    Your order will normally be confirmed after successful
-                                    payment authorization.
+                                    We normally confirm your order after the payment is authorised.
                                 </p>
 
                                 <p>
-                                    If a payment fails but an amount is deducted from your
-                                    account, it may be automatically reversed by your bank
-                                    or payment provider according to their processing timelines.
+                                    If your account is debited for a failed payment, your bank or payment
+                                    provider may reverse the charge automatically according to its processing
+                                    timelines.
                                 </p>
 
                             </div>
@@ -358,14 +356,12 @@
                                 <h2>Orders</h2>
 
                                 <p>
-                                    After placing an order, you may receive an order
-                                    confirmation through email, SMS or another available
-                                    communication method.
+                                    After you place an order, we may send confirmation by email, SMS or another
+                                    available communication channel.
                                 </p>
 
                                 <p>
-                                    We reserve the right to cancel or refuse an order in
-                                    circumstances including:
+                                    We may refuse or cancel an order for reasons such as those listed below.
                                 </p>
 
                                 <ul class="terms-condition-list">
@@ -394,19 +390,18 @@
                                 <h2>Shipping & Delivery</h2>
 
                                 <p>
-                                    We aim to process and dispatch confirmed orders within
-                                    the timeframe mentioned on the website.
+                                    We aim to process and dispatch confirmed orders within the timeframe shown
+                                    on our website.
                                 </p>
 
                                 <p>
-                                    Actual delivery times may vary depending on location,
-                                    courier availability, holidays, weather conditions,
-                                    transportation issues or circumstances beyond our control.
+                                    Delivery times may vary by location, courier availability, holidays,
+                                    weather, transport disruptions or other circumstances beyond our control.
                                 </p>
 
                                 <p>
-                                    Customers are responsible for providing accurate shipping
-                                    addresses and contact information.
+                                    Please provide an accurate shipping address and contact details when you
+                                    place your order.
                                 </p>
 
                             </div>
@@ -427,21 +422,19 @@
                                 <h2>Returns & Refunds</h2>
 
                                 <p>
-                                    Returns, replacements and refunds are subject to our
-                                    applicable Return & Refund Policy.
+                                    Our <a href="refund.php">Refund Policy</a> sets out the conditions for
+                                    returns, replacements and refunds.
                                 </p>
 
                                 <p>
-                                    Due to hygiene and safety considerations associated with
-                                    cosmetic and skincare products, opened, used or tampered
-                                    products may not be eligible for return unless the product
-                                    received is damaged, defective or incorrect.
+                                    For hygiene and safety reasons, opened, used or tampered products may be
+                                    ineligible for return. An exception may apply if the item you received was
+                                    damaged, defective or incorrect.
                                 </p>
 
                                 <p>
-                                    Approved refunds will normally be processed through the
-                                    original payment method and may require additional
-                                    processing time from the payment provider or bank.
+                                    We normally issue approved refunds to the original payment method. Your bank
+                                    or payment provider may need additional time to process the refund.
                                 </p>
 
                             </div>
@@ -462,13 +455,13 @@
                                 <h2>Order Cancellations</h2>
 
                                 <p>
-                                    Customers may request cancellation before the order
-                                    has been dispatched, subject to order status.
+                                    You may request cancellation before dispatch. Whether we can approve your
+                                    request depends on the status of your order.
                                 </p>
 
                                 <p>
-                                    Once an order has been shipped, cancellation may no longer
-                                    be possible and the applicable return policy will apply.
+                                    Cancellation may be unavailable after dispatch. Our return policy applies to
+                                    orders that have shipped.
                                 </p>
 
                             </div>
@@ -489,19 +482,17 @@
                                 <h2>Promotions & Coupons</h2>
 
                                 <p>
-                                    Discount codes, introductory offers and promotional
-                                    campaigns may be subject to specific eligibility rules,
-                                    validity periods and minimum purchase requirements.
+                                    Discount codes, introductory offers and promotions may have eligibility
+                                    rules, expiry dates and minimum purchase requirements.
                                 </p>
 
                                 <p>
-                                    Unless specifically mentioned, promotional codes cannot
-                                    be combined with other offers.
+                                    You can combine a promotional code with another offer only where the offer
+                                    terms expressly allow it.
                                 </p>
 
                                 <p>
-                                    We reserve the right to modify or discontinue promotional
-                                    offers when necessary.
+                                    We may change or end promotional offers when necessary.
                                 </p>
 
                             </div>
@@ -522,19 +513,18 @@
                                 <h2>Cosmetic Product Usage</h2>
 
                                 <p>
-                                    Our products are intended for cosmetic and external use
-                                    unless explicitly stated otherwise on the product packaging.
+                                    Our products are intended for external cosmetic use unless the packaging
+                                    expressly states otherwise.
                                 </p>
 
                                 <p>
-                                    Customers should carefully read the product label,
-                                    ingredient information, directions and precautions
-                                    before use.
+                                    Before use, read the product label, ingredients, directions and precautions
+                                    carefully.
                                 </p>
 
                                 <p>
-                                    Individual skincare results may vary depending on
-                                    skin type, routine, environment and other personal factors.
+                                    Skincare results may vary based on skin type, routine, environment and other
+                                    personal factors.
                                 </p>
 
                             </div>
@@ -555,15 +545,13 @@
                                 <h2>Skin Sensitivity & Safety</h2>
 
                                 <p>
-                                    Skin can respond differently to cosmetic products.
-                                    If you have sensitive or reactive skin, consider performing
-                                    a patch test before regular use.
+                                    People can respond differently to cosmetic products. If you have sensitive
+                                    or reactive skin, consider a patch test before regular use.
                                 </p>
 
                                 <p>
-                                    Stop using the product if you experience persistent
-                                    irritation or an unexpected reaction and seek appropriate
-                                    professional advice when necessary.
+                                    If you experience persistent irritation or an unexpected reaction, stop
+                                    using the product and seek appropriate professional advice when needed.
                                 </p>
 
                                 <div class="terms-condition-note">
@@ -571,9 +559,8 @@
                                     <i class="fas fa-info-circle"></i>
 
                                     <p>
-                                        Product information available on this website is
-                                        provided for general skincare and cosmetic purposes
-                                        and should not be treated as medical advice.
+                                        Our website provides general skincare and cosmetic information. This
+                                        information should not be used as medical advice.
                                     </p>
 
                                 </div>
@@ -593,19 +580,18 @@
 
                             <div class="terms-condition-card-content">
 
-                                <h2>Website Usage</h2>
+                                <h2>Website Use</h2>
 
                                 <p>
-                                    Users must not misuse the website, interfere with its
-                                    operation, attempt unauthorized access, distribute
-                                    malicious software or use website content for unlawful
-                                    purposes.
+                                    Do not misuse the website, interfere with its operation, attempt
+                                    unauthorised access, distribute malicious software or use its content
+                                    unlawfully.
                                 </p>
 
                                 <p>
-                                    Logos, product photographs, written content, graphics,
-                                    packaging designs and branding belong to their respective
-                                    owners and may not be reproduced without authorization.
+                                    Logos, product photographs, written content, graphics, packaging designs and
+                                    branding belong to their respective owners. You need permission to reproduce
+                                    them.
                                 </p>
 
                             </div>
@@ -626,19 +612,17 @@
                                 <h2>Privacy & Personal Information</h2>
 
                                 <p>
-                                    Information submitted during registration, checkout,
-                                    payment and delivery is handled according to our
-                                    Privacy Policy.
+                                    We handle information you submit during registration, checkout, payment and
+                                    delivery in accordance with our Privacy Policy.
                                 </p>
 
                                 <p>
-                                    We may use required customer information to process orders,
-                                    provide support, facilitate delivery and improve the
-                                    shopping experience.
+                                    We may use the customer information we need to process orders, provide
+                                    support, arrange delivery and improve your shopping experience.
                                 </p>
 
                                 <a
-                                    href="privacy-policy.php"
+                                    href="privacy_policy.php"
                                     class="terms-condition-inline-link"
                                 >
                                     View Privacy Policy
@@ -663,15 +647,13 @@
                                 <h2>Limitation of Liability</h2>
 
                                 <p>
-                                    Skincare and cosmetic results vary between individuals.
-                                    Product information and general skincare guidance provided
-                                    on our website should not be considered a guarantee of
+                                    Skincare and cosmetic results vary from person to person. The product
+                                    information and general skincare guidance on our website do not guarantee
                                     specific results.
                                 </p>
 
                                 <p>
-                                    Customers are responsible for using products according
-                                    to the directions and precautions displayed on the
+                                    You are responsible for following the directions and precautions on the
                                     product packaging.
                                 </p>
 
@@ -693,14 +675,12 @@
                                 <h2>Changes to These Terms</h2>
 
                                 <p>
-                                    We may update these Terms & Conditions periodically
-                                    to reflect changes in our products, services,
+                                    We may update these terms to reflect changes to our products, services,
                                     policies or legal requirements.
                                 </p>
 
                                 <p>
-                                    Updated Terms & Conditions become effective when
-                                    published on this website.
+                                    Updated terms take effect when we publish them on this website.
                                 </p>
 
                             </div>
@@ -721,26 +701,25 @@
                                 <h2>Contact Us</h2>
 
                                 <p>
-                                    If you have questions regarding an order,
-                                    payment, refund, delivery or these Terms & Conditions,
-                                    please contact our customer support team.
+                                    Contact our customer support team if you have questions about your order,
+                                    payment, refund, delivery or these terms.
                                 </p>
 
                                 <div class="terms-condition-contact-info">
 
-                                    <a href="#">
+                                    <a href="mailto:support@nivislabs.com">
                                         <i class="fas fa-envelope"></i>
                                         support@nivislabs.com
                                     </a>
 
-                                    <a href="#">
+                                    <a href="contact.php">
                                         <i class="fas fa-phone-alt"></i>
                                         Customer Support
                                     </a>
 
                                     <span>
                                         <i class="far fa-clock"></i>
-                                        Mon - Sat  :  9AM - 9PM
+                                        Monday to Saturday, 9 am to 9 pm
                                     </span>
 
                                 </div>
@@ -760,8 +739,7 @@
                             <div class="terms-condition-support-content">
                                 <h4>Still have questions?</h4>
                                 <p>
-                                    Our support team is here to help with questions
-                                    about products, payments or your order.
+                                   "Our support team is here to help with any questions about our products, payments, or your order." 
                                 </p>
                             </div>
 

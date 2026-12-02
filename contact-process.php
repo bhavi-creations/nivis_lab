@@ -1,37 +1,33 @@
 <?php
-require __DIR__ . '/vendor/autoload.php';
-
 use PHPMailer\PHPMailer\Exception;
 use PHPMailer\PHPMailer\PHPMailer;
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     header('Location: contact.php');
     exit;
 }
 
-function postValue($key)
+require_once __DIR__ . '/customer_auth.php';
+
+function contactRedirect(string $status, array $values = []): never
 {
-    return trim($_POST[$key] ?? '');
-}
-
-$name = postValue('name');
-$email = postValue('email');
-$phone = postValue('phone');
-$subject = postValue('subject');
-$message = postValue('message');
-
-// Phone and subject are optional on the contact page form.
-if ($subject === '') {
-    $subject = 'Website Enquiry';
-}
-if ($phone === '') {
-    $phone = 'Not provided';
-}
-
-if ($name === '' || $email === '' || $message === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    echo "<script>alert('Please fill all required fields with a valid email address.'); window.history.back();</script>";
+    $_SESSION['contact_form'] = ['status' => $status, 'values' => $values];
+    header('Location: contact.php#contact-form', true, 303);
     exit;
 }
+
+$name = customer_value('name');
+$email = customer_value('email');
+$phone = customer_value('phone');
+$subject = customer_value('subject') ?: 'Website Enquiry';
+$message = customer_value('message');
+$values = compact('name', 'email', 'phone', 'message');
+
+if ($name === '' || $message === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    contactRedirect('invalid', $values);
+}
+
+$phone = $phone === '' ? 'Not provided' : $phone;
 
 $safeName = htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
 $safeEmail = htmlspecialchars($email, ENT_QUOTES, 'UTF-8');
@@ -39,37 +35,47 @@ $safePhone = htmlspecialchars($phone, ENT_QUOTES, 'UTF-8');
 $safeSubject = htmlspecialchars($subject, ENT_QUOTES, 'UTF-8');
 $safeMessage = nl2br(htmlspecialchars($message, ENT_QUOTES, 'UTF-8'));
 
-// Credentials: environment variables first, then contact_mail.local.php (not in git).
+// Prefer contact-specific settings. A host can also configure a shared SMTP sender.
 $contactMail = is_file(__DIR__ . '/contact_mail.local.php') ? (require __DIR__ . '/contact_mail.local.php') : [];
-$smtpUser = getenv('NIVIS_CONTACT_SMTP_USER') ?: ($contactMail['user'] ?? '');
+$smtpUser = trim(getenv('NIVIS_CONTACT_SMTP_USER') ?: ($contactMail['user'] ?? ''));
 $smtpPass = getenv('NIVIS_CONTACT_SMTP_PASS') ?: ($contactMail['pass'] ?? '');
-$toEmail = getenv('NIVIS_CONTACT_TO') ?: ($contactMail['to'] ?? $smtpUser);
+$defaultHost = 'smtp.gmail.com';
+$defaultPort = 587;
+$defaultRecipient = $smtpUser;
 
-if ($smtpUser === '' || $smtpPass === '') {
-    error_log('Contact form mail failed: contact_mail.local.php is missing or incomplete.');
-    echo "<script>alert('Mail sending failed. Please try again later.'); window.history.back();</script>";
-    exit;
+if ($smtpUser === '' && $smtpPass === '') {
+    $smtpUser = trim(getenv('NIVIS_SMTP_USER') ?: '');
+    $smtpPass = getenv('NIVIS_SMTP_PASS') ?: '';
+    $defaultHost = getenv('NIVIS_SMTP_HOST') ?: $defaultHost;
+    $defaultPort = getenv('NIVIS_SMTP_PORT') ?: $defaultPort;
+    $defaultRecipient = 'contact@nivislabs.in';
 }
 
+$smtpHost = trim(getenv('NIVIS_CONTACT_SMTP_HOST') ?: ($contactMail['host'] ?? $defaultHost));
+$smtpPort = filter_var(getenv('NIVIS_CONTACT_SMTP_PORT') ?: ($contactMail['port'] ?? $defaultPort), FILTER_VALIDATE_INT, [
+    'options' => ['min_range' => 1, 'max_range' => 65535],
+]);
+$toEmail = trim(getenv('NIVIS_CONTACT_TO') ?: ($contactMail['to'] ?? $defaultRecipient));
+
+if (!filter_var($smtpUser, FILTER_VALIDATE_EMAIL) || trim($smtpPass) === ''
+    || !filter_var($toEmail, FILTER_VALIDATE_EMAIL) || $smtpHost === '' || $smtpPort === false) {
+    error_log('Contact form SMTP configuration is missing or invalid.');
+    contactRedirect('unavailable', $values);
+}
+
+require __DIR__ . '/vendor/autoload.php';
 $mail = new PHPMailer(true);
 
 try {
     $mail->isSMTP();
-    $mail->Host = 'smtp.gmail.com';
+    $mail->Host = $smtpHost;
     $mail->SMTPAuth = true;
     $mail->Username = $smtpUser;
     $mail->Password = $smtpPass;
-    $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-    $mail->Port = 587;
+    $mail->SMTPSecure = $smtpPort === 465 ? PHPMailer::ENCRYPTION_SMTPS : PHPMailer::ENCRYPTION_STARTTLS;
+    $mail->Port = $smtpPort;
+    $mail->Timeout = 15;
     $mail->CharSet = 'UTF-8';
-
-    $mail->SMTPOptions = [
-        'ssl' => [
-            'verify_peer' => false,
-            'verify_peer_name' => false,
-            'allow_self_signed' => true,
-        ],
-    ];
 
     $mail->setFrom($smtpUser, 'Nivis Labs Website');
     $mail->addAddress($toEmail, 'Nivis Labs');
@@ -91,8 +97,8 @@ try {
 
     $mail->send();
 
-    echo "<script>alert('Message sent successfully.'); window.location.href='contact.php';</script>";
-} catch (Exception $e) {
-    error_log('Contact form mail failed: ' . $mail->ErrorInfo);
-    echo "<script>alert('Mail sending failed. Please try again later.'); window.history.back();</script>";
+    contactRedirect('sent');
+} catch (Exception $error) {
+    error_log('Contact form SMTP delivery failed: ' . ($mail->ErrorInfo ?: $error->getMessage()));
+    contactRedirect('unavailable', $values);
 }

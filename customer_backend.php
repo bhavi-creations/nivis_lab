@@ -126,7 +126,7 @@ function customer_backend_reset_password(string $token, string $password): bool 
 }
 
 function customer_backend_clear_session(): void {
-    unset($_SESSION['backend_access_token'], $_SESSION['backend_refresh_token'], $_SESSION['evershop_session_cookies'], $_SESSION['auth_backend'], $_SESSION['customer_id'], $_SESSION['customer_name'], $_SESSION['customer_email'], $_SESSION['logged_in'], $_SESSION['website_login']);
+    unset($_SESSION['backend_access_token'], $_SESSION['backend_refresh_token'], $_SESSION['evershop_session_cookies'], $_SESSION['auth_backend'], $_SESSION['customer_id'], $_SESSION['customer_name'], $_SESSION['customer_email'], $_SESSION['customer_phone'], $_SESSION['auth_notice'], $_SESSION['logged_in'], $_SESSION['website_login']);
 }
 
 function customer_backend_otp(string $action, array $payload): array {

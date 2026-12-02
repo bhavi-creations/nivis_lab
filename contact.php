@@ -1,4 +1,11 @@
-<?php include 'navbar.php'; ?>
+<?php
+require_once __DIR__ . '/customer_auth.php';
+$contactFeedback = $_SESSION['contact_form'] ?? [];
+unset($_SESSION['contact_form']);
+$contactStatus = $contactFeedback['status'] ?? '';
+$contactValues = $contactFeedback['values'] ?? [];
+include 'navbar.php';
+?>
 <!-- Bootstrap 5 -->
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -405,9 +412,17 @@ Vishakahapatnam -530045.
             <!-- CENTER FORM -->
             <div class="col-lg-4 contact-form-col">
 
-                <div class="contact-form-card">
+                <div class="contact-form-card" id="contact-form">
 
                     <h2 class="form-title">Send Us a Message</h2>
+
+                    <?php if ($contactStatus === 'sent'): ?>
+                        <p class="alert alert-success" role="status">Your message was sent successfully.</p>
+                    <?php elseif ($contactStatus === 'invalid'): ?>
+                        <p class="alert alert-warning" role="alert">Please enter your name, a valid email address and a message.</p>
+                    <?php elseif ($contactStatus === 'unavailable'): ?>
+                        <p class="alert alert-warning" role="alert">We couldn't send your message. Please try again or email us at <a href="mailto:contact@nivislabs.in">contact@nivislabs.in</a>.</p>
+                    <?php endif; ?>
 
                     <form action="contact-process.php" method="post">
 
@@ -419,6 +434,7 @@ Vishakahapatnam -530045.
                                 type="text"
                                 name="name"
                                 class="form-control"
+                                value="<?= customer_escape($contactValues['name'] ?? '') ?>"
                                 required
                             >
                         </div>
@@ -432,6 +448,7 @@ Vishakahapatnam -530045.
                                 type="email"
                                 name="email"
                                 class="form-control"
+                                value="<?= customer_escape($contactValues['email'] ?? '') ?>"
                                 required
                             >
                         </div>
@@ -445,6 +462,7 @@ Vishakahapatnam -530045.
                                 type="tel"
                                 name="phone"
                                 class="form-control"
+                                value="<?= customer_escape($contactValues['phone'] ?? '') ?>"
                             >
                         </div>
 
@@ -457,7 +475,7 @@ Vishakahapatnam -530045.
                                 name="message"
                                 class="form-control"
                                 required
-                            ></textarea>
+                            ><?= customer_escape($contactValues['message'] ?? '') ?></textarea>
                         </div>
 
 
