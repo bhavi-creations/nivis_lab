@@ -13,6 +13,7 @@ if (empty($_SESSION['csrf']) || !hash_equals($_SESSION['csrf'], customer_value('
     header('Location: login.php?mode=login' . $returnSuffix); exit;
 }
 $mode = customer_value('mode') === 'signup' ? 'signup' : 'login';
+$purpose = $mode === 'signup' ? 'registration' : 'signin';
 $email = strtolower(customer_value('email') ?: customer_value('username'));
 $name = customer_value('name'); $address = customer_value('address'); $phone = customer_value('phone');
 $challengeId = customer_value('challenge_id'); $otpCode = customer_value('otp_code');
@@ -21,6 +22,9 @@ $_SESSION['auth_old'] = compact('email','name','address','phone','country','prov
 try {
     if (($_SESSION['login_attempts'] ?? 0) >= 5 && time() - ($_SESSION['login_attempt_time'] ?? 0) < 300) throw new RuntimeException('Too many attempts. Please try again in five minutes.');
     if (time() - ($_SESSION['login_attempt_time'] ?? 0) >= 300) $_SESSION['login_attempts'] = 0;
+    if (!customer_otp_challenge_matches($challengeId, $purpose, $phone)) {
+        throw new RuntimeException('Use the latest WhatsApp code for this number, or request a new code.');
+    }
     if ($mode === 'signup') {
         if ($name === '' || strlen($name) > 120 || $address === '' || strlen($address) > 255 || strlen($email) > 254 || !filter_var($email, FILTER_VALIDATE_EMAIL) || !preg_match('/^\+[1-9][0-9]{7,14}$/D', $phone) || !preg_match('/^[A-Z]{2}$/D', $country) || $province === '' || strlen($province) > 100 || $postcode === '' || strlen($postcode) > 20 || !preg_match('/^[0-9]{6}$/D', $otpCode) || !preg_match('/^[0-9a-f-]{36}$/iD', $challengeId)) throw new RuntimeException('Complete the registration details and enter the six-digit WhatsApp code.');
         $countries = json_decode(file_get_contents(__DIR__ . '/assets/customer-countries.json'), true)['data']['countries'];
@@ -48,7 +52,9 @@ try {
     } else {
         if (!preg_match('/^\+[1-9][0-9]{7,14}$/D', $phone) || !preg_match('/^[0-9]{6}$/D', $otpCode) || !preg_match('/^[0-9a-f-]{36}$/iD', $challengeId)) throw new RuntimeException('Enter your WhatsApp number and the six-digit verification code.');
         try {
-            $verified = customer_backend_otp('verify', ['phone' => $phone, 'code' => $otpCode, 'challengeId' => $challengeId]);
+            $verified = customer_backend_otp('verify', [
+                'phone' => $phone, 'code' => $otpCode, 'challengeId' => $challengeId, 'purpose' => $purpose
+            ]);
             $customer = $verified['customer'] ?? null;
             if (!$customer || empty($customer['customer_id'])) throw new CustomerBackendException('The WhatsApp number could not be signed in.');
         }
@@ -75,10 +81,5 @@ try {
     header('Location: login.php'); exit;
 } catch (RuntimeException $error) {
     $_SESSION['auth_error'] = $error->getMessage();
-    if (preg_match('/^[0-9a-f-]{36}$/iD', $challengeId)) {
-        $_SESSION['auth_challenge_id'] = $challengeId;
-        $_SESSION['auth_challenge_purpose'] = $mode === 'signup' ? 'registration' : 'signin';
-        $_SESSION['auth_resend_phone_hash'] = hash('sha256', $phone);
-    }
 }
 header('Location: login.php?mode=' . $mode . $returnSuffix); exit;

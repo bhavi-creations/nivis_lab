@@ -14,7 +14,7 @@ php tools/check-customer-backend.php
 
 Isolated HTTP integration tests (never use production as the fixture):
 1. php -S 127.0.0.1:8097 tests/customer-backend-router.php
-2. In another shell set EVERSHOP_BASE_URL=http://127.0.0.1:8097, then php -S 127.0.0.1:8098
+2. In another shell set EVERSHOP_BASE_URL=http://127.0.0.1:8097, NIVIS_SMTP_HOST=127.0.0.1 and NIVIS_SMTP_PORT=1, then php -S 127.0.0.1:8098
 3. php tests/customer-auth.test.php
 On restricted systems use -d session.save_path=<writable temporary directory> for server 2.
 

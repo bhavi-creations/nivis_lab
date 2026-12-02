@@ -740,7 +740,7 @@
 
                                     <span>
                                         <i class="far fa-clock"></i>
-                                        Mon - Sat
+                                        Mon - Sat  :  9AM - 9PM
                                     </span>
 
                                 </div>

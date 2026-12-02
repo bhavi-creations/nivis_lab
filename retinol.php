@@ -7,7 +7,7 @@
         <div class="row">
             <div class="col-12">
                 <div class="breadcrumb-text">
-                    Home / Retinol
+                    <a href="index.php" class="text-reset text-decoration-none">Home</a> / Retinol
                 </div>
             </div>
         </div>

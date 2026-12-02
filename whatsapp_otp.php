@@ -47,11 +47,16 @@ try {
     if ($action === 'verify') {
         $purpose = ($input['purpose'] ?? '') === 'registration' ? 'registration' : 'signin';
         $payload = ['phone' => $phone, 'code' => trim((string)($input['code'] ?? '')), 'challengeId' => (string)($input['challengeId'] ?? '')];
+        if (!customer_otp_challenge_matches($payload['challengeId'], $purpose, $phone)) {
+            otp_json_error('Use the latest WhatsApp code for this number, or request a new code.');
+        }
         if ($purpose === 'registration') {
             $payload['registration'] = [
                 'fullName' => trim((string)($input['registration']['fullName'] ?? '')),
                 'email' => strtolower(trim((string)($input['registration']['email'] ?? '')))
             ];
+        } else {
+            $payload['purpose'] = $purpose;
         }
         $result = customer_backend_otp('verify', $payload);
         echo json_encode(['data' => $result], JSON_UNESCAPED_SLASHES);

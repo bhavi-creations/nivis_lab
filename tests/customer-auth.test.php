@@ -1,26 +1,62 @@
 <?php
 if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
-// Requires isolated fixture backend :8097 and application server :8098.
+// Requires fixture backend :8097 and application server :8098 with local-only SMTP.
 $cookie = tempnam(sys_get_temp_dir(),'nivis-backend-');
-function account_request($path,$payload=null) {
+function account_request($path,$payload=null,$json=false) {
     global $cookie;
     $ch=curl_init('http://127.0.0.1:8098/'.$path);
     curl_setopt_array($ch,[CURLOPT_RETURNTRANSFER=>true,CURLOPT_HEADER=>true,CURLOPT_COOKIEJAR=>$cookie,CURLOPT_COOKIEFILE=>$cookie,CURLOPT_TIMEOUT=>10]);
-    if($payload!==null) curl_setopt($ch,CURLOPT_POSTFIELDS,http_build_query($payload));
+    if ($payload !== null) {
+        curl_setopt($ch, CURLOPT_POSTFIELDS, $json ? json_encode($payload) : http_build_query($payload));
+        if ($json) curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
+    }
     $raw=curl_exec($ch); $status=curl_getinfo($ch,CURLINFO_HTTP_CODE); curl_close($ch);
     if($raw===false) throw new Exception('Test server unavailable');
     return [$status,substr($raw,strpos($raw,"\r\n\r\n")+4),$raw];
 }
 function expect_account($condition,$description) { if(!$condition) throw new Exception($description); echo "PASS: $description\n"; }
+function request_account_otp($csrf, $phone, $purpose) {
+    $payload = ['action'=>'request','csrf'=>$csrf,'phone'=>$phone,'purpose'=>$purpose];
+    if ($purpose === 'registration') $payload['registration'] = ['fullName'=>'Backend Customer','email'=>'backend-test@example.invalid'];
+    [$status,$json] = account_request('whatsapp_otp.php', $payload, true);
+    $challengeId = json_decode($json, true)['data']['challengeId'] ?? '';
+    expect_account($status === 200 && $challengeId !== '', "Requests a WhatsApp code for $purpose");
+    return $challengeId;
+}
 try {
     [$status,$html]=account_request('login.php?mode=signup');
     expect_account($status===200 && strpos($html,'Andhra Pradesh')!==false,'Signup renders backend country/state choices');
     preg_match('/name="csrf" value="([a-f0-9]+)"/',$html,$match); $csrf=$match[1];
     account_request('check_login.php',['csrf'=>'bad','mode'=>'login']);
     [, $html]=account_request('login.php?mode=login'); expect_account(strpos($html,'session expired')!==false,'CSRF protected');
-    account_request('check_login.php',['csrf'=>$csrf,'mode'=>'login','email'=>'backend-test@example.invalid','password'=>'wrong']);
-    [, $html]=account_request('login.php?mode=login'); expect_account(strpos($html,'Invalid email or password')!==false,'Backend rejects wrong password');
-    account_request('check_login.php',['csrf'=>$csrf,'mode'=>'login','email'=>'backend-test@example.invalid','password'=>'BackendTest123']);
+    $phone = '+919876543210';
+    $registrationChallenge = request_account_otp($csrf, $phone, 'registration');
+    [$status] = account_request('check_login.php', [
+        'csrf'=>$csrf,'mode'=>'signup','phone'=>$phone,'otp_code'=>'012345','challenge_id'=>$registrationChallenge,
+        'name'=>'Backend Customer','email'=>'backend-test@example.invalid','address'=>'Backend address',
+        'country'=>'IN','province'=>'IN-AP','postcode'=>'533101'
+    ]);
+    [, $html] = account_request('login.php');
+    expect_account($status === 302 && strpos($html, 'Your account is ready.') !== false, 'Signup verifies the WhatsApp code and creates an account');
+    account_request('logout.php');
+
+    [, $html] = account_request('login.php?mode=login');
+    preg_match('/name="csrf" value="([a-f0-9]+)"/', $html, $match);
+    $csrf = $match[1];
+    $loginChallenge = request_account_otp($csrf, $phone, 'signin');
+    $login = ['csrf'=>$csrf,'mode'=>'login','phone'=>$phone,'challenge_id'=>$loginChallenge];
+    account_request('check_login.php', $login + ['otp_code'=>'012345']);
+    [, $html] = account_request('login.php?mode=login');
+    expect_account(strpos($html, 'The verification code is invalid or expired.') !== false, 'Signup code is rejected for login');
+    expect_account(strpos($html, 'name="challenge_id" value="' . $loginChallenge . '"') !== false, 'Users can retry a mistyped code');
+
+    $latestChallenge = request_account_otp($csrf, $phone, 'signin');
+    account_request('check_login.php', $login + ['otp_code'=>'654321']);
+    [, $html] = account_request('login.php?mode=login');
+    expect_account(strpos($html, 'Use the latest WhatsApp code') !== false
+        && strpos($html, 'name="challenge_id" value="' . $latestChallenge . '"') !== false, 'Resending keeps the latest challenge after a stale submission');
+    $login['challenge_id'] = $latestChallenge;
+    account_request('check_login.php', $login + ['otp_code'=>'654322']);
     [, $json]=account_request('account_dashboard.php'); $data=json_decode($json,true);
     expect_account(($data['customer']['name']??'')==='Backend Customer','Dashboard uses backend profile');
     expect_account(($data['orders'][0]['order_id']??'')==='BACKEND-001' && $data['orders'][0]['items'][0]['quantity']===2,'Dashboard uses backend orders and quantities');

@@ -6,7 +6,7 @@
         <div class="row">
             <div class="col-12">
                 <div class="breadcrumb-text">
-                    Home / About Nivis Labs
+                    <a href="index.php" class="text-reset text-decoration-none">Home</a> / About Nivis Labs
                 </div>
             </div>
         </div>

@@ -7,7 +7,7 @@
         <div class="row">
             <div class="col-12">
                 <div class="breadcrumb-text">
-                    Home / Alpha Arbutin
+                    <a href="index.php" class="text-reset text-decoration-none">Home</a> / Alpha Arbutin
                 </div>
             </div>
         </div>

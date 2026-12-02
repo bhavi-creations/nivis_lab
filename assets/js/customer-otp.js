@@ -12,6 +12,7 @@
     const message = document.getElementById('otp-message');
     const csrf = form.querySelector('[name="csrf"]')?.value || '';
     let cooldownTimer;
+    let requestingCode = false;
 
     const validateDetailsBeforeCode = () => {
         const fields = [phoneInput];
@@ -51,8 +52,8 @@
         message.textContent = '';
         form.dataset.challenge = '';
         if (cooldownTimer) window.clearInterval(cooldownTimer);
-        requestButton.disabled = false;
-        requestButton.textContent = 'Send WhatsApp code';
+        requestButton.disabled = requestingCode;
+        requestButton.textContent = requestingCode ? 'Sending code…' : 'Send WhatsApp code';
     };
 
     const startCooldown = (seconds) => {
@@ -78,9 +79,12 @@
     requestButton?.addEventListener('click', async () => {
         // The code field is required only to finish sign-in/registration. It
         // must not prevent requesting a replacement code after a failed entry.
-        if (!validateDetailsBeforeCode()) return;
+        if (requestingCode || !validateDetailsBeforeCode()) return;
+        const requestedPhone = phoneInput.value.trim();
+        requestingCode = true;
         requestButton.disabled = true;
         requestButton.textContent = 'Sending code…';
+        finishButton.disabled = true;
         message.hidden = true;
         const registration = form.dataset.purpose === 'registration' ? {
             fullName: form.elements.name.value.trim(),
@@ -95,7 +99,7 @@
                     action: 'request',
                     csrf,
                     purpose: form.dataset.purpose,
-                    phone: phoneInput.value.trim(),
+                    phone: requestedPhone,
                     registration
                 })
             });
@@ -109,7 +113,11 @@
             if (!response.ok) throw new Error(result.error || 'We could not send a code. Please try again.');
             const challengeId = result.data?.challengeId;
             if (!challengeId) throw new Error('The verification request could not be confirmed. Please try again.');
+            if (phoneInput.value.trim() !== requestedPhone) {
+                throw new Error('Request a code for your updated WhatsApp number.');
+            }
             challengeInput.value = challengeId;
+            codeInput.value = '';
             const resendAfter = Number(result.data?.resendAfter) || 60;
             const resendAt = Date.now() + resendAfter * 1000;
             if (resendAtInput) resendAtInput.value = String(resendAt);
@@ -130,10 +138,17 @@
                 requestButton.disabled = false;
                 requestButton.textContent = challengeInput.value ? 'Send another code' : 'Send WhatsApp code';
             }
+        } finally {
+            requestingCode = false;
+            finishButton.disabled = false;
         }
     });
 
     form.addEventListener('submit', (event) => {
+        if (requestingCode) {
+            event.preventDefault();
+            return;
+        }
         if (!challengeInput.value) {
             event.preventDefault();
             showMessage('Request a WhatsApp code before continuing.', true);

@@ -2,7 +2,7 @@
 
 <!-- Breadcrumb -->
 <div class="breadcrumb-bar">
-    <a href="#">Home</a> /
+    <a href="index.php">Home</a> /
     <a href="#">3%
         Niacinamide
         Oil-Free Moisturizer</a>

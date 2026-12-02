@@ -2,7 +2,7 @@
 
 <!-- Breadcrumb -->
 <div class="breadcrumb-bar">
-    <a href="#">Home</a> /
+    <a href="index.php">Home</a> /
     <a href="#">Vitamin C Brightening Moisturizer</a>
 </div>
 

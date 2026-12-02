@@ -5,7 +5,7 @@
 
 <!-- BREADCRUMB -->
 <div class="breadcrumb-row">
-  <a href="#">Home</a> /Sunscreens
+  <a href="index.php">Home</a> /Sunscreens
 </div>
 
 <!-- PAGE TITLE -->

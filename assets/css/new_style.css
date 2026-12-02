@@ -5294,7 +5294,8 @@
 
 
 .new_navbr_section__mobile_logo img {
-    width: 150px;
+    width: 65px;
+    /* width: 150px; */
     max-width: 100%;
     height: auto;
 

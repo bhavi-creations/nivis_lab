@@ -3,7 +3,7 @@
 <img src="./assets/img/face-wash.webp" alt="" class="img-fluid">
 
 <div class="breadcrumb-row">
-  <a href="#">Home</a> / Face Wash
+  <a href="index.php">Home</a> / Face Wash
 </div>
 
 <h1 class="page-title">Face Wash</h1>

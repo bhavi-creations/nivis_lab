@@ -1,7 +1,7 @@
 <?php include 'navbar.php' ;?>
     <!-- Breadcrumb -->
     <div class="breadcrumb-bar">
-        <a href="#">Home</a> /
+        <a href="index.php">Home</a> /
         <a href="#">Panthenol Hydrating Gel Sunscreen SPF 60 PA++++</a>
     </div>
 

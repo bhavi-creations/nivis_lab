@@ -5,7 +5,7 @@
 
 <!-- BREADCRUMB -->
 <div class="breadcrumb-row">
-  <a href="#">Home</a> /Moisturizers
+  <a href="index.php">Home</a> /Moisturizers
 </div>
 
 <!-- PAGE TITLE -->

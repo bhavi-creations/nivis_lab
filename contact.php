@@ -320,7 +320,7 @@
 
         <!-- Breadcrumb -->
         <div class="contact-breadcrumb">
-            <a href="#">Home</a>
+            <a href="index.php">Home</a>
             <span>›</span>
             <span>Contact Us</span>
         </div>

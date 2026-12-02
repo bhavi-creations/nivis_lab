@@ -19,7 +19,7 @@
         <div class="How_Tos_header">
             <nav aria-label="breadcrumb" class="mb-4">
                 <ol class="breadcrumb justify-content-start small">
-                    <li class="breadcrumb-item"><a href="#" class="text-secondary text-decoration-none">Home</a></li>
+                    <li class="breadcrumb-item"><a href="index.php" class="text-secondary text-decoration-none">Home</a></li>
                     <li class="breadcrumb-item active" aria-current="page">How-Tos</li>
                 </ol>
             </nav>

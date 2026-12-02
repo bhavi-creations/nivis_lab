@@ -235,7 +235,7 @@
 
                 <li>
                     <a href="skinthesis.php">
-                        Skinthesis
+                        Thesis
                     </a>
                 </li>
 
@@ -303,7 +303,7 @@
 
                 <li>
                     <a href="terms_condition.php">
-                        Terms of Service
+                        Terms And Conditions
                     </a>
                 </li>
 

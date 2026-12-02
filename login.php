@@ -10,16 +10,14 @@ $_SESSION['csrf'] = $_SESSION['csrf'] ?? bin2hex(random_bytes(32));
 $signup = ($_GET['mode'] ?? 'signup') !== 'login';
 $error = $_SESSION['auth_error'] ?? '';
 $old = $_SESSION['auth_old'] ?? [];
-$challengeId = (($_SESSION['auth_challenge_purpose'] ?? '') === ($signup ? 'registration' : 'signin')) ? (string)($_SESSION['auth_challenge_id'] ?? '') : '';
+$sessionChallengeId = (string)($_SESSION['auth_challenge_id'] ?? '');
 $oldPhone = (string)($old['phone'] ?? '');
+$challengeId = customer_otp_challenge_matches($sessionChallengeId, $signup ? 'registration' : 'signin', $oldPhone)
+    ? $sessionChallengeId : '';
 $resendAt = 0;
-$savedPhoneHash = (string)($_SESSION['auth_resend_phone_hash'] ?? '');
-if ($challengeId !== '' && $oldPhone !== '' && preg_match('/^[a-f0-9]{64}$/D', $savedPhoneHash) && hash_equals($savedPhoneHash, hash('sha256', $oldPhone))) {
+if ($challengeId !== '') {
     $resendAt = (int)($_SESSION['auth_resend_at_ms'] ?? 0);
     if ($resendAt <= (int)floor(microtime(true) * 1000) || $resendAt > (int)floor(microtime(true) * 1000) + 120000) $resendAt = 0;
-}
-if (($_SESSION['auth_challenge_purpose'] ?? '') !== ($signup ? 'registration' : 'signin')) {
-    unset($_SESSION['auth_challenge_id'], $_SESSION['auth_challenge_purpose'], $_SESSION['auth_resend_at_ms'], $_SESSION['auth_resend_phone_hash']);
 }
 unset($_SESSION['auth_error'], $_SESSION['auth_old']);
 ?>
@@ -224,7 +222,7 @@ unset($_SESSION['auth_error'], $_SESSION['auth_old']);
         <?php endif; ?>
     </main>
 <script src="assets/js/account-address.js?v=2" defer></script>
-<script src="assets/js/customer-otp.js?v=3" defer></script>
+<script src="assets/js/customer-otp.js?v=4" defer></script>
 </body>
 
 </html>

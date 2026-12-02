@@ -2,7 +2,7 @@
 
 <!-- Breadcrumb -->
 <div class="breadcrumb-bar">
-  <a href="#">Home</a> /
+  <a href="index.php">Home</a> /
   <a id="breadcrumbProduct" href="#">10% Niacinamide Spot Correcting Serum</a>
 </div>
 

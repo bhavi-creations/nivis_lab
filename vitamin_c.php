@@ -7,7 +7,7 @@
         <div class="row">
             <div class="col-12">
                 <div class="breadcrumb-text">
-                    Home / Vitamin C
+                    <a href="index.php" class="text-reset text-decoration-none">Home</a> / Vitamin C
                 </div>
             </div>
         </div>

@@ -16,6 +16,12 @@ function customer_value($key) {
     return isset($_POST[$key]) && is_string($_POST[$key]) ? trim($_POST[$key]) : '';
 }
 function customer_escape($value) { return htmlspecialchars($value, ENT_QUOTES, 'UTF-8'); }
+function customer_otp_challenge_matches(string $challengeId, string $purpose, string $phone): bool {
+    return $challengeId !== ''
+        && hash_equals((string)($_SESSION['auth_challenge_id'] ?? ''), $challengeId)
+        && ($_SESSION['auth_challenge_purpose'] ?? '') === $purpose
+        && hash_equals((string)($_SESSION['auth_resend_phone_hash'] ?? ''), hash('sha256', $phone));
+}
 function customer_login($customer) {
     session_regenerate_id(true);
     $_SESSION['customer_id'] = (int)$customer['id'];

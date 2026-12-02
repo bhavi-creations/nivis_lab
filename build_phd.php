@@ -82,7 +82,7 @@
     <div class="container" style="max-width: 800px;">
       <nav aria-label="breadcrumb">
         <ol class="breadcrumb small">
-          <li class="breadcrumb-item"><a href="#" class="text-dark">Home</a></li>
+          <li class="breadcrumb-item"><a href="index.php" class="text-dark">Home</a></li>
           <li class="breadcrumb-item active">Let's Build @ Nivis Labs</li>
         </ol>
       </nav>

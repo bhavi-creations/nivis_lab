@@ -5,7 +5,7 @@
 
 <!-- BREADCRUMB -->
 <div class="breadcrumb-row">
-  <a href="#">Home</a> / Face Serums &amp; Treatments
+  <a href="index.php">Home</a> / Face Serums &amp; Treatments
 </div>
 
 <!-- PAGE TITLE -->
