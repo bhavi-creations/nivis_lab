@@ -153,7 +153,7 @@ function fetchAllCatalogProducts()
                     name
                     description
                     urlKey
-                    price { regular { text } }
+                    price { regular { value text } }
                     image { url }
                     gallery { url }
                     attributeIndex {
@@ -463,7 +463,7 @@ function normalizeProduct($product)
         $price = $product["price"];
     }
 
-    $numericPrice = (float) preg_replace('/[^0-9.]/', '', (string) $price);
+    $numericPrice = nestedValue($product, ["price", "regular", "value"], preg_replace('/[^0-9.]/', '', (string) $price));
     $productSlug = $product["urlKey"] ?? $product["url_key"] ?? "";
     $categoryName = normalizeText($product["category"] ?? "");
     $attributes = $product["attributeIndex"] ?? [];
@@ -532,7 +532,7 @@ function normalizeProduct($product)
         "subtitle" => $displayDescription,
         "description" => $displayDescription,
         "price" => $price,
-        "priceNumber" => (int) round($numericPrice),
+        "priceNumber" => (float) $numericPrice,
         "imageUrl" => $images[0] ?? normalizeImageUrl($primaryImage),
         "secondaryImageUrl" => $secondaryImage,
         "images" => $images,
@@ -817,7 +817,7 @@ function fetchProductsByCategorySlug($slug)
                 subtitle
                 urlKey
                 url_key
-                price { regular { text } }
+                price { regular { value text } }
                 image { url }
                 gallery { url }
                 attributeIndex {

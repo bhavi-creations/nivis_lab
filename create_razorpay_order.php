@@ -497,9 +497,9 @@ if ($cartId === '') {
     }
 }
 
-// Make sure EverShop applies the site-wide discount before it totals the order
-// (keeps a customer coupon if one is already on the cart).
-site_discount_apply($cartId);
+if (!site_discount_remove_legacy($cartId)) {
+    jsonResponse(['success' => false, 'message' => 'Cart totals could not be refreshed. Please retry.'], 502);
+}
 
 $paymentMethodCode = trim((string) ($input['payment_method'] ?? 'razorpay'));
 $availableMethodsResult = postJson($baseUrl . '/graphql', [

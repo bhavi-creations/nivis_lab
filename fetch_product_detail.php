@@ -144,6 +144,7 @@ function normalizeProduct($product)
     if (isset($product["price"]) && !is_array($product["price"])) {
         $price = $product["price"];
     }
+    $numericPrice = nestedValue($product, ["price", "regular", "value"], preg_replace('/[^0-9.]/', '', (string) $price));
 
     $productSlug = normalizeText($product["urlKey"] ?? $product["url_key"] ?? "");
     $categoryName = normalizeText($product["category"] ?? "");
@@ -221,7 +222,7 @@ function normalizeProduct($product)
         "benefits" => $benefits,
         "howToUse" => "Use as directed on the product label. Patch test before first use and apply consistently as part of your skincare routine.",
         "price" => normalizeText($price),
-        "priceNumber" => (int) round((float) preg_replace('/[^0-9.]/', '', (string) $price)),
+        "priceNumber" => (float) $numericPrice,
         "imageUrl" => $images[0],
         "secondaryImageUrl" => $images[1] ?? $images[0],
         "images" => $images,
@@ -409,7 +410,7 @@ for ($page = 1; $page <= $maxPages; $page++) {
                 name
                 description
                 urlKey
-                price { regular { text } }
+                price { regular { value text } }
                 image { url }
                 gallery { url }
                 attributeIndex {

@@ -105,7 +105,7 @@ include 'navbar.php';
                             <button type="button" class="btn checkout-coupon-action" id="applyCouponBtn">Apply</button>
                             <button type="button" class="btn checkout-coupon-action d-none" id="removeCouponBtn">Remove</button>
                         </div>
-                        <p class="small text-muted mt-2 mb-0" id="checkoutCouponHint">Use code <strong>&quot;BYEONE&quot;</strong></p>
+                        <p class="small text-muted mt-2 mb-0" id="checkoutCouponHint">Use code <strong>&quot;YEAREND26&quot;</strong></p>
                         <div class="small mt-2" id="couponMessage" role="status" aria-live="polite"></div>
                     </div>
                     <div class="d-flex justify-content-between mb-2">
@@ -113,7 +113,7 @@ include 'navbar.php';
                         <strong id="checkoutSubtotal">₹0</strong>
                     </div>
                     <div class="d-flex justify-content-between mb-2 d-none" id="checkoutDiscountRow">
-                        <span class="checkout-discount-label">Discount</span>
+                        <span>Coupon discount</span>
                         <strong class="text-success" id="checkoutDiscount">−₹0</strong>
                     </div>
                     <div class="d-flex justify-content-between mb-2">
@@ -156,7 +156,7 @@ include 'navbar.php';
                 <div id="shippingConfirmItems" class="d-grid gap-3 mb-3" style="max-height: 260px; overflow-y: auto;"></div>
                 <div class="border-top pt-3">
                     <div class="d-flex justify-content-between mb-2"><span>Subtotal</span><strong id="shippingConfirmSubtotal"></strong></div>
-                    <div class="d-flex justify-content-between mb-2 d-none" id="shippingConfirmDiscountRow"><span class="checkout-discount-label">Discount</span><strong class="text-success" id="shippingConfirmDiscount"></strong></div>
+                    <div class="d-flex justify-content-between mb-2 d-none" id="shippingConfirmDiscountRow"><span>Coupon discount</span><strong class="text-success" id="shippingConfirmDiscount"></strong></div>
                     <div class="d-flex justify-content-between mb-2"><span>Shipping</span><strong id="shippingConfirmAmount"></strong></div>
                     <div class="d-flex justify-content-between border-top pt-2 fs-5"><span class="fw-semibold">Total</span><strong id="shippingConfirmTotal"></strong></div>
                 </div>
@@ -246,8 +246,7 @@ include 'navbar.php';
     }
 
     function formatPrice(value) {
-        const amount = Number(value || 0);
-        return `₹${amount.toFixed(0)}`;
+        return window.NivisPricing.format(value);
     }
 
     function formatShipping(amount) {
@@ -268,7 +267,7 @@ include 'navbar.php';
 
     function renderEstimatedShipping(cart) {
         if (quotedShipping) return;
-        const subtotal = cartPricing?.subTotal?.value ?? window.NivisCart?.listTotal?.(cart.items) ?? cart.total;
+        const subtotal = cartPricing?.subTotal?.value ?? cart.total;
         renderShippingAmount(shippingEl, Number(subtotal) > freeShippingThreshold ? 0 : null, standardShippingAmount);
     }
 
@@ -289,21 +288,7 @@ include 'navbar.php';
         discountEl.textContent = `−${formatPrice(discount)}`;
         totalEl.textContent = priceText(cartPricing?.grandTotal, cart.total);
         renderEstimatedShipping(cart);
-        // The automatic site-wide coupon (10% off) is not a customer code: keep the box free.
-        // A customer coupon replaces it in EverShop and carries the site 10% plus its own.
-        const siteDiscount = Boolean(cartPricing?.siteDiscount);
-        const sitePercent = window.NivisPricing?.DISCOUNT_PERCENT || 10;
-        const subtotalValue = Number(cartPricing?.subTotal?.value || 0);
-        const discountPercent = subtotalValue > 0 ? Math.round(discount / subtotalValue * 100) : 0;
-        const discountLabel = siteDiscount
-            ? `Discount (${sitePercent}% off)`
-            : (discountPercent > sitePercent
-                ? `Discount (${sitePercent}% + ${discountPercent - sitePercent}% coupon)`
-                : (discount > 0 ? 'Coupon discount' : 'Discount'));
-        document.querySelectorAll('.checkout-discount-label').forEach((label) => {
-            label.textContent = discountLabel;
-        });
-        appliedCoupon = siteDiscount ? '' : String(cartPricing?.coupon || '');
+        appliedCoupon = String(cartPricing?.coupon || '');
         couponInput.value = appliedCoupon;
         applyCouponBtn.classList.toggle('d-none', Boolean(appliedCoupon));
         removeCouponBtn.classList.toggle('d-none', !appliedCoupon);
@@ -402,7 +387,7 @@ include 'navbar.php';
                 </div>
                 <div class="nivis-checkout-item__copy">
                     <div class="fw-semibold">${item.name || 'Product'}</div>
-                    <div class="text-muted small">${window.NivisPricing.format(window.NivisPricing.sale(item.price))} × ${item.quantity || 1}</div>
+                    <div class="text-muted small">${formatPrice(item.price)} × ${item.quantity || 1}</div>
                 </div>
                 <div class="nivis-checkout-item__total fw-semibold">${window.NivisPricing.html(Number(item.price || 0) * Number(item.quantity || 1))}</div>
             </div>
@@ -427,12 +412,12 @@ include 'navbar.php';
             name.textContent = item.name || 'Product';
             const quantity = document.createElement('div');
             quantity.className = 'small text-muted';
-            quantity.textContent = `${formatPrice(window.NivisPricing.sale(item.price))} × ${item.quantity || 1}`;
+            quantity.textContent = `${formatPrice(item.price)} × ${item.quantity || 1}`;
             details.append(name, quantity);
 
             const lineTotal = document.createElement('strong');
             lineTotal.className = 'text-nowrap';
-            lineTotal.textContent = formatPrice(window.NivisPricing.sale(Number(item.price || 0) * Number(item.quantity || 1)));
+            lineTotal.textContent = formatPrice(Number(item.price || 0) * Number(item.quantity || 1));
             row.append(details, lineTotal);
             shippingConfirmItemsEl.append(row);
         });

@@ -53,9 +53,9 @@
     <link rel="stylesheet" href="./assets/css/new_style.css?v=32">
     <link rel="stylesheet" href="./assets/css/theme.css?v=18">
     <link rel="stylesheet" href="./assets/css/skin-experience.css?v=6">
-    <link rel="stylesheet" href="./assets/css/product-pricing.css?v=3">
+    <link rel="stylesheet" href="./assets/css/product-pricing.css?v=4">
     <link rel="stylesheet" href="./assets/css/order-tracking.css?v=1">
-    <script src="./assets/js/product-pricing.js?v=4"></script>
+    <script src="./assets/js/product-pricing.js?v=5"></script>
 
     <style>
         /* A global "button:hover { background:#7d0c14 }" rule turned these navbar buttons
@@ -1082,7 +1082,7 @@
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="./assets/js/graphql-client.js?v=7"></script>
+    <script src="./assets/js/graphql-client.js?v=8"></script>
     <script src="./assets/js/search-suggestions.js?v=9"></script>
 
 
@@ -1093,7 +1093,7 @@
         if (!track) return;
 
         const offer = {
-            text: 'GET 10% OFF ON ALL ORDERS',
+            text: 'GET 20% OFF ON ALL ORDERS',
             code: 'YEAREND26',
             shipping: 'FREE SHIPPING ON ORDERS ABOVE ₹500'
         };

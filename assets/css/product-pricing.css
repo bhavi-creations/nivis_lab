@@ -1,31 +1,8 @@
-.nivis-price-pair {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 3px 8px;
-    max-width: 100%;
-    line-height: 1.4;
-}
-.nivis-price-pair .nivis-price-reference {
-    color: #a8b5bf;
-    font-size: .78em;
-    font-weight: 400;
-    text-decoration: line-through;
+.nivis-price-current {
+    color: #c7a66a;
     white-space: nowrap;
-}
-.nivis-price-pair .nivis-price-current {
-    color: inherit;
-    font-size: inherit;
-    font-weight: inherit;
-    white-space: nowrap;
-    color:#c7a66a;
 }
 .nivis-theme .price-row { flex-wrap: wrap; }
-.step-price .nivis-price-pair {
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 0;
-}
 .nivis-search-result__price {
     margin-top: 3px;
     font-size: 13px;
@@ -55,17 +32,3 @@
     min-width: 0;
     overflow-wrap: anywhere;
 }
-.nivis-price-pair .nivis-price-off {
-    display: inline-block;
-    padding: 1px 6px;
-    border-radius: 4px;
-    background: #075563;
-    color: #ffffff;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: .4px;
-    line-height: 1.5;
-    white-space: nowrap;
-    align-self: center;
-}
-.step-price .nivis-price-pair .nivis-price-off { align-self: flex-end; }

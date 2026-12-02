@@ -625,8 +625,7 @@
     let cartOffcanvas = null;
 
     function formatPrice(value) {
-        const amount = Number(value || 0);
-        return isNaN(amount) ? '₹0' : `₹${amount.toFixed(0)}`;
+        return window.NivisPricing.format(value);
     }
 
     function getProductInfoFromCard(card) {
@@ -635,8 +634,8 @@
         const priceEl = card.querySelector('.product-price');
         const imgEl = card.querySelector('.product-img-wrap img.img-primary, .product-img-wrap img, img');
         const name = nameEl ? nameEl.textContent.trim() : 'Product';
-        const salePriceEl = card.querySelector('[data-list-price]');
-        const priceText = String(card.dataset.price || card.dataset.productPrice || salePriceEl?.dataset.listPrice || priceEl?.textContent || '0')
+        const legacyPriceEl = card.querySelector('[data-list-price]');
+        const priceText = String(card.dataset.price || card.dataset.productPrice || legacyPriceEl?.dataset.listPrice || priceEl?.textContent || '0')
             .replace(/,/g, '').replace(/[^0-9.]/g, '').trim();
         const sku = card.dataset.sku || card.dataset.productSku || card.dataset.productCode || '';
 
@@ -755,8 +754,7 @@
             return;
         }
 
-        const listTotal = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
-        const totalAmount = window.NivisPricing ? window.NivisPricing.sale(listTotal) : listTotal;
+        const totalAmount = window.NivisCart?.total(cartItems) ?? cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
         const productHtml = cartItems.map(item => `
             <div class="nivis-cart-item mb-3 pb-3 border-bottom">
@@ -765,7 +763,7 @@
                 </div>
                 <div class="nivis-cart-item__copy">
                     <div class="fw-bold" style="font-size: 14px;">${item.name}</div>
-                    <div class="text-muted small">${window.NivisPricing.format(window.NivisPricing.sale(item.price))} × ${item.quantity}</div>
+                    <div class="text-muted small">${formatPrice(item.price)} × ${item.quantity}</div>
                 </div>
                 <div class="nivis-cart-item__total fw-bold">${window.NivisPricing.html(item.price * item.quantity)}</div>
                 <button onclick="removeFromCart('${item.id}')" class="nivis-cart-item__remove btn btn-sm btn-dark" title="Remove">
@@ -906,7 +904,7 @@
         });
 
         if (!existingScript) {
-            script.src = 'assets/js/graphql-client.js?v=7';
+            script.src = 'assets/js/graphql-client.js?v=8';
             document.head.appendChild(script);
         } else {
             waitForCart();

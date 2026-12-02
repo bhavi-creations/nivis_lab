@@ -117,10 +117,6 @@
     return String(value);
   }
 
-  function getNumberFromPrice(priceText) {
-    return parseInt(String(priceText || '').replace(/[^\d]/g, '')) || 0;
-  }
-
   // కేవలం Face Wash ప్రొడక్ట్స్‌ను డైనమిక్‌గా స్క్రీన్ మీద చూపించే ఫంక్షన్
   function renderProducts(products) {
     const grid = document.getElementById('productsGrid');
@@ -145,7 +141,7 @@
 
       const productName = cleanText(product.name, 'Product Name');
       const productPrice = product.price?.regular?.text || '₹0';
-      const priceNumber = getNumberFromPrice(productPrice);
+      const priceNumber = window.NivisPricing.amount(productPrice);
       const concern = cleanText(product.concern, 'Face-Wash');
       const slug = product.url_key || '#';
       

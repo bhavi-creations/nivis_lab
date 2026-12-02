@@ -1,28 +1,17 @@
 <?php
-/*
- * Applies the site-wide EverShop coupon (NIVIS_SITE_DISCOUNT_COUPON) to carts,
- * so EverShop's own order total, Razorpay and COD all use the discounted price.
- */
 require_once __DIR__ . '/backend_config.php';
-
-function site_discount_coupon(): string
-{
-    return defined('NIVIS_SITE_DISCOUNT_COUPON') ? trim((string) NIVIS_SITE_DISCOUNT_COUPON) : '';
-}
-
-function site_discount_is_site_coupon(?string $coupon): bool
-{
-    $site = site_discount_coupon();
-    return $site !== '' && strcasecmp(trim((string) $coupon), $site) === 0;
-}
 
 function site_discount_request(string $method, string $path, ?array $payload = null): array
 {
-    $ch = curl_init(rtrim(EVERSHOP_BASE_URL, '/') . '/api' . $path);
+    $headers = ['Content-Type: application/json'];
+    if (($_SESSION['auth_backend'] ?? '') === 'evershop' && !empty($_SESSION['backend_access_token'])) {
+        $headers[] = 'Authorization: Bearer ' . $_SESSION['backend_access_token'];
+    }
+    $ch = curl_init(EVERSHOP_API_BASE_URL . $path);
     $options = [
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_CUSTOMREQUEST => $method,
-        CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
+        CURLOPT_HTTPHEADER => $headers,
         CURLOPT_TIMEOUT => 30,
     ];
     if ($payload !== null) {
@@ -35,53 +24,29 @@ function site_discount_request(string $method, string $path, ?array $payload = n
     curl_close($ch);
 
     $decoded = json_decode((string) $response, true);
-    $ok = $error === '' && $httpCode >= 200 && $httpCode < 300 && empty($decoded['error']);
-    return ['ok' => $ok, 'data' => is_array($decoded) ? $decoded : [], 'error' => $error];
+    $ok = $error === '' && $httpCode >= 200 && $httpCode < 300
+        && ($httpCode === 204 || is_array($decoded)) && empty($decoded['error']) && empty($decoded['errors']);
+    return ['ok' => $ok, 'data' => $decoded];
 }
 
-/** Coupon currently on the EverShop cart ('' when none, null when unknown). */
-function site_discount_cart_coupon(string $cartId): ?string
+/** Remove an old automatic discount while preserving a code the shopper applied. */
+function site_discount_remove_legacy(string $cartId): bool
 {
     $result = site_discount_request('POST', '/graphql', [
         'query' => 'query CartCoupon($id: String!) { cart(id: $id) { coupon } }',
         'variables' => ['id' => $cartId],
     ]);
-    if (!$result['ok'] || !array_key_exists('cart', $result['data']['data'] ?? [])) {
-        return null;
-    }
-    return trim((string) ($result['data']['data']['cart']['coupon'] ?? ''));
-}
-
-/**
- * Puts the site coupon on the cart unless the cart already has a coupon.
- * Returns true when the site discount is on the cart afterwards.
- */
-function site_discount_apply(string $cartId): bool
-{
-    $site = site_discount_coupon();
-    if ($site === '' || $cartId === '') {
+    $cart = $result['data']['data']['cart'] ?? null;
+    if (!$result['ok'] || !is_array($cart)) {
         return false;
     }
-    $current = site_discount_cart_coupon($cartId);
-    if ($current !== null && $current !== '') {
-        return site_discount_is_site_coupon($current);
-    }
-    $result = site_discount_request('POST', '/carts/' . rawurlencode($cartId) . '/coupons', ['coupon' => $site]);
-    if (!$result['ok']) {
-        error_log('Site discount coupon "' . $site . '" could not be applied: ' .
-            ($result['data']['error']['message'] ?? $result['error'] ?: 'unknown error'));
-    }
-    return $result['ok'];
-}
 
-/** Takes the site coupon off the cart (so a customer coupon can replace it). */
-function site_discount_remove(string $cartId): void
-{
-    $site = site_discount_coupon();
-    if ($site === '' || $cartId === '') {
-        return;
+    $coupon = trim((string) ($cart['coupon'] ?? ''));
+    $manualCoupon = trim((string) ($_SESSION['evershop_coupon_code'] ?? ''));
+    $legacyCoupons = ['NIVIS10', 'YEAREND26', strtoupper(trim((string) getenv('NIVIS_SITE_DISCOUNT_COUPON')))];
+    if ($coupon === '' || strcasecmp($coupon, $manualCoupon) === 0 || !in_array(strtoupper($coupon), $legacyCoupons, true)) {
+        return true;
     }
-    if (site_discount_is_site_coupon(site_discount_cart_coupon($cartId))) {
-        site_discount_request('DELETE', '/carts/' . rawurlencode($cartId) . '/coupons/' . rawurlencode($site));
-    }
+    $result = site_discount_request('DELETE', '/carts/' . rawurlencode($cartId) . '/coupons/' . rawurlencode($coupon));
+    return $result['ok'];
 }
