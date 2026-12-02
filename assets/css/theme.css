@@ -350,7 +350,7 @@ body.nivis-theme {
 
 /* Contact, tracking, checkout and cart surfaces. */
 .nivis-theme :is(.contact-cards .card, .contact-form-box, .track_your_order-container),
-.nivis-theme .checkout-page :is(#checkoutForm, #checkoutLayout > .col-lg-5 > div, #checkoutEmptyState),
+.nivis-theme .checkout-page :is(.checkout-card, #checkoutEmptyState),
 .nivis-theme :is(#cartDrawer, .modal-content) {
     background: var(--nivis-panel) !important;
     color: var(--nivis-text);
@@ -359,8 +359,20 @@ body.nivis-theme {
 }
 
 .nivis-theme :is(.contact-cards .card, .track_your_order-container),
-.nivis-theme .checkout-page :is(#checkoutForm, #checkoutLayout > .col-lg-5 > div, #checkoutEmptyState) {
+.nivis-theme .checkout-page :is(.checkout-card, #checkoutEmptyState) {
     border-radius: 18px;
+}
+
+@media (min-width: 992px) {
+    .checkout-page .checkout-layout {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        grid-template-rows: auto 1fr;
+    }
+
+    .checkout-page .checkout-summary {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+    }
 }
 
 .nivis-theme .contact-cards .card {
@@ -1265,7 +1277,7 @@ body.nivis-theme {
 
 /* Modals / cart / checkout */
 .nivis-theme :is(#cartDrawer, .modal-content),
-.nivis-theme .checkout-page :is(#checkoutForm, #checkoutLayout > .col-lg-5 > div, #checkoutEmptyState) {
+.nivis-theme .checkout-page :is(.checkout-card, #checkoutEmptyState) {
     background: #ffffff !important;
     color: #092f46 !important;
     border-color: rgba(9, 47, 70, .12) !important;

@@ -38,10 +38,10 @@ include 'navbar.php';
         <a href="products.php" class="btn btn-dark">Browse Products</a>
     </div>
 
-    <div class="row g-4" id="checkoutLayout">
-        <div class="col-lg-7">
-            <form id="checkoutForm" class="border bg-white p-4">
-                <div class="mb-4">
+    <div id="checkoutLayout">
+        <form id="checkoutForm" class="checkout-layout d-grid gap-4 align-items-start">
+            <div class="checkout-card border bg-white p-4">
+                <div>
                     <h5 class="mb-3">Shipping details</h5>
                     <div class="row g-3">
                         <div class="col-md-6">
@@ -87,25 +87,9 @@ include 'navbar.php';
                         </div>
                     </div>
                 </div>
+            </div>
 
-                <div class="border-top pt-4">
-                    <div class="mb-4" id="paymentMethodsSection" hidden>
-                        <h5 class="mb-3">Payment method</h5>
-                        <div id="paymentMethodsList" class="d-grid gap-2"></div>
-                    </div>
-                    <button type="submit" class="btn btn-dark w-100 rounded-0 py-3 fw-semibold" id="payNowBtn">
-                        Calculate Shipping
-                    </button>
-                    <div class="alert alert-warning rounded-0 mt-3 d-none" id="shippingWarning"></div>
-                    <p class="text-muted small mb-0 mt-3">
-                        Your shipping details are passed with the order so the payment request has complete checkout information.
-                    </p>
-                </div>
-            </form>
-        </div>
-
-        <div class="col-lg-5">
-            <div class="border bg-white p-4">
+            <div class="checkout-card checkout-summary border bg-white p-4">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h5 class="mb-0">Order summary</h5>
                     <span class="text-muted" id="checkoutItemCount">0 items</span>
@@ -141,7 +125,21 @@ include 'navbar.php';
                     </div>
                 </div>
             </div>
-        </div>
+
+            <div class="checkout-card border bg-white p-4">
+                <div class="mb-4" id="paymentMethodsSection" hidden>
+                    <h5 class="mb-3">Payment method</h5>
+                    <div id="paymentMethodsList" class="d-grid gap-2"></div>
+                </div>
+                <button type="submit" class="btn btn-dark w-100 rounded-0 py-3 fw-semibold" id="payNowBtn">
+                    Checkout
+                </button>
+                <div class="alert alert-warning rounded-0 mt-3 d-none" id="shippingWarning"></div>
+                <p class="text-muted small mb-0 mt-3">
+                    Your shipping details are passed with the order so the payment request has complete checkout information.
+                </p>
+            </div>
+        </form>
     </div>
 </div>
 
@@ -173,6 +171,7 @@ include 'navbar.php';
 <script>
 (() => {
     const draftKey = 'nivis_checkout_details';
+    const freeShippingThreshold = 500;
     const form = document.getElementById('checkoutForm');
     const layout = document.getElementById('checkoutLayout');
     const emptyState = document.getElementById('checkoutEmptyState');
@@ -188,6 +187,7 @@ include 'navbar.php';
     const removeCouponBtn = document.getElementById('removeCouponBtn');
     const itemCountEl = document.getElementById('checkoutItemCount');
     const payBtn = document.getElementById('payNowBtn');
+    const payButtonLabel = payBtn.textContent.trim();
     const shippingWarningEl = document.getElementById('shippingWarning');
     const shippingModalEl = document.getElementById('shippingConfirmModal');
     const shippingConfirmItemsEl = document.getElementById('shippingConfirmItems');
@@ -248,6 +248,21 @@ include 'navbar.php';
         return `₹${amount.toFixed(0)}`;
     }
 
+    function formatShipping(amount) {
+        return amount === 0 ? '₹0.00' : formatPrice(amount);
+    }
+
+    function renderShippingAmount(amount, name = '') {
+        shippingEl.textContent = amount === null ? 'Calculated at confirmation' : formatShipping(amount);
+        shippingEl.title = name;
+    }
+
+    function renderEstimatedShipping(cart) {
+        if (quotedShipping) return;
+        const subtotal = cartPricing?.subTotal?.value ?? window.NivisCart?.listTotal?.(cart.items) ?? cart.total;
+        renderShippingAmount(Number(subtotal) > freeShippingThreshold ? 0 : null);
+    }
+
     function getCart() {
         return window.NivisCart ? window.NivisCart.toCart() : { items: [], total: 0, count: 0 };
     }
@@ -264,6 +279,7 @@ include 'navbar.php';
         discountRowEl.classList.toggle('d-none', discount <= 0);
         discountEl.textContent = `−${formatPrice(discount)}`;
         totalEl.textContent = priceText(cartPricing?.grandTotal, cart.total);
+        renderEstimatedShipping(cart);
         // The automatic site-wide coupon (10% off) is not a customer code: keep the box free.
         // A customer coupon replaces it in EverShop and carries the site 10% plus its own.
         const siteDiscount = Boolean(cartPricing?.siteDiscount);
@@ -386,6 +402,7 @@ include 'navbar.php';
         subtotalEl.textContent = formatPrice(cart.total);
         totalEl.textContent = formatPrice(cart.total);
         if (cartPricing) updateCartPricing(cartPricing);
+        else renderEstimatedShipping(cart);
         itemCountEl.textContent = `${cart.count} item${cart.count === 1 ? '' : 's'}`;
     }
 
@@ -416,7 +433,7 @@ include 'navbar.php';
         shippingConfirmSubtotalEl.textContent = priceText(summary?.subTotal, cart.total);
         shippingConfirmDiscountRowEl.classList.toggle('d-none', discount <= 0);
         shippingConfirmDiscountEl.textContent = `−${formatPrice(discount)}`;
-        shippingConfirmAmountEl.textContent = shippingAmount === 0 ? 'Free' : formatPrice(shippingAmount);
+        shippingConfirmAmountEl.textContent = formatShipping(shippingAmount);
         shippingConfirmTotalEl.textContent = priceText(summary?.grandTotal, Math.max(0, subtotal - discount + shippingAmount));
     }
 
@@ -544,13 +561,12 @@ include 'navbar.php';
             }
 
             if (action === 'calculate_shipping') {
-                quotedShipping = orderResult.shipping;
-                const shippingAmount = Number(quotedShipping?.amount);
+                const shippingAmount = Number(orderResult.shipping?.amount ?? NaN);
                 if (!Number.isFinite(shippingAmount)) {
                     throw new Error('Shipping was calculated, but the amount was missing. Please try again.');
                 }
-                shippingEl.textContent = shippingAmount === 0 ? 'Free' : formatPrice(shippingAmount);
-                shippingEl.title = quotedShipping?.name || '';
+                quotedShipping = orderResult.shipping;
+                renderShippingAmount(shippingAmount, quotedShipping.name);
                 let summary = null;
                 try {
                     const pricingResult = await sendCouponAction('cart_summary');
@@ -587,13 +603,10 @@ include 'navbar.php';
 
             // Use EverShop's selected shipping method and Razorpay order amount
             // so the summary reflects the same total that will be paid.
-            const shippingAmount = Number(orderResult.shipping?.amount);
+            const shippingAmount = Number(orderResult.shipping?.amount ?? NaN);
             const payableAmount = Number(orderResult.gateway.amount) / 100;
             if (Number.isFinite(shippingAmount) && shippingEl) {
-                shippingEl.textContent = shippingAmount === 0
-                    ? 'Free'
-                    : formatPrice(shippingAmount);
-                shippingEl.title = orderResult.shipping?.name || '';
+                renderShippingAmount(shippingAmount, orderResult.shipping.name);
             }
             if (Number.isFinite(payableAmount) && payableAmount > 0) {
                 totalEl.textContent = formatPrice(payableAmount);
@@ -629,7 +642,7 @@ include 'navbar.php';
                 modal: {
                     ondismiss: function() {
                         payBtn.disabled = false;
-                        payBtn.textContent = 'Calculate Shipping';
+                        payBtn.textContent = payButtonLabel;
                     }
                 }
             });
@@ -639,7 +652,7 @@ include 'navbar.php';
             alert(error.message || 'Unable to start payment.');
         } finally {
             payBtn.disabled = false;
-            payBtn.textContent = 'Calculate Shipping';
+            payBtn.textContent = payButtonLabel;
             confirmingShipping = false;
         }
     }
@@ -711,7 +724,11 @@ include 'navbar.php';
             bootstrap.Modal.getOrCreateInstance(shippingModalEl).hide();
             form.requestSubmit();
         });
-        window.addEventListener('nivis-cart:updated', renderSummary);
+        window.addEventListener('nivis-cart:updated', () => {
+            quotedShipping = null;
+            cartPricing = null;
+            renderSummary();
+        });
     }
 
     if (document.readyState === 'loading') {

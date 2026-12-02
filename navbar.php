@@ -51,7 +51,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@14.4.0/swiper-bundle.min.css">
     <?php endif; ?>
     <link rel="stylesheet" href="./assets/css/new_style.css?v=31">
-    <link rel="stylesheet" href="./assets/css/theme.css?v=17">
+    <link rel="stylesheet" href="./assets/css/theme.css?v=18">
     <link rel="stylesheet" href="./assets/css/skin-experience.css?v=6">
     <link rel="stylesheet" href="./assets/css/product-pricing.css?v=3">
     <link rel="stylesheet" href="./assets/css/order-tracking.css?v=1">
