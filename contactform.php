@@ -28,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $mail->isSMTP();
         $mail->Host       = 'smtp.gmail.com';
         $mail->SMTPAuth   = true;
-        $mail->Username   = 'manimalladi05@gmail.com';
+        $mail->Username   = '@gmail.com';
         $mail->Password   = 'yimoqjwaksrpchky'; // App Password
         $mail->SMTPSecure = 'tls';
         $mail->Port       = 587;
@@ -42,8 +42,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         );
 
         // Recipients
-        $mail->setFrom('manimalladi05@gmail.com', 'Nivis Labs');
-        $mail->addAddress('manimalladi05@gmail.com', 'Nivis Labs');
+        $mail->setFrom('@com', 'Nivis Labs');
+        $mail->addAddress('@gmail.com', 'Nivis Labs');
 
         // Email content
         $mail->isHTML(true);

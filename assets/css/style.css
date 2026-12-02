@@ -8738,13 +8738,6 @@ textarea.custom-input {
     color: #ffffff;
     text-decoration: none;
     font-size: 13px;
-    transition: all .25s ease;
-}
-
-.terms-condition-support-btn:hover {
-    background: var(--terms-secondary);
-    color: #ffffff;
-    transform: translateY(-2px);
 }
 
 
@@ -8996,15 +8989,9 @@ textarea.custom-input {
         color: var(--nivis-ink);
     }
 
-    .terms-condition-support-btn {
+    .terms-condition-support .terms-condition-support-btn {
         background: var(--nivis-ink);
         color: #ffffff;
-        /* color: var(--nivis-text); */
-    }
-
-    .terms-condition-support-btn:hover {
-        background: #0b3b59;
-        color: var(--nivis-text);
     }
 
     .terms-condition-mobile-btn {

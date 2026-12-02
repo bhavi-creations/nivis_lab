@@ -52,6 +52,10 @@ if ($smtpUser === '' && $smtpPass === '') {
 }
 
 $smtpHost = trim(getenv('NIVIS_CONTACT_SMTP_HOST') ?: ($contactMail['host'] ?? $defaultHost));
+// Accept Gmail App Passwords copied with spaces between the four-letter groups.
+if (strcasecmp($smtpHost, 'smtp.gmail.com') === 0 && preg_match('/^[a-z]{4}(?:[ \t]*[a-z]{4}){3}$/iD', trim($smtpPass))) {
+    $smtpPass = preg_replace('/[ \t]+/', '', trim($smtpPass));
+}
 $smtpPort = filter_var(getenv('NIVIS_CONTACT_SMTP_PORT') ?: ($contactMail['port'] ?? $defaultPort), FILTER_VALIDATE_INT, [
     'options' => ['min_range' => 1, 'max_range' => 65535],
 ]);

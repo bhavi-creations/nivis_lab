@@ -183,6 +183,8 @@ Set `NIVIS_CONTACT_SMTP_USER` and `NIVIS_CONTACT_SMTP_PASS` in the hosting envir
 
 The form also supports the private `contact_mail.local.php` settings and an existing shared sender configured through `NIVIS_SMTP_USER` and `NIVIS_SMTP_PASS`. Check the host's PHP error log for `Contact form SMTP` entries when diagnosing a delivery failure.
 
+Git deployments exclude `contact_mail.local.php`. Configure the credentials and recipient on the live host as separate settings.
+
 ---
 
 ## 🎯 Next Steps
