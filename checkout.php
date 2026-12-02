@@ -101,10 +101,11 @@ include 'navbar.php';
                     <div class="mb-3">
                         <label for="checkoutCouponCode" class="form-label checkout-coupon-label">Coupon code</label>
                         <div class="input-group checkout-coupon-group">
-                            <input type="text" class="form-control checkout-coupon-input" id="checkoutCouponCode" placeholder="Enter coupon code" autocomplete="off">
+                            <input type="text" class="form-control checkout-coupon-input" id="checkoutCouponCode" placeholder="Enter coupon code" autocomplete="off" aria-describedby="checkoutCouponHint">
                             <button type="button" class="btn checkout-coupon-action" id="applyCouponBtn">Apply</button>
                             <button type="button" class="btn checkout-coupon-action d-none" id="removeCouponBtn">Remove</button>
                         </div>
+                        <p class="small text-muted mt-2 mb-0" id="checkoutCouponHint">Use code <strong>&quot;BYEONE&quot;</strong></p>
                         <div class="small mt-2" id="couponMessage" role="status" aria-live="polite"></div>
                     </div>
                     <div class="d-flex justify-content-between mb-2">
