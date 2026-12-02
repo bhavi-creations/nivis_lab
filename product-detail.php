@@ -22,6 +22,34 @@
     border-bottom-color: #e2b373;
   }
 
+  .product-detail-page .product-purchase-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .product-detail-page .product-purchase-actions .btn-buy {
+    flex: 1 1 140px;
+    min-height: 48px;
+    margin-bottom: 0;
+  }
+
+  .product-detail-page .product-purchase-actions .btn-buy--secondary {
+    background: var(--nivis-panel) !important;
+    color: var(--nivis-ink) !important;
+    border: 1px solid var(--nivis-ink) !important;
+  }
+
+  .product-detail-page .product-purchase-actions .btn-buy--secondary:hover:not(:disabled) {
+    background: var(--nivis-surface) !important;
+  }
+
+  .product-detail-page .product-purchase-actions .btn-buy:disabled {
+    cursor: not-allowed;
+    opacity: .55;
+    transform: none;
+  }
+
   .product-detail-page .arrow-zone.is-hidden {
     display: none;
   }
@@ -288,7 +316,10 @@
         <span class="price-main" id="productPrice">Rs. 0</span>
       </div>
 
-      <button class="btn-buy" id="addToCartBtn" type="button">ADD TO CART</button>
+      <div class="product-purchase-actions">
+        <button class="btn-buy btn-buy--secondary" id="addToCartBtn" type="button" disabled>ADD TO CART</button>
+        <button class="btn-buy" id="buyNowBtn" type="button" disabled>BUY NOW</button>
+      </div>
       <!-- <div class="bought-note" id="boughtNote"></div> -->
 
       <hr class="sec-divider" />
@@ -318,6 +349,8 @@
 <section class="container my-5 product-detail-related" id="relatedProductsSection"></section>
 
 <script>
+  const addToCartButton = document.getElementById('addToCartBtn');
+  const buyNowButton = document.getElementById('buyNowBtn');
   let currentProduct = null;
   let galleryImages = [];
   let currentImageIndex = 0;
@@ -652,10 +685,13 @@
     renderGallery(product);
     renderBenefits(product);
     renderDetails(product);
+    addToCartButton.disabled = false;
+    buyNowButton.disabled = false;
   }
 
-  function addCurrentProductToCart() {
-    if (!currentProduct || !window.NivisCart) return;
+  function handleProductPurchase(event) {
+    const button = event.currentTarget;
+    if (!currentProduct || !window.NivisCart || button.disabled) return;
 
     const cartItem = {
       id: productId(currentProduct),
@@ -665,6 +701,19 @@
       image: (currentProduct.images && currentProduct.images[0]) || currentProduct.imageUrl || './assets/img/product.webp',
       quantity: 1
     };
+
+    if (button === buyNowButton) {
+      button.disabled = true;
+      try {
+        window.NivisCart.add(cartItem, cartItem.quantity);
+      } catch (error) {
+        button.disabled = false;
+        alert('Unable to start checkout. Please try again.');
+        return;
+      }
+      window.location.assign('checkout.php');
+      return;
+    }
 
     if (typeof window.addProductToCart === 'function') {
       window.addProductToCart(cartItem);
@@ -774,7 +823,8 @@
         startGalleryAutoSlide();
       }
     });
-    document.getElementById('addToCartBtn')?.addEventListener('click', addCurrentProductToCart);
+    addToCartButton.addEventListener('click', handleProductPurchase);
+    buyNowButton.addEventListener('click', handleProductPurchase);
     initRatingPopover();
 
     document.querySelectorAll('.info-tab').forEach(tab => {
@@ -796,6 +846,10 @@
     });
 
     loadProductData();
+  });
+
+  window.addEventListener('pageshow', () => {
+    if (currentProduct) buyNowButton.disabled = false;
   });
 </script>
 
