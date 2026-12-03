@@ -635,7 +635,9 @@
         const imgEl = card.querySelector('.product-img-wrap img.img-primary, .product-img-wrap img, img');
         const name = nameEl ? nameEl.textContent.trim() : 'Product';
         const legacyPriceEl = card.querySelector('[data-list-price]');
-        const priceText = String(card.dataset.price || card.dataset.productPrice || legacyPriceEl?.dataset.listPrice || priceEl?.textContent || '0')
+        const currentPriceEl = card.querySelector('.nivis-price-current');
+        const priceText = String(card.dataset.price || card.dataset.productPrice || legacyPriceEl?.dataset.listPrice ||
+            currentPriceEl?.textContent || priceEl?.textContent || '0')
             .replace(/,/g, '').replace(/[^0-9.]/g, '').trim();
         const sku = card.dataset.sku || card.dataset.productSku || card.dataset.productCode || '';
 
@@ -765,7 +767,7 @@
                     <div class="fw-bold" style="font-size: 14px;">${item.name}</div>
                     <div class="text-muted small">${formatPrice(item.price)} × ${item.quantity}</div>
                 </div>
-                <div class="nivis-cart-item__total fw-bold">${window.NivisPricing.html(item.price * item.quantity)}</div>
+                <div class="nivis-cart-item__total fw-bold">${window.NivisPricing.html(item.price * item.quantity, { showDiscount: false })}</div>
                 <button onclick="removeFromCart('${item.id}')" class="nivis-cart-item__remove btn btn-sm btn-dark" title="Remove">
                     <i class="fas fa-trash"></i> Remove
                 </button>
@@ -904,7 +906,7 @@
         });
 
         if (!existingScript) {
-            script.src = 'assets/js/graphql-client.js?v=8';
+            script.src = 'assets/js/graphql-client.js?v=9';
             document.head.appendChild(script);
         } else {
             waitForCart();

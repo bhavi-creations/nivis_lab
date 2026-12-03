@@ -3,6 +3,8 @@
     if (typeof module === 'object' && module.exports) module.exports = pricing;
     if (root) root.NivisPricing = pricing;
 }(typeof window === 'undefined' ? null : window, function () {
+    const DISCOUNT_PERCENT = 10;
+
     function amount(value) {
         const clean = typeof value === 'string'
             ? value.trim().replace(/^(?:Rs\.?|INR)\s*/i, '').replace(/[,\s\u20b9]/g, '')
@@ -17,9 +19,21 @@
             maximumFractionDigits: 2
         });
     }
-    function html(value) {
+    function html(value, { showDiscount = true } = {}) {
         const price = amount(value);
-        return price ? `<span class="nivis-price-current">${format(price)}</span>` : '';
+        if (!price) return '';
+
+        const current = `<span class="nivis-price-current">${format(price)}</span>`;
+        if (!showDiscount) return current;
+
+        // The catalogue price is already the selling price. Work back from it to the reference price.
+        const reference = Math.round(price / (1 - DISCOUNT_PERCENT / 100) * 100) / 100;
+        if (!Number.isFinite(reference) || reference <= price) return current;
+
+        return `<span class="nivis-price-pair">` +
+            `<s class="nivis-price-reference"><span class="visually-hidden">Reference price </span>${format(reference)}</s>` +
+            current +
+            `<span class="nivis-price-off">${DISCOUNT_PERCENT}% OFF</span></span>`;
     }
     return { amount, format, html };
 }));

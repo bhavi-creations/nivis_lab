@@ -389,7 +389,7 @@ include 'navbar.php';
                     <div class="fw-semibold">${item.name || 'Product'}</div>
                     <div class="text-muted small">${formatPrice(item.price)} × ${item.quantity || 1}</div>
                 </div>
-                <div class="nivis-checkout-item__total fw-semibold">${window.NivisPricing.html(Number(item.price || 0) * Number(item.quantity || 1))}</div>
+                <div class="nivis-checkout-item__total fw-semibold">${window.NivisPricing.html(Number(item.price || 0) * Number(item.quantity || 1), { showDiscount: false })}</div>
             </div>
         `).join('');
 
