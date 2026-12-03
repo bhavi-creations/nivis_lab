@@ -1093,8 +1093,9 @@
         if (!track) return;
 
         const offer = {
-            text: 'GET 20% OFF ON ALL ORDERS',
+            text: 'GET 10% OFF ON ALL ORDERS',
             code: 'YEAREND26',
+            extraText: 'EXTRA 10% DISCOUNT',
             shipping: 'FREE SHIPPING ON ORDERS ABOVE ₹500'
         };
 
@@ -1115,6 +1116,7 @@
                         aria-label="Copy coupon code ${offer.code}">
                         ${offer.code}
                     </button>
+                    <span>(${offer.extraText})</span>
                 </span>
 
                 <span class="new-marquee-separator">✦</span>
