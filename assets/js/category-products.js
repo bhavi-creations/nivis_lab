@@ -701,17 +701,17 @@
         });
     }
 
-    function renderAllProductSections(products) {
+    function orderAllProducts(products) {
         const sections = [
-            ['Sunscreens', /\bsunscreens?\b/],
-            ['Face Washes', /\b(?:face wash(?:es)?|face cleanser(?:s)?)\b/],
-            ['Moisturizers', /\b(?:moisturi[sz]ers?|moisturi[sz]ing|hydrofresh|night cream)\b/],
-            ['Glofine Products', /\bglofine?\b/],
-            ['Hair Care', /\b(?:hair|folilock|shampoo|scalp)\b/],
-            ['Baby Care', /\bbab(?:y|ies)\b/],
-            ['Foot Care', /\b(?:foot|feet)\b/]
-        ].map(([name, match]) => ({ name, match, products: [] }));
-        const otherProducts = { name: 'Other Products', products: [] };
+            /\bsunscreens?\b/,
+            /\b(?:face wash(?:es)?|face cleanser(?:s)?)\b/,
+            /\b(?:moisturi[sz]ers?|moisturi[sz]ing|hydrofresh|night cream)\b/,
+            /\bglofine?\b/,
+            /\b(?:hair|folilock|shampoo|scalp)\b/,
+            /\bbab(?:y|ies)\b/,
+            /\b(?:foot|feet)\b/
+        ].map(match => ({ match, products: [] }));
+        const otherProducts = { products: [] };
         const matchingOrder = [...sections.slice(3), ...sections.slice(0, 3)];
 
         products.forEach(product => {
@@ -721,29 +721,26 @@
             section.products.push(product);
         });
 
-        return [...sections, otherProducts].filter(section => section.products.length).map(({ name, products: items }) => {
-            const heading = `all-products-${slugify(name)}`;
-            return `
-                <section class="mt-5" aria-labelledby="${heading}">
-                    <h2 class="h4 border-bottom pb-2 mb-3" id="${heading}">${name}</h2>
-                    <div class="products-grid">${items.map(spotlightStyleProductCard).join('')}</div>
-                </section>`;
-        }).join('');
+        return [...sections, otherProducts].flatMap(section => section.products);
     }
 
     function renderIntoGrid(products, targetGrid, targetCount, categoryName) {
-        const allProducts = targetGrid.hasAttribute('data-all-products');
-        if (allProducts) {
-            products = uniqueProducts(products);
-        }
         document.body.classList.remove('dynamic-products-loading');
         document.body.classList.add('dynamic-products-ready');
+
+        if (targetGrid.hasAttribute('data-all-products')) {
+            const catalog = orderAllProducts(uniqueProducts(products));
+            targetGrid.innerHTML = catalog.length
+                ? catalog.map(spotlightStyleProductCard).join('')
+                : '<p class="text-center py-4 w-100" role="status">No products available.</p>';
+            return;
+        }
 
         const titleEl = document.getElementById('categoryPageTitle');
         const sidebarTitleEl = document.getElementById('sidebarTitle');
         
         if (titleEl && categoryName) {
-            titleEl.textContent = allProducts ? 'All Products' : categoryName;
+            titleEl.textContent = categoryName;
         }
         if (sidebarTitleEl && categoryName) {
             sidebarTitleEl.textContent = categoryName;
@@ -759,20 +756,15 @@
         populateDynamicFilters(products);
         syncPriceSliderForProducts(products);
         bindPriceInputs();
-        if (allProducts) {
-            targetGrid.classList.remove('products-grid');
-            targetGrid.innerHTML = renderAllProductSections(products);
-        } else {
-            targetGrid.innerHTML = spotlightCollections.has(getCategoryKey())
-                ? products.map(spotlightStyleProductCard).join('') + spotlightStyleComingSoonCard()
-                : products.map(productCard).join('') + `
+        targetGrid.innerHTML = spotlightCollections.has(getCategoryKey())
+            ? products.map(spotlightStyleProductCard).join('') + spotlightStyleComingSoonCard()
+            : products.map(productCard).join('') + `
                 <div class="product-coming-soon-card" role="status">
                     <div>
                         <span class="product-coming-soon-card__icon" aria-hidden="true">+</span>
                         <h2>More Products Coming Soon</h2>
                     </div>
                 </div>`;
-        }
         if (targetCount) {
             targetCount.textContent = `${products.length} product${products.length !== 1 ? 's' : ''}`;
         }

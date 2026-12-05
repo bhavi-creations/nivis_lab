@@ -7097,12 +7097,12 @@
 }
 
 .new_navbr_section__navbar .new_navbr_section__logo {
-    width: 100px;
-    flex-basis: 100px;
+    width: 200px;
+    flex-basis: 200px;
 }
 
 .new_navbr_section__navbar .new_navbr_section__logo img {
-    width: 92.5px !important;
+    width: 185px !important;
     height: auto;
     filter: drop-shadow(0 3px 10px rgba(0, 0, 0, .13));
 }
@@ -9033,8 +9033,8 @@ button, .btn-cart, .btn-buy,
         position: absolute;
         top: 50%;
         left: 50%;
-        width: clamp(44px, 15.5vw, 70px);
-        max-width: calc(50% - 80px);
+        width: clamp(88px, 31vw, 140px);
+        max-width: calc(100% - 160px);
         flex: 0 1 auto;
         padding: 0 !important;
         transform: translate(-50%, -50%);
@@ -9080,7 +9080,7 @@ button, .btn-cart, .btn-buy,
     }
 
     .new_navbr_section__navbar .new_navbr_section__logo {
-        width: clamp(44px, 14.5vw, 52px);
+        width: clamp(88px, 29vw, 104px);
     }
 
     .new_navbr_section__navbar .new_navbr_section__icons {
@@ -9095,11 +9095,18 @@ button, .btn-cart, .btn-buy,
     }
 }
 
-/* ---------------- "More Products Coming Soon" card (all products page) ---------------- */
-/* Same centred card as the care pages; the products page uses .all-products-theme instead of .care-products-page. */
+#productsGrid[data-all-products] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 992px) {
+    #productsGrid[data-all-products] {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
 @media (max-width: 479px) {
-    #productsGrid[data-all-products] .products-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    #productsGrid[data-all-products] {
         gap: 12px;
     }
 
@@ -9112,6 +9119,7 @@ button, .btn-cart, .btn-buy,
     }
 }
 
+/* Keep the collection placeholder aligned with the care pages. */
 .all-products-theme .products-grid .care-products-coming-soon {
     display: grid !important;
     min-height: 400px;

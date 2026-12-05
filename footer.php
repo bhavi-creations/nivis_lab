@@ -616,7 +616,7 @@
 <?php if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'checkout.php'): ?>
 <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
 <?php endif; ?>
-<script src="assets/js/category-products.js?v=38"></script>
+<script src="assets/js/category-products.js?v=40"></script>
 
 <script>
     const cartDrawerEl = document.getElementById('cartDrawer');

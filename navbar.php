@@ -58,7 +58,7 @@
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" />
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css" />
     <?php endif; ?>
-    <link rel="stylesheet" href="./assets/css/new_style.css?v=35">
+    <link rel="stylesheet" href="./assets/css/new_style.css?v=37">
     <link rel="stylesheet" href="./assets/css/theme.css?v=19">
     <link rel="stylesheet" href="./assets/css/skin-experience.css?v=6">
     <link rel="stylesheet" href="./assets/css/product-pricing.css?v=5">
