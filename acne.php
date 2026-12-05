@@ -133,9 +133,9 @@
                     data-type="lotus_moisturizers">
                     <a href="niacinamide_spot_correcting_serum.php">
                         <div class="product-img-wrap">
-                            <img class="img-primary" src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&q=80"
+                            <img loading="lazy" decoding="async" class="img-primary" src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&q=80"
                                 alt="Niacinamide Serum" />
-                            <img class="img-secondary" src="https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=400&q=80"
+                            <img loading="lazy" decoding="async" class="img-secondary" src="https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=400&q=80"
                                 alt="Niacinamide Serum hover" />
                         </div>
                         <div class="product-info">
@@ -155,9 +155,9 @@
                     data-type="lotus_moisturizers">
                     <a href="niacinamide_oil_free_moisturizer.php">
                         <div class="product-img-wrap">
-                            <img class="img-primary" src="https://images.unsplash.com/photo-1599305090598-fe179d501227?w=400&q=80"
+                            <img loading="lazy" decoding="async" class="img-primary" src="https://images.unsplash.com/photo-1599305090598-fe179d501227?w=400&q=80"
                                 alt="Alpha Centella Serum" />
-                            <img class="img-secondary" src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?w=400&q=80"
+                            <img loading="lazy" decoding="async" class="img-secondary" src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?w=400&q=80"
                                 alt="Alpha Centella hover" />
                         </div>
                         <div class="product-info">
@@ -176,9 +176,9 @@
                     data-type="lotus_moisturizers">
                     <a href="salicylic_acid_anti_acne_serum.php">
                         <div class="product-img-wrap">
-                            <img class="img-primary" src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=400&q=80"
+                            <img loading="lazy" decoding="async" class="img-primary" src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=400&q=80"
                                 alt="Vitamin C Serum" />
-                            <img class="img-secondary" src="https://images.unsplash.com/photo-1629198688000-71f23e745b6e?w=400&q=80"
+                            <img loading="lazy" decoding="async" class="img-secondary" src="https://images.unsplash.com/photo-1629198688000-71f23e745b6e?w=400&q=80"
                                 alt="Vitamin C hover" />
                         </div>
                         <div class="product-info">
@@ -197,9 +197,9 @@
                     data-type="lotus_moisturizers">
                     <a href="salicylic_acid_acne_spot_treatment_gel.php">
                         <div class="product-img-wrap">
-                            <img class="img-primary" src="https://images.unsplash.com/photo-1545173168-9f1947eebb7f?w=400&q=80"
+                            <img loading="lazy" decoding="async" class="img-primary" src="https://images.unsplash.com/photo-1545173168-9f1947eebb7f?w=400&q=80"
                                 alt="Retinol Serum" />
-                            <img class="img-secondary" src="https://images.unsplash.com/photo-1582095133179-bfd08e2fb6b8?w=400&q=80"
+                            <img loading="lazy" decoding="async" class="img-secondary" src="https://images.unsplash.com/photo-1582095133179-bfd08e2fb6b8?w=400&q=80"
                                 alt="Retinol hover" />
                         </div>
                         <div class="product-info">
@@ -218,9 +218,9 @@
                     data-type="lotus_moisturizers">
                     <a href="salicylic_acid_anti_acne_serum.php">
                         <div class="product-img-wrap">
-                            <img class="img-primary" src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=400&q=80"
+                            <img loading="lazy" decoding="async" class="img-primary" src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=400&q=80"
                                 alt="Salicylic Acid Serum" />
-                            <img class="img-secondary" src="https://images.unsplash.com/photo-1576426863848-c21f53c60b19?w=400&q=80"
+                            <img loading="lazy" decoding="async" class="img-secondary" src="https://images.unsplash.com/photo-1576426863848-c21f53c60b19?w=400&q=80"
                                 alt="Salicylic Acid hover" />
                         </div>
                         <div class="product-info">
@@ -238,9 +238,9 @@
                 <div class="product-card" data-price="495" data-concern="acne" data-ingredient="Zinc-Pca"
                     data-type="Sunscreens">
                     <div class="product-img-wrap">
-                        <img class="img-primary" src="https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?w=400&q=80"
+                        <img loading="lazy" decoding="async" class="img-primary" src="https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?w=400&q=80"
                             alt="Acne Spot Gel" />
-                        <img class="img-secondary" src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=400&q=80"
+                        <img loading="lazy" decoding="async" class="img-secondary" src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=400&q=80"
                             alt="Acne Spot Gel hover" />
                     </div>
                     <div class="product-info">
@@ -256,9 +256,9 @@
                 <div class="product-card" data-price="649" data-concern="hydration" data-ingredient="Acne"
                     data-type="lotus_moisturizers">
                     <div class="product-img-wrap">
-                        <img class="img-primary" src="https://images.unsplash.com/photo-1567721913486-6585f069b3b0?w=400&q=80"
+                        <img loading="lazy" decoding="async" class="img-primary" src="https://images.unsplash.com/photo-1567721913486-6585f069b3b0?w=400&q=80"
                             alt="Niacinamide Acid Serum" />
-                        <img class="img-secondary" src="https://images.unsplash.com/photo-1579722821273-0f6c7d44362f?w=400&q=80"
+                        <img loading="lazy" decoding="async" class="img-secondary" src="https://images.unsplash.com/photo-1579722821273-0f6c7d44362f?w=400&q=80"
                             alt="Niacinamide Acid hover" />
                     </div>
                     <div class="product-info">

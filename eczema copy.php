@@ -175,7 +175,7 @@
             <div class="product-card" data-price="${product.price}" data-concern="${product.concern}" data-ingredient="${product.ingredients.join(' ')}" data-type="${product.type}" data-product-id="${product.id}">
                 <a href="${product.detailPage}">
                     <div class="product-img-wrap">
-                        <img class="img-primary" src="${product.imageUrl}" alt="${product.name}" />
+                        <img loading="lazy" decoding="async" class="img-primary" src="${product.imageUrl}" alt="${product.name}" />
                     </div>
                     <div class="product-info">
                         <div class="product-name">${product.name}</div>

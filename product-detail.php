@@ -575,6 +575,8 @@
 
   // True while the mouse cursor is over the image area: auto-slide stays paused.
   let galleryHovered = false;
+  const supportsIntersectionObserver = 'IntersectionObserver' in window;
+  let galleryVisible = !supportsIntersectionObserver;
 
   function isCursorOnGallery() {
     const section = document.getElementById('imgSection');
@@ -588,7 +590,7 @@
     if (galleryImages.length > 1) {
       const mainImage = document.getElementById('mainImg');
       galleryTimer = setInterval(() => {
-        if (!document.hidden && mainImage.complete) setImage(currentImageIndex + 1);
+        if (galleryVisible && !document.hidden && mainImage.complete) setImage(currentImageIndex + 1);
       }, 3000);
     }
   }
@@ -827,6 +829,13 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    const gallery = document.getElementById('imgSection');
+    if (gallery && supportsIntersectionObserver) {
+      const observer = new IntersectionObserver(([entry]) => {
+        galleryVisible = entry.isIntersecting;
+      });
+      observer.observe(gallery);
+    }
     document.getElementById('arrowLeft')?.addEventListener('click', () => goToGalleryImage(currentImageIndex - 1));
     document.getElementById('arrowRight')?.addEventListener('click', () => goToGalleryImage(currentImageIndex + 1));
     document.getElementById('imgSection')?.addEventListener('pointerenter', event => {

@@ -45,5 +45,5 @@
     <?php endforeach; ?>
 </main>
 
-<script src="assets/js/care-category-sections.js?v=11" defer></script>
+<script src="assets/js/care-category-sections.js?v=12" defer></script>
 <?php include 'footer.php'; ?>

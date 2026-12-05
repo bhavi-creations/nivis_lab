@@ -104,9 +104,9 @@
           data-type="face-serum">
           <a href="niacinamide_oil_free_moisturizer_serum.php">
             <div class="product-img-wrap">
-              <img class="img-primary" src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&q=80"
+              <img loading="lazy" decoding="async" class="img-primary" src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&q=80"
                 alt="Niacinamide Serum" />
-              <img class="img-secondary" src="https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=400&q=80"
+              <img loading="lazy" decoding="async" class="img-secondary" src="https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=400&q=80"
                 alt="Niacinamide Serum hover" />
             </div>
             <div class="product-info">
@@ -126,9 +126,9 @@
           data-type="face-serum">
           <a href="vitamin_c_brightening_moisturizer.php">
             <div class="product-img-wrap">
-              <img class="img-primary" src="https://images.unsplash.com/photo-1599305090598-fe179d501227?w=400&q=80"
+              <img loading="lazy" decoding="async" class="img-primary" src="https://images.unsplash.com/photo-1599305090598-fe179d501227?w=400&q=80"
                 alt="Alpha Arbutin Serum" />
-              <img class="img-secondary" src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?w=400&q=80"
+              <img loading="lazy" decoding="async" class="img-secondary" src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?w=400&q=80"
                 alt="Alpha Arbutin hover" />
             </div>
             <div class="product-info">
@@ -148,9 +148,9 @@
           data-type="face-serum">
           <div class="product-img-wrap">
             <a href="ceramides_intensive_repair_cream.php">
-              <img class="img-primary" src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=400&q=80"
+              <img loading="lazy" decoding="async" class="img-primary" src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=400&q=80"
                 alt="Vitamin C Serum" />
-              <img class="img-secondary" src="https://images.unsplash.com/photo-1629198688000-71f23e745b6e?w=400&q=80"
+              <img loading="lazy" decoding="async" class="img-secondary" src="https://images.unsplash.com/photo-1629198688000-71f23e745b6e?w=400&q=80"
                 alt="Vitamin C hover" />
           </div>
           <div class="product-info">
@@ -249,11 +249,11 @@ async function loadMoisturizerProducts() {
 
           <a href="${product.link || '#'}">
             <div class="product-img-wrap">
-              <img class="img-primary"
+              <img loading="lazy" decoding="async" class="img-primary"
                 src="${product.primaryImage || './assets/img/logo.webp'}"
                 alt="${product.name}">
 
-              <img class="img-secondary"
+              <img loading="lazy" decoding="async" class="img-secondary"
                 src="${product.secondaryImage || product.primaryImage || './assets/img/logo.webp'}"
                 alt="${product.name}">
             </div>

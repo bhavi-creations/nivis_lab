@@ -356,7 +356,7 @@ include 'navbar.php';
         summaryItems.innerHTML = cart.items.map((item) => `
             <div class="nivis-checkout-item pb-3 border-bottom">
                 <div class="nivis-checkout-item__image" style="width: 64px; min-width: 64px;">
-                    <img src="${item.image || ''}" alt="${item.name || 'Product'}" class="img-fluid" style="width: 64px; height: 64px; object-fit: cover;">
+                    <img loading="lazy" decoding="async" src="${item.image || ''}" alt="${item.name || 'Product'}" class="img-fluid" style="width: 64px; height: 64px; object-fit: cover;">
                 </div>
                 <div class="nivis-checkout-item__copy">
                     <div class="fw-semibold">${item.name || 'Product'}</div>

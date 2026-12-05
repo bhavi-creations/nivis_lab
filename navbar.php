@@ -328,7 +328,7 @@
 
         <div class="index_navbar_section__offcanvas-head">
             <span class="index_navbar_section__offcanvas-logo">
-                <img src="./assets/img/nivis-labs-international.webp" alt="Nivis Labs International">
+                <img src="./assets/img/nivis-labs-international.webp" alt="Nivis Labs International" loading="lazy" decoding="async">
             </span>
             <button class="index_navbar_section__offcanvas-close" id="navClose">
                 <i class="bi bi-x-lg"></i>
@@ -825,7 +825,7 @@
                 <a href="/"
                     class="new_navbr_section__mobile_logo" style="border-radius:10px;">
 
-                    <img src="./assets/img/nivislabs_mobile_device.webp" loading="lazy" decoding="async"
+                    <img data-src="./assets/img/nivislabs_mobile_device.webp" decoding="async"
                         alt="Nivis Labs International">
 
                 </a>
@@ -1091,7 +1091,7 @@
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="./assets/js/graphql-client.js?v=10"></script>
-    <script src="./assets/js/search-suggestions.js?v=9"></script>
+    <script src="./assets/js/search-suggestions.js?v=10"></script>
 
 
   
@@ -1209,10 +1209,15 @@
         const navbarRoot = document.querySelector('.new_navbr_section');
         const burger = navbarRoot?.querySelector('#navBurger');
         const offcanvas = navbarRoot?.querySelector('#navOffcanvas');
+        const offcanvasLogo = offcanvas?.querySelector('.new_navbr_section__mobile_logo img');
         const backdrop = navbarRoot?.querySelector('#navBackdrop');
         const closeBtn = navbarRoot?.querySelector('#navClose');
 
         function openMenu() {
+            if (offcanvasLogo?.dataset.src) {
+                offcanvasLogo.src = offcanvasLogo.dataset.src;
+                delete offcanvasLogo.dataset.src;
+            }
             offcanvas.classList.add('active');
             backdrop.classList.add('active');
             document.body.style.overflow = 'hidden';

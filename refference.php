@@ -8,7 +8,7 @@
         <div class="refer_earn_reward_card">
             <div class="refer_earn_card_label">They get</div>
             <div class="refer_earn_card_value">₹100 Off Coupon</div>
-            <img src="https://cdn-icons-png.flaticon.com/512/4213/4213958.png" class="refer_earn_gift_img">
+            <img loading="lazy" decoding="async" src="https://cdn-icons-png.flaticon.com/512/4213/4213958.png" class="refer_earn_gift_img">
         </div>
         <div class="refer_earn_reward_card">
             <div class="refer_earn_card_label">You get</div>

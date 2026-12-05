@@ -1155,6 +1155,8 @@
       
       product.images.forEach((img, i) => {
         const thumb = document.createElement('img');
+        thumb.loading = 'lazy';
+        thumb.decoding = 'async';
         thumb.src = img;
         thumb.className = 'thumb-item' + (i === 0 ? ' active' : '');
         thumb.alt = 'Product image ' + (i + 1);
@@ -1201,7 +1203,7 @@
       <div class="col-6 col-md-4 col-lg-3 mb-4">
         <div class="product-card" style="border: 1px solid #eee; border-radius: 8px; padding: 12px; text-align: center;">
           <a href="product-detail.php?product=${encodeURIComponent(p.id || p.sku || p.urlKey)}" style="text-decoration: none; color: inherit;">
-            <img src="${p.imageUrl || (p.images && p.images.length > 0 ? p.images[0] : './assets/img/product.webp')}" alt="${p.name}" style="width: 100%; height: 180px; object-fit: cover; border-radius: 6px; margin-bottom: 10px;">
+            <img loading="lazy" decoding="async" src="${p.imageUrl || (p.images && p.images.length > 0 ? p.images[0] : './assets/img/product.webp')}" alt="${p.name}" style="width: 100%; height: 180px; object-fit: cover; border-radius: 6px; margin-bottom: 10px;">
             <div style="font-weight: 600; font-size: 13px; color: #333; margin-bottom: 6px;">${p.name}</div>
             <div style="color: #999; font-size: 11px; margin-bottom: 8px;">${p.type || 'Product'}</div>
             <div class="nivis-product-price" style="color: #1a73e8; font-weight: 600; font-size: 14px;">${window.NivisPricing.html(p.priceNumber || p.price)}</div>

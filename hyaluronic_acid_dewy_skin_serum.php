@@ -978,7 +978,7 @@
 
         const thumb = document.createElement('div');
         thumb.className = 'photo-thumb';
-        thumb.innerHTML = `<img src="${imageUrl}" alt="Customer review image" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;">`;
+        thumb.innerHTML = `<img loading="lazy" decoding="async" src="${imageUrl}" alt="Customer review image" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;">`;
         strip.prepend(thumb);
     }
 
@@ -1000,7 +1000,7 @@
         const file = imageInput?.files?.[0];
         const imageUrl = file ? URL.createObjectURL(file) : '';
         const skinLine = skin ? `<span>Skin Type: ${escHtml(skin)}</span>` : '';
-        const imageHtml = imageUrl ? `<div class="review-img"><img src="${imageUrl}" alt="Customer review image" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;"></div>` : '';
+        const imageHtml = imageUrl ? `<div class="review-img"><img loading="lazy" decoding="async" src="${imageUrl}" alt="Customer review image" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;"></div>` : '';
 
         const card = document.createElement('div');
         card.className = 'review-card';
@@ -1232,7 +1232,7 @@
         images.forEach((img, i) => {
             const div = document.createElement('div');
             div.className = 'thumb-item' + (i === 0 ? ' active' : '');
-            div.innerHTML = `<img src="${imageSrc(img)}" alt="${img.label}" onerror="this.onerror=null;this.src='./assets/img/product.webp';"/>`;
+            div.innerHTML = `<img loading="lazy" decoding="async" src="${imageSrc(img)}" alt="${img.label}" onerror="this.onerror=null;this.src='./assets/img/product.webp';"/>`;
             div.addEventListener('click', () => setImage(i));
             thumbCol.appendChild(div);
         });

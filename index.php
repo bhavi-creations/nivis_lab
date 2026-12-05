@@ -115,26 +115,26 @@
     <div class="index_img_section__slides" id="indexHeroSlides" aria-live="polite">
         <a class="index_img_section__slide active" href="products.php" data-desktop-product="nivis-labs-korean-moon-light-night-cream" style="--hero-img: url('./assets/img/2.webp');">
             <picture>
-                <source media="(max-width: 640px)" srcset="./assets/img/1000.webp" data-alt="Nivis Labs Skin &amp; Hair Wellness for Every Climate">
-                <img class="index_img_section__product" src="./assets/img/2.webp" alt="Nivis Labs Korean Moon Light Night Cream" fetchpriority="high">
+                <source media="(max-width: 640px)" srcset="./assets/img/1000.webp" width="1254" height="1254" data-alt="Nivis Labs Skin &amp; Hair Wellness for Every Climate">
+                <img class="index_img_section__product" src="./assets/img/2.webp" width="1600" height="500" alt="Nivis Labs Korean Moon Light Night Cream" fetchpriority="high">
             </picture>
         </a>
-        <a class="index_img_section__slide" href="products.php" data-desktop-product="nlfc01" data-mobile-product="nivis-labs-korean-moon-light-night-cream" style="--hero-img: url('./assets/img/6.webp');">
+        <a class="index_img_section__slide" href="products.php" data-desktop-product="nlfc01" data-mobile-product="nivis-labs-korean-moon-light-night-cream">
             <picture>
-                <source media="(max-width: 640px)" srcset="./assets/img/mobile2_jpeg.webp" data-alt="Nivis Labs Korean Moon Light Night Cream">
-                <img class="index_img_section__product" src="./assets/img/6.webp" alt="Nivis Labs Foot Cream" loading="lazy">
+                <source media="(max-width: 640px)" data-srcset="./assets/img/mobile2_jpeg.webp" width="802" height="802" data-alt="Nivis Labs Korean Moon Light Night Cream">
+                <img class="index_img_section__product" data-src="./assets/img/6.webp" width="1600" height="500" alt="Nivis Labs Foot Cream">
             </picture>
         </a>
-        <a class="index_img_section__slide" href="products.php" style="--hero-img: url('./assets/img/7.webp');">
+        <a class="index_img_section__slide" href="products.php">
             <picture>
-                <source media="(max-width: 640px)" srcset="./assets/img/mobile3_jpeg.webp">
-                <img class="index_img_section__product" src="./assets/img/7.webp" alt="Nivis Labs Skincare, Simplified" loading="lazy">
+                <source media="(max-width: 640px)" data-srcset="./assets/img/mobile3_jpeg.webp" width="1003" height="1003">
+                <img class="index_img_section__product" data-src="./assets/img/7.webp" width="1600" height="500" alt="Nivis Labs Skincare, Simplified">
             </picture>
         </a>
-        <a class="index_img_section__slide" href="products.php" data-mobile-product="nlfc01" style="--hero-img: url('./assets/img/8_jpeg.webp');">
+        <a class="index_img_section__slide" href="products.php" data-mobile-product="nlfc01">
             <picture>
-                <source media="(max-width: 640px)" srcset="./assets/img/mobile4_jpeg.webp" data-alt="Nivis Labs Foot Cream">
-                <img class="index_img_section__product" src="./assets/img/8_jpeg.webp" alt="Nivis Labs Skin &amp; Hair Wellness for Every Climate" loading="lazy">
+                <source media="(max-width: 640px)" data-srcset="./assets/img/mobile4_jpeg.webp" width="1003" height="1003" data-alt="Nivis Labs Foot Cream">
+                <img class="index_img_section__product" data-src="./assets/img/8_jpeg.webp" width="1600" height="500" alt="Nivis Labs Skin &amp; Hair Wellness for Every Climate">
             </picture>
         </a>
     </div>
@@ -165,8 +165,13 @@
         });
         const mobilePosters = window.matchMedia(posters[0].mobileSource.media);
         const initialCatalog = window.nivisHomeCatalogRequest;
+        const supportsIntersectionObserver = 'IntersectionObserver' in window;
+        const rotationDelay = 5000;
+        const preloadLeadTime = 1200;
+        let heroVisible = !supportsIntersectionObserver;
         let current = 0;
         let timer = null;
+        let preloadTimer = null;
         let touchStartX = null;
         let catalogPending = Boolean(initialCatalog);
         let availableProducts = new Map();
@@ -216,10 +221,29 @@
         });
         updatePosterLinks();
 
-        function showSlide(index) {
+        function requestPoster(index) {
+            const { slide, image, mobileSource } = posters[index];
+            if (image.dataset.src) {
+                mobileSource.srcset = mobileSource.dataset.srcset;
+                image.src = image.dataset.src;
+                slide.style.setProperty('--hero-img', `url('${image.dataset.src}')`);
+                delete image.dataset.src;
+                delete mobileSource.dataset.srcset;
+            }
+            return image;
+        }
+
+        async function showSlide(index) {
             current = (index + slides.length) % slides.length;
+            const selected = current;
+            const image = requestPoster(selected);
+            if (!slides[selected].classList.contains('active') && (!image.complete || !image.naturalWidth)) {
+                // Keep the current slide visible while a newly selected poster loads.
+                await image.decode().catch(() => {});
+                if (current !== selected) return;
+            }
             slides.forEach((slide, slideIndex) => {
-                const active = slideIndex === current;
+                const active = slideIndex === selected;
                 slide.classList.toggle('active', active);
                 slide.setAttribute('aria-hidden', String(!active));
                 slide.tabIndex = active ? 0 : -1;
@@ -228,12 +252,24 @@
         }
 
         function startAutoplay() {
-            window.clearInterval(timer);
-            timer = window.setInterval(() => showSlide(current + 1), 5000);
+            stopAutoplay();
+            if (!heroVisible || document.hidden || slides.length < 2) return;
+            preloadTimer = window.setTimeout(() => {
+                requestPoster((current + 1) % slides.length);
+            }, rotationDelay - preloadLeadTime);
+            timer = window.setTimeout(() => {
+                showSlide(current + 1);
+                startAutoplay();
+            }, rotationDelay);
         }
 
         function stopAutoplay() {
-            window.clearInterval(timer);
+            window.clearTimeout(timer);
+            window.clearTimeout(preloadTimer);
+        }
+
+        function resumeAutoplay() {
+            if (!hero.matches(':hover') && !hero.contains(document.activeElement)) startAutoplay();
         }
 
         document.getElementById('classicHeroPrev')?.addEventListener('click', () => {
@@ -270,11 +306,20 @@
         });
         document.addEventListener('visibilitychange', () => {
             if (document.hidden) stopAutoplay();
-            else if (!hero.matches(':hover') && !hero.contains(document.activeElement)) startAutoplay();
+            else resumeAutoplay();
         });
 
         showSlide(0);
-        startAutoplay();
+        if (supportsIntersectionObserver) {
+            const observer = new IntersectionObserver(([entry]) => {
+                heroVisible = entry.isIntersecting;
+                if (heroVisible) resumeAutoplay();
+                else stopAutoplay();
+            });
+            observer.observe(hero);
+        } else {
+            startAutoplay();
+        }
     })();
 </script>
 

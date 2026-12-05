@@ -160,7 +160,7 @@ function displayProducts(products) {
     container.innerHTML = products.map(product => `
         <div class="col-md-4 col-lg-3">
             <div class="product-card">
-                <img src="${product.imageUrl}" alt="${product.name}" onerror="this.src='https://placehold.co/200x150/ccc/999?text=No+Image'">
+                <img loading="lazy" decoding="async" src="${product.imageUrl}" alt="${product.name}" onerror="this.src='https://placehold.co/200x150/ccc/999?text=No+Image'">
                 <h6 class="card-title">${product.name}</h6>
                 <p class="text-muted small">${product.description}</p>
                 <div class="d-flex justify-content-between align-items-center">

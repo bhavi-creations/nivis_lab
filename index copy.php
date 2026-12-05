@@ -32,8 +32,8 @@
             <div class="index_img_section__cta"><span>Read More</span><i class="bi bi-arrow-right-circle"></i></div>
         </a>
 
-        <a class="index_img_section__slide" href="products.php" style="--hero-img: url('./assets/img/2.webp');">
-            <img class="index_img_section__product" src="./assets/img/2.webp" alt="Nivis Labs slide 2" onerror="this.src='./assets/img/2.webp';" />
+        <a class="index_img_section__slide" href="products.php">
+            <img class="index_img_section__product" data-src="./assets/img/2.webp" alt="Nivis Labs slide 2" onerror="this.src='./assets/img/2.webp';" />
             <!-- <div class="index_img_section__content">
                 <span class="index_img_section__new-tag">Daily Protection</span>
                 <h1 class="index_img_section__title">Sun Care<br />That Feels<br />Light</h1>
@@ -46,8 +46,8 @@
             <div class="index_img_section__cta"><span>Read More</span><i class="bi bi-arrow-right-circle"></i></div>
         </a>
 
-        <a class="index_img_section__slide" href="products.php" style="--hero-img: url('./assets/img/3.webp');">
-            <img class="index_img_section__product" src="./assets/img/3.webp" alt="Nivis Labs slide 3" onerror="this.src='./assets/img/3.webp';" />
+        <a class="index_img_section__slide" href="products.php">
+            <img class="index_img_section__product" data-src="./assets/img/3.webp" alt="Nivis Labs slide 3" onerror="this.src='./assets/img/3.webp';" />
             <!-- <div class="index_img_section__content">
                 <span class="index_img_section__new-tag">Barrier Care</span>
                 <h1 class="index_img_section__title">Comforting<br />Moisture<br />Support</h1>
@@ -60,8 +60,8 @@
             <div class="index_img_section__cta"><span>Read More</span><i class="bi bi-arrow-right-circle"></i></div>
         </a>
 
-        <a class="index_img_section__slide" href="products.php" style="--hero-img: url('./assets/img/bg_img.webp');">
-            <img class="index_img_section__product" src="./assets/img/bg_img.webp" alt="Nivis Labs slide 4" onerror="this.src='./assets/img/bg_img.webp';" />
+        <a class="index_img_section__slide" href="products.php">
+            <img class="index_img_section__product" data-src="./assets/img/bg_img.webp" alt="Nivis Labs slide 4" onerror="this.src='./assets/img/bg_img.webp';" />
             <div class="index_img_section__cta"><span>Read More</span><i class="bi bi-arrow-right-circle"></i></div>
         </a>
 
@@ -148,8 +148,8 @@
             )).join('');
 
             return `
-                <a class="index_img_section__slide" href="${escapeHtml(slide.href)}" style="--hero-img: url('${escapeHtml(slide.image)}');">
-                    <img class="index_img_section__product" src="${escapeHtml(slide.image)}" alt="${escapeHtml(slide.title)}" onerror="this.src='${fallbackImage}';" />
+                <a class="index_img_section__slide" href="${escapeHtml(slide.href)}">
+                    <img class="index_img_section__product" data-src="${escapeHtml(slide.image)}" alt="${escapeHtml(slide.title)}" onerror="this.src='${fallbackImage}';" />
                     <div class="index_img_section__content">
                         <span class="index_img_section__new-tag">${escapeHtml(slide.tag || 'Nivis Labs')}</span>
                         <h1 class="index_img_section__title">${heroTitle(slide.title)}</h1>
@@ -163,6 +163,13 @@
         function setSlide(index) {
             if (!slides.length) return;
             current = (index + slides.length) % slides.length;
+            const slide = slides[current];
+            const image = slide.querySelector('.index_img_section__product');
+            if (image.dataset.src) {
+                image.src = image.dataset.src;
+                slide.style.setProperty('--hero-img', `url("${image.src}")`);
+                delete image.dataset.src;
+            }
             slides.forEach((slide, slideIndex) => slide.classList.toggle('active', slideIndex === current));
             dotsWrap.querySelectorAll('button').forEach((dot, dotIndex) => dot.classList.toggle('active', dotIndex === current));
         }
@@ -509,42 +516,42 @@
 
             <div class="concern-item" onclick="showDermatRoutine('acne', this, 1)">
                 <div class="concern-card">
-                    <img src="./assets/img/Acne.webp" alt="Nivis Labs Acne">
+                    <img loading="lazy" decoding="async" src="./assets/img/Acne.webp" alt="Nivis Labs Acne">
                     <div class="concern-overlay">Acne</div>
                 </div>
             </div>
 
             <div class="concern-item" onclick="showDermatRoutine('pigmentation', this, 2)">
                 <div class="concern-card">
-                    <img src="./assets/img/pigmentation.webp" alt="Nivis Labs Pigmentation">
+                    <img loading="lazy" decoding="async" src="./assets/img/pigmentation.webp" alt="Nivis Labs Pigmentation">
                     <div class="concern-overlay">Pigmentation</div>
                 </div>
             </div>
 
             <div class="concern-item" onclick="showDermatRoutine('acne-marks', this, 3)">
                 <div class="concern-card">
-                    <img src="./assets/img/Acne Marks.webp" alt="Nivis Labs Acne Marks">
+                    <img loading="lazy" decoding="async" src="./assets/img/Acne Marks.webp" alt="Nivis Labs Acne Marks">
                     <div class="concern-overlay">Acne Marks</div>
                 </div>
             </div>
 
             <div class="concern-item" onclick="showDermatRoutine('dark-spots', this, 4)">
                 <div class="concern-card">
-                    <img src="./assets/img/Dark Spots.webp" alt="Nivis Labs Dark Spots">
+                    <img loading="lazy" decoding="async" src="./assets/img/Dark Spots.webp" alt="Nivis Labs Dark Spots">
                     <div class="concern-overlay">Dark Spots</div>
                 </div>
             </div>
 
             <div class="concern-item" onclick="showDermatRoutine('anti-ageing', this, 5)">
                 <div class="concern-card">
-                    <img src="./assets/img/Anti-Aging.webp" alt="Nivis Labs Anti-Aging">
+                    <img loading="lazy" decoding="async" src="./assets/img/Anti-Aging.webp" alt="Nivis Labs Anti-Aging">
                     <div class="concern-overlay">Anti-Aging</div>
                 </div>
             </div>
 
             <div class="concern-item" onclick="showDermatRoutine('dehydration', this, 6)">
                 <div class="concern-card">
-                    <img src="./assets/img/Dehydration.webp" alt="Nivis Labs Dehydration">
+                    <img loading="lazy" decoding="async" src="./assets/img/Dehydration.webp" alt="Nivis Labs Dehydration">
                     <div class="concern-overlay">Dehydration</div>
                 </div>
             </div>
@@ -1280,7 +1287,7 @@
                         <h4>Face Serum</h4>
                         <p>Targeted actives for glow, acne marks, and uneven tone.</p>
                     </div>
-                    <img src="./assets/img/FACE SERUM.webp" class="explore_section_img" alt="Face Serum">
+                    <img loading="lazy" decoding="async" src="./assets/img/FACE SERUM.webp" class="explore_section_img" alt="Face Serum">
                     <span class="explore_section_shop_now">SHOP NOW</span>
 
                 </a>
@@ -1294,7 +1301,7 @@
                         <h4>Moisturizers</h4>
                         <p>Hydration and barrier repair for daily skin comfort.</p>
                     </div>
-                    <img src="./assets/img/foot cream.webp" class="explore_section_img" alt="Moisturizers">
+                    <img loading="lazy" decoding="async" src="./assets/img/foot cream.webp" class="explore_section_img" alt="Moisturizers">
                     <span class="explore_section_shop_now">SHOP NOW</span>
                 </a>
 
@@ -1307,7 +1314,7 @@
                         <h4>Sunscreen</h4>
                         <p>Advanced UV protection for everyday outdoor care.</p>
                     </div>
-                    <img src="./assets/img/face spray.webp" class="explore_section_img" alt="Sunscreen">
+                    <img loading="lazy" decoding="async" src="./assets/img/face spray.webp" class="explore_section_img" alt="Sunscreen">
                     <span class="explore_section_shop_now">SHOP NOW</span>
                 </a>
 
@@ -1319,7 +1326,7 @@
                         <h4>Face Cleanser</h4>
                         <p>Gentle daily cleansing for fresh, balanced skin.</p>
                     </div>
-                    <img src="./assets/img/SUNSCFREEN.webp" class="explore_section_img" alt="Face Cleanser">
+                    <img loading="lazy" decoding="async" src="./assets/img/SUNSCFREEN.webp" class="explore_section_img" alt="Face Cleanser">
                     <span class="explore_section_shop_now">SHOP NOW</span>
                 </a>
             </div>
@@ -1467,37 +1474,37 @@
 
             <div class="col-6 col-md-4 col-lg-2">
                 <div class="last_section">
-                    <img src="./assets/img/FACE SERUM.webp" alt="products" class="img-fluid">
+                    <img loading="lazy" decoding="async" src="./assets/img/FACE SERUM.webp" alt="products" class="img-fluid">
                 </div>
             </div>
 
             <div class="col-6 col-md-4 col-lg-2">
                 <div class="last_section">
-                    <img src="./assets/img/face spray.webp" alt="product" class="img-fluid">
+                    <img loading="lazy" decoding="async" src="./assets/img/face spray.webp" alt="product" class="img-fluid">
                 </div>
             </div>
 
             <div class="col-6 col-md-4 col-lg-2">
                 <div class="last_section">
-                    <img src="./assets/img/foot cream.webp"  alt="product" class="img-fluid">
+                    <img loading="lazy" decoding="async" src="./assets/img/foot cream.webp"  alt="product" class="img-fluid">
                 </div>
             </div>
 
             <div class="col-6 col-md-4 col-lg-2">
                 <div class="last_section">
-                    <img src="./assets/img/SUNSCFREEN.webp"  alt="product" class="img-fluid">
+                    <img loading="lazy" decoding="async" src="./assets/img/SUNSCFREEN.webp"  alt="product" class="img-fluid">
                 </div>
             </div>
 
             <div class="col-6 col-md-4 col-lg-2">
                 <div class="last_section">
-                    <img src="./assets/img/INSTA GLOW.webp"  alt="product" class="img-fluid">
+                    <img loading="lazy" decoding="async" src="./assets/img/INSTA GLOW.webp"  alt="product" class="img-fluid">
                 </div>
             </div>
 
             <div class="col-6 col-md-4 col-lg-2">
                 <div class="last_section">
-                    <img src="./assets/img/face spray.webp"  alt="product" class="img-fluid">
+                    <img loading="lazy" decoding="async" src="./assets/img/face spray.webp"  alt="product" class="img-fluid">
                 </div>
             </div>
 

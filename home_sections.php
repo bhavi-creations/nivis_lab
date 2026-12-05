@@ -82,7 +82,7 @@
                                             <div class="card h-100 shadow-sm border-0 product-card">
                                                 <a href="${escapeHtml(productHref(product))}" class="text-decoration-none text-dark">
                                                     <div class="position-relative overflow-hidden" style="height: 250px; background: #f8f9fa;">
-                                                        <img src="${escapeHtml(imageUrl)}" class="card-img-top w-100 h-100" style="object-fit: cover;" alt="${escapeHtml(productName)}">
+                                                        <img loading="lazy" decoding="async" src="${escapeHtml(imageUrl)}" class="card-img-top w-100 h-100" style="object-fit: cover;" alt="${escapeHtml(productName)}">
                                                     </div>
                                                     <div class="card-body d-flex flex-column justify-content-between p-3">
                                                         <div>

@@ -10,7 +10,7 @@
             <div class="col-12 col-sm-6 col-md-3">
 
                 <div class="our_stafff_card border-0">
-                    <img src="./assets/img/sample1.webp" class="our_stafff_img img-fluid rounded-3 mb-3" alt="Dr. Trisha Khanna">
+                    <img loading="lazy" decoding="async" src="./assets/img/sample1.webp" class="our_stafff_img img-fluid rounded-3 mb-3" alt="Dr. Trisha Khanna">
                     <h5 class="our_stafff_name fw-bold mb-1">Dr. Trisha Khanna</h5>
                     <p class="our_stafff_detail small text-muted mb-0">Board-Certified Dermatologist, USA</p>
                     <p class="our_stafff_detail small text-muted mb-0">MD FAAD</p>
@@ -21,7 +21,7 @@
 
             <div class="col-12 col-sm-6 col-md-3">
                 <div class="our_stafff_card border-0">
-                    <img src="./assets/img/sample1.webp" class="our_stafff_img img-fluid rounded-3 mb-3" alt="Dr. Max Emmerich">
+                    <img loading="lazy" decoding="async" src="./assets/img/sample1.webp" class="our_stafff_img img-fluid rounded-3 mb-3" alt="Dr. Max Emmerich">
                     <h5 class="our_stafff_name fw-bold mb-1">Dr. Max Emmerich</h5>
                     <p class="our_stafff_detail small text-muted mb-0">Dermatologist, United Kingdom</p>
                     <p class="our_stafff_detail small text-muted mb-0">MA (Cantab.) BM BCh MRCP (UK)</p>
@@ -31,7 +31,7 @@
 
             <div class="col-12 col-sm-6 col-md-3">
                 <div class="our_stafff_card border-0">
-                    <img src="./assets/img/sample1.webp" class="our_stafff_img img-fluid rounded-3 mb-3" alt="Dr. Rachel Westbay">
+                    <img loading="lazy" decoding="async" src="./assets/img/sample1.webp" class="our_stafff_img img-fluid rounded-3 mb-3" alt="Dr. Rachel Westbay">
                     <h5 class="our_stafff_name fw-bold mb-1">Dr. Rachel Westbay</h5>
                     <p class="our_stafff_detail small text-muted mb-0">Board-Certified Dermatologist, USA</p>
                     <p class="our_stafff_detail small text-muted mb-0">MD FAAD</p>
@@ -41,7 +41,7 @@
 
             <div class="col-12 col-sm-6 col-md-3">
                 <div class="our_stafff_card border-0">
-                    <img src="./assets/img/sample1.webp" class="our_stafff_img img-fluid rounded-3 mb-3" alt="Dr. Anupriya Goel">
+                    <img loading="lazy" decoding="async" src="./assets/img/sample1.webp" class="our_stafff_img img-fluid rounded-3 mb-3" alt="Dr. Anupriya Goel">
                     <h5 class="our_stafff_name fw-bold mb-1">Dr. Anupriya Goel</h5>
                     <p class="our_stafff_detail small text-muted mb-0">Dermatologist, MBBS, MD, DPD UK</p>
                     <p class="our_stafff_detail small text-muted mb-0">Masters in Dermatology (UK)</p>
@@ -61,7 +61,7 @@
                         <div class="col-12">
                             <!-- Profile Header -->
                             <div class="doctor_bio_profile_container">
-                                <img src="./assets/img/Trisha_2_300x300_crop_center.webp" alt="Dr. Trisha Khanna" class="doctor_bio_img">
+                                <img loading="lazy" decoding="async" src="./assets/img/Trisha_2_300x300_crop_center.webp" alt="Dr. Trisha Khanna" class="doctor_bio_img">
                                 <div>
                                     <h3 class="doctor_bio_name">Dr. Trisha Khanna</h3>
                                     <p class="doctor_bio_credentials">
@@ -89,7 +89,7 @@
                                     <!-- Product Detail -->
                                     <div class="doctor_bio_product_box">
                                         <div class="doctor_bio_product_info">
-                                            <img src="./assets/img/product.webp" alt="Product" class="doctor_bio_prod_img">
+                                            <img loading="lazy" decoding="async" src="./assets/img/product.webp" alt="Product" class="doctor_bio_prod_img">
                                             <div>
                                                 <div class="doctor_bio_prod_name">2% Alpha Arbutin<br>Depigmentation Serum</div>
                                                 <div class="doctor_bio_prod_price">₹315.0</div>
@@ -125,7 +125,7 @@
                         <div class="col-12">
                             <!-- Profile Header -->
                             <div class="doctor_bio_profile_container">
-                                <img src="./assets/img/Trisha_2_300x300_crop_center.webp" alt="Dr. Trisha Khanna" class="doctor_bio_img">
+                                <img loading="lazy" decoding="async" src="./assets/img/Trisha_2_300x300_crop_center.webp" alt="Dr. Trisha Khanna" class="doctor_bio_img">
                                 <div>
                                     <h3 class="doctor_bio_name">Dr. Trisha Khanna</h3>
                                     <p class="doctor_bio_credentials">
@@ -153,7 +153,7 @@
                                     <!-- Product Detail -->
                                     <div class="doctor_bio_product_box">
                                         <div class="doctor_bio_product_info">
-                                            <img src="./assets/img/product.webp" alt="Product" class="doctor_bio_prod_img">
+                                            <img loading="lazy" decoding="async" src="./assets/img/product.webp" alt="Product" class="doctor_bio_prod_img">
                                             <div>
                                                 <div class="doctor_bio_prod_name">2% Alpha Arbutin<br>Depigmentation Serum</div>
                                                 <div class="doctor_bio_prod_price">₹315.0</div>
@@ -188,7 +188,7 @@
                         <div class="col-12">
                             <!-- Profile Header -->
                             <div class="doctor_bio_profile_container">
-                                <img src="./assets/img/Trisha_2_300x300_crop_center.webp" alt="Dr. Trisha Khanna" class="doctor_bio_img">
+                                <img loading="lazy" decoding="async" src="./assets/img/Trisha_2_300x300_crop_center.webp" alt="Dr. Trisha Khanna" class="doctor_bio_img">
                                 <div>
                                     <h3 class="doctor_bio_name">Dr. Trisha Khanna</h3>
                                     <p class="doctor_bio_credentials">
@@ -216,7 +216,7 @@
                                     <!-- Product Detail -->
                                     <div class="doctor_bio_product_box">
                                         <div class="doctor_bio_product_info">
-                                            <img src="./assets/img/product.webp" alt="Product" class="doctor_bio_prod_img">
+                                            <img loading="lazy" decoding="async" src="./assets/img/product.webp" alt="Product" class="doctor_bio_prod_img">
                                             <div>
                                                 <div class="doctor_bio_prod_name">2% Alpha Arbutin<br>Depigmentation Serum</div>
                                                 <div class="doctor_bio_prod_price">₹315.0</div>
@@ -252,7 +252,7 @@
                         <div class="col-12">
                             <!-- Profile Header -->
                             <div class="doctor_bio_profile_container">
-                                <img src="./assets/img/Trisha_2_300x300_crop_center.webp" alt="Dr. Trisha Khanna" class="doctor_bio_img">
+                                <img loading="lazy" decoding="async" src="./assets/img/Trisha_2_300x300_crop_center.webp" alt="Dr. Trisha Khanna" class="doctor_bio_img">
                                 <div>
                                     <h3 class="doctor_bio_name">Dr. Trisha Khanna</h3>
                                     <p class="doctor_bio_credentials">
@@ -280,7 +280,7 @@
                                     <!-- Product Detail -->
                                     <div class="doctor_bio_product_box">
                                         <div class="doctor_bio_product_info">
-                                            <img src="./assets/img/product.webp" alt="Product" class="doctor_bio_prod_img">
+                                            <img loading="lazy" decoding="async" src="./assets/img/product.webp" alt="Product" class="doctor_bio_prod_img">
                                             <div>
                                                 <div class="doctor_bio_prod_name">2% Alpha Arbutin<br>Depigmentation Serum</div>
                                                 <div class="doctor_bio_prod_price">₹315.0</div>

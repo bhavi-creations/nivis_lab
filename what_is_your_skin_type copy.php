@@ -310,7 +310,7 @@
                 <div class="col-md-5 mb-4">
                     <div class="reading-card">
                         <div class="image-container">
-                            <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=600"
+                            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=600"
                                 alt="Shea Butter">
                             <div class="overlay">
                                 <span class="read-more-text">Read More</span>
@@ -323,7 +323,7 @@
                 <div class="col-md-5 mb-4">
                     <div class="reading-card">
                         <div class="image-container">
-                            <img src="https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&q=80&w=600"
+                            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&q=80&w=600"
                                 alt="Ceramides">
                             <div class="overlay">
                                 <span class="read-more-text">Read More</span>

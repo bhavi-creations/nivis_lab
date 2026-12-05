@@ -261,7 +261,7 @@
                 <div class="climate-card climate-card-hot">
 
                     <div class="climate-image-wrap">
-                        <img
+                        <img loading="lazy" decoding="async"
                             src="assets/img/hot.webp"
                             alt="Hot and Dry Climate"
                             class="img-fluid"
@@ -302,7 +302,7 @@
                 <div class="climate-card climate-card-cold">
 
                     <div class="climate-image-wrap">
-                        <img
+                        <img loading="lazy" decoding="async"
                             src="assets/img/cold.webp"
                             alt="Cold and Dry Climate"
                             class="img-fluid"

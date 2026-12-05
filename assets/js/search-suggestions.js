@@ -17,7 +17,7 @@
     function resultTemplate(item) {
         const icon = item.type === 'category' ? '<i class="bi bi-grid"></i>' : '';
         const image = item.image
-            ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" onerror="this.style.display='none';">`
+            ? `<img loading="lazy" decoding="async" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" onerror="this.style.display='none';">`
             : `<span class="nivis-search-result__icon">${icon}</span>`;
 
         return `

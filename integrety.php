@@ -296,7 +296,7 @@
 
 
           <div class="ing-card__img-placeholder" style="background:${item.bg}">
-  <img src="${item.image}" alt="${item.name}" class="ing-card__img">
+  <img loading="lazy" decoding="async" src="${item.image}" alt="${item.name}" class="ing-card__img">
 </div>
 
           <div class="ing-card__body">

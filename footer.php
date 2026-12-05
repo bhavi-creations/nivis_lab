@@ -123,6 +123,7 @@
 
                 <img class="nivis_footer_new_section__column_logo"
                     src="./assets/img/new_logo_head.webp"
+                    width="360" height="360" loading="lazy" decoding="async"
                     alt="Nivis Labs International">
 
 
@@ -401,6 +402,7 @@
 
             <img class="nivis_footer_new_section__brand_logo"
                 src="./assets/img/nivis-labs-international.webp"
+                width="700" height="203" loading="lazy" decoding="async"
                 alt="Nivis Labs International">
 
             <!-- <p>
@@ -616,7 +618,7 @@
 <?php if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'checkout.php'): ?>
 <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
 <?php endif; ?>
-<script src="assets/js/category-products.js?v=40"></script>
+<script src="assets/js/category-products.js?v=41"></script>
 
 <script>
     const cartDrawerEl = document.getElementById('cartDrawer');
@@ -781,7 +783,7 @@
                     <div class="border-bottom pb-3 mb-3">
                         <div style="display: flex; gap: 12px; align-items: flex-start;">
                             <div style="width: 70px; min-width: 70px;">
-                                <img src="${escapeRelatedHtml(product.image)}" alt="${escapeRelatedHtml(product.name)}" style="width: 100%; height: 70px; object-fit: cover; border-radius: 4px;" />
+                                <img src="${escapeRelatedHtml(product.image)}" alt="${escapeRelatedHtml(product.name)}" loading="lazy" decoding="async" style="width: 100%; height: 70px; object-fit: cover; border-radius: 4px;" />
                             </div>
                             <div style="flex: 1; font-size: 13px;">
                                 <div class="fw-bold" style="margin-bottom: 2px; font-size: 14px;">${escapeRelatedHtml(product.name.substring(0, 35))}${product.name.length > 35 ? '...' : ''}</div>

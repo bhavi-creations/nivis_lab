@@ -29,11 +29,10 @@
                     data-product-image="${escapeHtml(image)}"
                     data-price="${escapeHtml(priceNumber)}">
                     <a href="${escapeHtml(link)}">
-                        <div class="product-img-wrap spotlight-image-wrap mb-3">
-                            <img class="img-primary" src="${escapeHtml(image)}" alt="${escapeHtml(name)}" loading="lazy"
+                        <div class="product-img-wrap spotlight-image-wrap mb-3 has-pending-alternate">
+                            <img class="img-primary" src="${escapeHtml(image)}" alt="${escapeHtml(name)}" loading="lazy" decoding="async"
                                 onerror="this.onerror=null;this.src='./assets/img/product.webp';">
-                            <img class="img-secondary" src="${escapeHtml(secondaryImage)}" alt="${escapeHtml(name)} alternate view" loading="lazy"
-                                onerror="this.onerror=null;this.src=this.closest('.spotlight-image-wrap').querySelector('.img-primary').src;">
+                            <img class="img-secondary" data-hover-image="${escapeHtml(secondaryImage)}" alt="${escapeHtml(name)} alternate view" decoding="async">
                         </div>
                         <h6 class="fw-bold">${escapeHtml(name)} ${size}</h6>
                         <p class="small text-muted mb-2">${escapeHtml(subtitle)}</p>

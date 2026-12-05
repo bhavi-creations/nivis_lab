@@ -82,7 +82,7 @@
             container.innerHTML += `
             <div class="col-md-3 mb-4 product-card">
                 <div class="card shadow-sm h-100 border-0">
-                    <img src="${imageUrl}" class="card-img-top rounded" alt="${productName}">
+                    <img loading="lazy" decoding="async" src="${imageUrl}" class="card-img-top rounded" alt="${productName}">
                     <div class="card-body text-center">
                         <h6 class="card-title text-truncate">${productName}</h6>
                         <p class="text-primary fw-bold">${productPrice}</p>

@@ -210,49 +210,49 @@
 
             <div class="concern-item" onclick="showDermatRoutine('acne', this)">
                 <div class="concern-card active-dermat">
-                    <img src="./assets/img/logo.webp" alt="Acne">
+                    <img loading="lazy" decoding="async" src="./assets/img/logo.webp" alt="Acne">
                     <div class="concern-overlay">Acne</div>
                 </div>
             </div>
 
             <div class="concern-item" onclick="showDermatRoutine('pigmentation', this)">
                 <div class="concern-card">
-                    <img src="./assets/img/logo.webp" alt="Pigmentation">
+                    <img loading="lazy" decoding="async" src="./assets/img/logo.webp" alt="Pigmentation">
                     <div class="concern-overlay">Pigmentation</div>
                 </div>
             </div>
 
             <div class="concern-item" onclick="showDermatRoutine('acne-marks', this)">
                 <div class="concern-card">
-                    <img src="./assets/img/logo.webp" alt="Acne Marks">
+                    <img loading="lazy" decoding="async" src="./assets/img/logo.webp" alt="Acne Marks">
                     <div class="concern-overlay">Acne Marks</div>
                 </div>
             </div>
 
             <div class="concern-item" onclick="showDermatRoutine('dark-spots', this)">
                 <div class="concern-card">
-                    <img src="./assets/img/logo.webp" alt="Dark Spots">
+                    <img loading="lazy" decoding="async" src="./assets/img/logo.webp" alt="Dark Spots">
                     <div class="concern-overlay">Dark Spots</div>
                 </div>
             </div>
 
             <div class="concern-item" onclick="showDermatRoutine('anti-ageing', this)">
                 <div class="concern-card">
-                    <img src="./assets/img/logo.webp" alt="Anti-Ageing">
+                    <img loading="lazy" decoding="async" src="./assets/img/logo.webp" alt="Anti-Ageing">
                     <div class="concern-overlay">Anti-Ageing</div>
                 </div>
             </div>
 
             <div class="concern-item" onclick="showDermatRoutine('dehydration', this)">
                 <div class="concern-card">
-                    <img src="./assets/img/logo.webp" alt="Dehydration">
+                    <img loading="lazy" decoding="async" src="./assets/img/logo.webp" alt="Dehydration">
                     <div class="concern-overlay">Dehydration</div>
                 </div>
             </div>
 
             <div class="concern-item" onclick="showDermatRoutine('eczema', this)">
                 <div class="concern-card">
-                    <img src="./assets/img/logo.webp" alt="Eczema">
+                    <img loading="lazy" decoding="async" src="./assets/img/logo.webp" alt="Eczema">
                     <div class="concern-overlay">Eczema</div>
                 </div>
             </div>
@@ -320,7 +320,7 @@
         }
 
         // Apply fadeIn animation on image update
-        contentArea.innerHTML = `<img src="${imageSrc}" class="img-fluid rounded shadow" alt="${type} Routine" style="animation: fadeIn 0.5s ease-in-out;">`;
+        contentArea.innerHTML = `<img loading="lazy" decoding="async" src="${imageSrc}" class="img-fluid rounded shadow" alt="${type} Routine" style="animation: fadeIn 0.5s ease-in-out;">`;
 
         // Optional: Smooth scroll to the result
         contentArea.scrollIntoView({
@@ -645,7 +645,7 @@
                         <h4>SERUMS</h4>
                         <p>Derm-backed actives for pigmentation, aging & acne.</p>
                     </div>
-                    <img src="./assets/img/logo.webp" class="explore_section_img" alt="Serums">
+                    <img loading="lazy" decoding="async" src="./assets/img/logo.webp" class="explore_section_img" alt="Serums">
                     <a href="face_serum.php" class="explore_section_shop_now">SHOP NOW</a>
                     </a>
 
@@ -661,7 +661,7 @@
                             <h4>CREAMS</h4>
                             <p>Hydration & barrier repair solutions.</p>
                     </div>
-                    <img src="./assets/img/logo.webp" class="explore_section_img" alt="Creams">
+                    <img loading="lazy" decoding="async" src="./assets/img/logo.webp" class="explore_section_img" alt="Creams">
                     <a href="moisturizers.php" class="explore_section_shop_now">SHOP NOW</a></a>
                 </div>
 
@@ -675,7 +675,7 @@
                             <h4>SUNSCREEN</h4>
                             <p>Advanced UV protection for daily use.</p>
                     </div>
-                    <img src="./assets/img/logo.webp" class="explore_section_img" alt="Sunscreen">
+                    <img loading="lazy" decoding="async" src="./assets/img/logo.webp" class="explore_section_img" alt="Sunscreen">
                     <a href="sunscreens.php" class="explore_section_shop_now">SHOP NOW</a>
                     </a>
                 </div>
@@ -689,7 +689,7 @@
                             <h4>Face wash</h4>
                             <p>Gentle yet effective daily cleansing.</p>
                     </div>
-                    <img src="./assets/img/logo.webp" class="explore_section_img" alt="Cleanser">
+                    <img loading="lazy" decoding="async" src="./assets/img/logo.webp" class="explore_section_img" alt="Cleanser">
                     <a href="face-wash.php" class="explore_section_shop_now">SHOP NOW</a>
                     </a>
                 </div>
@@ -741,19 +741,19 @@
     <div class="container">
         <div class="row text-center">
             <div class="col-6 col-md-3 mb-3 icon-box">
-                <img src="https://cdn-icons-png.flaticon.com/512/2833/2833315.png" style="width: 100px;">
+                <img loading="lazy" decoding="async" src="https://cdn-icons-png.flaticon.com/512/2833/2833315.png" style="width: 100px;">
                 <p>Indian FDA Approved</p>
             </div>
             <div class="col-6 col-md-3 mb-3 icon-box">
-                <img src="https://cdn-icons-png.flaticon.com/512/3063/3063822.png" style="width: 100px;">
+                <img loading="lazy" decoding="async" src="https://cdn-icons-png.flaticon.com/512/3063/3063822.png" style="width: 100px;">
                 <p>Dermatologically Tested</p>
             </div>
             <div class="col-6 col-md-3 mb-3 icon-box">
-                <img src="https://cdn-icons-png.flaticon.com/512/2913/2913564.png" style="width: 100px;">
+                <img loading="lazy" decoding="async" src="https://cdn-icons-png.flaticon.com/512/2913/2913564.png" style="width: 100px;">
                 <p>No Toxic Chemicals</p>
             </div>
             <div class="col-6 col-md-3 mb-3 icon-box">
-                <img src="https://cdn-icons-png.flaticon.com/512/802/802826.png" style="width: 100px;">
+                <img loading="lazy" decoding="async" src="https://cdn-icons-png.flaticon.com/512/802/802826.png" style="width: 100px;">
                 <p>Plastic Positive</p>
             </div>
         </div>
@@ -840,37 +840,37 @@
 
             <div class="col-6 col-md-4 col-lg-2">
                 <div class="last_section">
-                    <img src="./assets/img/logo_1 (1).webp" alt="">
+                    <img loading="lazy" decoding="async" src="./assets/img/logo_1 (1).webp" alt="">
                 </div>
             </div>
 
             <div class="col-6 col-md-4 col-lg-2">
                 <div class="last_section">
-                    <img src="./assets/img/logo_1 (1).webp" alt="">
+                    <img loading="lazy" decoding="async" src="./assets/img/logo_1 (1).webp" alt="">
                 </div>
             </div>
 
             <div class="col-6 col-md-4 col-lg-2">
                 <div class="last_section">
-                    <img src="./assets/img/logo_1 (1).webp" alt="">
+                    <img loading="lazy" decoding="async" src="./assets/img/logo_1 (1).webp" alt="">
                 </div>
             </div>
 
             <div class="col-6 col-md-4 col-lg-2">
                 <div class="last_section">
-                    <img src="./assets/img/logo_1 (1).webp" alt="">
+                    <img loading="lazy" decoding="async" src="./assets/img/logo_1 (1).webp" alt="">
                 </div>
             </div>
 
             <div class="col-6 col-md-4 col-lg-2">
                 <div class="last_section">
-                    <img src="./assets/img/logo_1 (1).webp" alt="">
+                    <img loading="lazy" decoding="async" src="./assets/img/logo_1 (1).webp" alt="">
                 </div>
             </div>
 
             <div class="col-6 col-md-4 col-lg-2">
                 <div class="last_section">
-                    <img src="./assets/img/logo_1 (1).webp" alt="">
+                    <img loading="lazy" decoding="async" src="./assets/img/logo_1 (1).webp" alt="">
                 </div>
             </div>
 
@@ -1086,7 +1086,7 @@
                 <div class="px-2">
                     <div class="product-card">
                         <a href="${productSlug}.php">
-                            <img src="${imageUrl}" class="w-100 mb-3" alt="${productName}">
+                            <img loading="lazy" decoding="async" src="${imageUrl}" class="w-100 mb-3" alt="${productName}">
                             <h6 class="fw-bold">${productName}</h6>
                             <p class="small text-muted mb-2">/${concern}/</p>
                             <div class="small mb-2">★★★★★ (200 reviews)</div>

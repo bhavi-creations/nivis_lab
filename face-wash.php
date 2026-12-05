@@ -157,8 +157,8 @@
 
           <a href="${slug}.php">
             <div class="product-img-wrap">
-              <img class="img-primary" src="${imageUrl}" alt="${productName}" />
-              <img class="img-secondary" src="${imageUrl}" alt="${productName}" />
+              <img loading="lazy" decoding="async" class="img-primary" src="${imageUrl}" alt="${productName}" />
+              <img loading="lazy" decoding="async" class="img-secondary" src="${imageUrl}" alt="${productName}" />
             </div>
 
             <div class="product-info">

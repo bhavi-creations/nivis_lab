@@ -208,7 +208,7 @@
 
                                 <div class="foundation-icon">
                                     <!-- <i class="bi bi-bezier2"></i> -->
-                                     <img src="./assets/img/dna-strand.webp" alt="globe" style="width: 50px; height:50px;">
+                                     <img loading="lazy" decoding="async" src="./assets/img/dna-strand.webp" alt="globe" style="width: 50px; height:50px;">
                                 </div>
 
                                 <p>
@@ -229,7 +229,7 @@
                                 <div class="foundation-icon">
                                     <!-- <i class="bi bi-leaf"></i> -->
                                                                           <!-- <img src="./assets/img/globe.webp" alt="globe" style="width: 50px; height:50px;"> -->
-                                     <img src="./assets/img/leaf.webp" alt="globe" style="width: 50px; height:50px;">
+                                     <img loading="lazy" decoding="async" src="./assets/img/leaf.webp" alt="globe" style="width: 50px; height:50px;">
 
                                 </div>
 
@@ -251,7 +251,7 @@
                                 <div class="foundation-icon">
                                     <!-- <i class="bi bi-layers"></i> -->
                                                                           <!-- <img src="./assets/img/globe.webp" alt="globe" style="width: 50px; height:50px;"> -->
-                                     <img src="./assets/img/layers.webp" alt="globe" style="width: 50px; height:50px;">
+                                     <img loading="lazy" decoding="async" src="./assets/img/layers.webp" alt="globe" style="width: 50px; height:50px;">
 
                                 </div>
 

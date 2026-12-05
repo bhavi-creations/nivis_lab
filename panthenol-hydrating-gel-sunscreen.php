@@ -637,7 +637,7 @@
             const div = document.createElement('div');
             div.className = 'thumb-item' + (i === 0 ? ' active' : '');
             // Ikkada direct ga img.src vadutunnam
-            div.innerHTML = `<img src="${img.src}" alt="${img.label}" style="width:100%; height:auto;"/>`;
+            div.innerHTML = `<img loading="lazy" decoding="async" src="${img.src}" alt="${img.label}" style="width:100%; height:auto;"/>`;
             div.addEventListener('click', () => setImage(i));
             thumbCol.appendChild(div);
         });

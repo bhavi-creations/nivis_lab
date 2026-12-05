@@ -31,7 +31,7 @@
 
     function loadAlternateImage(event) {
         if (event.type === 'pointerover' && event.pointerType === 'touch') return;
-        const wrap = event.target.closest('.product-card')?.querySelector('.product-img-wrap.has-pending-alternate');
+        const wrap = event.target.closest('.product-card, .spotlight-card')?.querySelector('.product-img-wrap.has-pending-alternate');
         const image = wrap?.querySelector('img[data-hover-image]');
         if (!image) return;
 

@@ -94,7 +94,7 @@
                         <div class="rewards_ref_box">
                             <small class="text-muted">They get</small>
                             <h4 class="fw-bold">₹100 Off Coupon</h4>
-                            <img src="https://cdn-icons-png.flaticon.com/512/4213/4213958.png" class="rewards_gift_img" alt="gift">
+                            <img loading="lazy" decoding="async" src="https://cdn-icons-png.flaticon.com/512/4213/4213958.png" class="rewards_gift_img" alt="gift">
                         </div>
                     </div>
                     <div class="col-md-4 col-10">

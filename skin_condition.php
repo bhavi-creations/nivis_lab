@@ -45,7 +45,7 @@
                 <div class="col-md-4 card-item" data-category="acne">
                     <div class="skin_condition_card">
                         <div class="skin_condition_img_wrapper">
-                            <img src="./assets/img/Peptazin.webp" alt="Peptazin">
+                            <img loading="lazy" decoding="async" src="./assets/img/Peptazin.webp" alt="Peptazin">
                         </div>
                         <div class="skin_condition_card_body">
                             <h3 class="skin_condition_card_title">Peptazin™</h3>
@@ -58,7 +58,7 @@
                 <div class="col-md-4 card-item" data-category="lines">
                     <div class="skin_condition_card">
                         <div class="skin_condition_img_wrapper">
-                            <img src="./assets/img/Bakuchiol.webp" alt="Bakuchiol">
+                            <img loading="lazy" decoding="async" src="./assets/img/Bakuchiol.webp" alt="Bakuchiol">
                         </div>
                         <div class="skin_condition_card_body">
                             <h3 class="skin_condition_card_title">Bakuchiol</h3>
@@ -71,7 +71,7 @@
                 <div class="col-md-4 card-item" data-category="eczema">
                     <div class="skin_condition_card">
                         <div class="skin_condition_img_wrapper">
-                            <img src="./assets/img/retional.webp" alt="Tasmanian Pepper">
+                            <img loading="lazy" decoding="async" src="./assets/img/retional.webp" alt="Tasmanian Pepper">
                         </div>
                         <div class="skin_condition_card_body">
                             <h3 class="skin_condition_card_title">Retinol</h3>
@@ -84,7 +84,7 @@
                 <div class="col-md-4 card-item" data-category="brightening">
                     <div class="skin_condition_card">
                         <div class="skin_condition_img_wrapper">
-                            <img src="./assets/img/acne_new.webp" alt="NAG">
+                            <img loading="lazy" decoding="async" src="./assets/img/acne_new.webp" alt="NAG">
                         </div>
                         <div class="skin_condition_card_body">
                             <h3 class="skin_condition_card_title">How To Treat Acne?</h3>
@@ -97,7 +97,7 @@
                 <div class="col-md-4 card-item" data-category="hydration">
                     <div class="skin_condition_card">
                         <div class="skin_condition_img_wrapper">
-                            <img src="./assets/img/Acne Sequelae.webp" alt="Peptide">
+                            <img loading="lazy" decoding="async" src="./assets/img/Acne Sequelae.webp" alt="Peptide">
                         </div>
                         <div class="skin_condition_card_body">
                             <h3 class="skin_condition_card_title">How to Get Rid of Acne Sequelae (or Scars)?</h3>
@@ -110,7 +110,7 @@
                 <div class="col-md-4 card-item" data-category="brightening">
                     <div class="skin_condition_card">
                         <div class="skin_condition_img_wrapper">
-                            <img src="./assets/img/Tasmanian Pepper.webp" alt="Vitamin C">
+                            <img loading="lazy" decoding="async" src="./assets/img/Tasmanian Pepper.webp" alt="Vitamin C">
                         </div>
                         <div class="skin_condition_card_body">
                             <h3 class="skin_condition_card_title">Tasmanian Pepper</h3>
@@ -123,7 +123,7 @@
                 <div class="col-md-4 card-item" data-category="hydration">
                     <div class="skin_condition_card">
                         <div class="skin_condition_img_wrapper">
-                            <img src="./assets/img/N-Acetyl.webp" alt="Hyaluronic Acid">
+                            <img loading="lazy" decoding="async" src="./assets/img/N-Acetyl.webp" alt="Hyaluronic Acid">
                         </div>
                         <div class="skin_condition_card_body">
                             <h3 class="skin_condition_card_title">N-Acetyl Glucosamine (NAG)</h3>
@@ -136,7 +136,7 @@
                 <div class="col-md-4 card-item" data-category="lines">
                     <div class="skin_condition_card">
                         <div class="skin_condition_img_wrapper">
-                            <img src="./assets/img/Peptide.webp" alt="Retinol">
+                            <img loading="lazy" decoding="async" src="./assets/img/Peptide.webp" alt="Retinol">
                         </div>
                         <div class="skin_condition_card_body">
                             <h3 class="skin_condition_card_title">Peptide</h3>
@@ -150,7 +150,7 @@
                 <div class="col-md-4 card-item" data-category="pigmentation">
                     <div class="skin_condition_card">
                         <div class="skin_condition_img_wrapper">
-                            <img src="./assets/img/Salicylic Acid.webp" alt="Vitamin C">
+                            <img loading="lazy" decoding="async" src="./assets/img/Salicylic Acid.webp" alt="Vitamin C">
                         </div>
                         <div class="skin_condition_card_body">
                             <h3 class="skin_condition_card_title">Salicylic Acid</h3>
@@ -164,7 +164,7 @@
                 <div class="col-md-4 card-item" data-category="pigmentation">
                     <div class="skin_condition_card">
                         <div class="skin_condition_img_wrapper">
-                            <img src="./assets/img/Centella Asiatica (Cica).webp" alt="Vitamin C">
+                            <img loading="lazy" decoding="async" src="./assets/img/Centella Asiatica (Cica).webp" alt="Vitamin C">
                         </div>
                         <div class="skin_condition_card_body">
                             <h3 class="skin_condition_card_title">Centella Asiatica (Cica)</h3>
@@ -179,7 +179,7 @@
                 <div class="col-md-4 card-item" data-category="pigmentation">
                     <div class="skin_condition_card">
                         <div class="skin_condition_img_wrapper">
-                            <img src="./assets/img/Niacinamide.webp" alt="Vitamin C">
+                            <img loading="lazy" decoding="async" src="./assets/img/Niacinamide.webp" alt="Vitamin C">
                         </div>
                         <div class="skin_condition_card_body">
                             <h3 class="skin_condition_card_title">Niacinamide</h3>

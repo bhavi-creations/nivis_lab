@@ -17,7 +17,7 @@
         // Example product card structure (Image lo unnattu)
         cartBody.innerHTML = `
         <div class="d-flex align-items-center border-bottom pb-3 mb-3">
-            <img src="path_to_your_image.jpg" alt="Product" style="width: 80px;" class="rounded">
+            <img loading="lazy" decoding="async" src="path_to_your_image.jpg" alt="Product" style="width: 80px;" class="rounded">
             <div class="ms-3">
                 <p class="mb-0 fw-bold">Panthenol Hydrating Gel Sunscreen</p>
                 <p class="mb-0 text-muted small">50ml | ₹899</p>
@@ -31,7 +31,7 @@
         
         <h6 class="mt-4">Complete your routine</h6>
         <div class="border rounded p-2 d-flex align-items-center mt-2">
-            <img src="serum_image.jpg" width="40" class="me-2">
+            <img loading="lazy" decoding="async" src="serum_image.jpg" width="40" class="me-2">
             <div class="flex-grow-1">
                 <small class="d-block">Niacinamide Serum</small>
                 <strong class="small">₹350</strong>

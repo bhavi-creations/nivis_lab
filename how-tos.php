@@ -83,7 +83,7 @@
                     <div class="How_Tos_img_wrapper">
                         <!-- Image click chesthe vellela link add cheshanu -->
                         <a href="${item.url}">
-                            <img src="${item.img}" alt="${item.title}">
+                            <img loading="lazy" decoding="async" src="${item.img}" alt="${item.title}">
                         </a>
                     </div>
                     <div class="How_Tos_card_body">
