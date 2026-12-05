@@ -118,7 +118,7 @@
 
             <a href="/" class="index_navbar_section__logo">
 
-                <img src="./assets/img/logo_1 (1).png" alt="" style="width: 100px;">
+                <img src="./assets/img/logo_1 (1).webp" alt="" style="width: 100px;">
             </a>
 
 

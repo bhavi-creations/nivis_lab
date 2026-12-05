@@ -210,49 +210,49 @@
 
             <div class="concern-item" onclick="showDermatRoutine('acne', this)">
                 <div class="concern-card active-dermat">
-                    <img src="./assets/img/logo.jpeg" alt="Acne">
+                    <img src="./assets/img/logo.webp" alt="Acne">
                     <div class="concern-overlay">Acne</div>
                 </div>
             </div>
 
             <div class="concern-item" onclick="showDermatRoutine('pigmentation', this)">
                 <div class="concern-card">
-                    <img src="./assets/img/logo.jpeg" alt="Pigmentation">
+                    <img src="./assets/img/logo.webp" alt="Pigmentation">
                     <div class="concern-overlay">Pigmentation</div>
                 </div>
             </div>
 
             <div class="concern-item" onclick="showDermatRoutine('acne-marks', this)">
                 <div class="concern-card">
-                    <img src="./assets/img/logo.jpeg" alt="Acne Marks">
+                    <img src="./assets/img/logo.webp" alt="Acne Marks">
                     <div class="concern-overlay">Acne Marks</div>
                 </div>
             </div>
 
             <div class="concern-item" onclick="showDermatRoutine('dark-spots', this)">
                 <div class="concern-card">
-                    <img src="./assets/img/logo.jpeg" alt="Dark Spots">
+                    <img src="./assets/img/logo.webp" alt="Dark Spots">
                     <div class="concern-overlay">Dark Spots</div>
                 </div>
             </div>
 
             <div class="concern-item" onclick="showDermatRoutine('anti-ageing', this)">
                 <div class="concern-card">
-                    <img src="./assets/img/logo.jpeg" alt="Anti-Ageing">
+                    <img src="./assets/img/logo.webp" alt="Anti-Ageing">
                     <div class="concern-overlay">Anti-Ageing</div>
                 </div>
             </div>
 
             <div class="concern-item" onclick="showDermatRoutine('dehydration', this)">
                 <div class="concern-card">
-                    <img src="./assets/img/logo.jpeg" alt="Dehydration">
+                    <img src="./assets/img/logo.webp" alt="Dehydration">
                     <div class="concern-overlay">Dehydration</div>
                 </div>
             </div>
 
             <div class="concern-item" onclick="showDermatRoutine('eczema', this)">
                 <div class="concern-card">
-                    <img src="./assets/img/logo.jpeg" alt="Eczema">
+                    <img src="./assets/img/logo.webp" alt="Eczema">
                     <div class="concern-overlay">Eczema</div>
                 </div>
             </div>
@@ -265,7 +265,7 @@
 
             <!-- Result Container (Initial: Acne with 4 bottles matches first image) -->
             <!-- <div id="routine-content" class="mx-auto" style="max-width: 900px;">
-                <img src="./assets/img/logo.jpeg " class="img-fluid rounded" alt="Acne Routine">
+                <img src="./assets/img/logo.webp " class="img-fluid rounded" alt="Acne Routine">
             </div> -->
         </div>
     </div>
@@ -351,7 +351,7 @@
             <div class="px-2">
                 <div class="product-card">
                     <a href="salicylic_acid_anti_acne_serum.php">
-                        <img src="./assets/img/logo.jpeg" class="w-100 mb-3" alt="p1">
+                        <img src="./assets/img/logo.webp" class="w-100 mb-3" alt="p1">
                         <h6 class="fw-bold">2% Salicylic Acid Anti-Acne Serum</h6>
                         <p class="small text-muted mb-2">/Solution for Pigmentation/</p>
                         <div class="small mb-2">★★★★★ (193 reviews)</div>
@@ -364,7 +364,7 @@
             <div class="px-2">
                 <div class="product-card">
                     <a href="alpha_arbutin_depigmentation_serum.php">
-                        <img src="./assets/img/logo.jpeg" class="w-100 mb-3" alt="p2">
+                        <img src="./assets/img/logo.webp" class="w-100 mb-3" alt="p2">
                         <h6 class="fw-bold">2% Alpha Arbutin Depigmentation Serum</h6>
                         <p class="small text-muted mb-2">/Brightening Solution/</p>
                         <div class="small mb-2">★★★★★ (152 reviews)</div>
@@ -376,7 +376,7 @@
             <div class="px-2">
                 <div class="product-card">
                     <a href="salicylic_acid_acne_spot_treatment_gel.php">
-                        <img src="./assets/img/logo.jpeg" class="w-100 mb-3" alt="p3">
+                        <img src="./assets/img/logo.webp" class="w-100 mb-3" alt="p3">
                         <h6 class="fw-bold">Salicylic Acid Acne Spot Treatment Gel</h6>
                         <p class="small text-muted mb-2">/Spot Correcting/</p>
                         <div class="small mb-2">★★★★★ (168 reviews)</div>
@@ -388,7 +388,7 @@
             <div class="px-2">
                 <div class="product-card">
                     <a href="niacinamide_spot_correcting_serum.php">
-                        <img src="./assets/img/logo.jpeg" class="w-100 mb-3" alt="p4">
+                        <img src="./assets/img/logo.webp" class="w-100 mb-3" alt="p4">
                         <h6 class="fw-bold">10% Niacinamide Spot Correcting Serum</h6>
                         <p class="small text-muted mb-2">/Hydrating Solution/</p>
                         <div class="small mb-2">★★★★★ (120 reviews)</div>
@@ -401,7 +401,7 @@
                 <div class="product-card">
 
                     <a href="pure_retinol_face_serum.php">
-                        <img src="./assets/img/logo.jpeg" class="w-100 mb-3" alt="p5">
+                        <img src="./assets/img/logo.webp" class="w-100 mb-3" alt="p5">
                         <h6 class="fw-bold">0.3% Pure Retinol Face Serum</h6>
                         <p class="small text-muted mb-2">/UV Protection/</p>
                         <div class="small mb-2">★★★★★ (200 reviews)</div>
@@ -415,7 +415,7 @@
                 <div class="product-card">
 
                     <a href="panthenol_hydrating_gel_sunscreen_spf_60.php">
-                        <img src="./assets/img/logo.jpeg" class="w-100 mb-3" alt="p5">
+                        <img src="./assets/img/logo.webp" class="w-100 mb-3" alt="p5">
                         <h6 class="fw-bold">Panthenol Hydrating Gel Sunscreen SPF 60 PA++++</h6>
                         <p class="small text-muted mb-2">/UV Protection/</p>
                         <div class="small mb-2">★★★★★ (200 reviews)</div>
@@ -429,7 +429,7 @@
                 <div class="product-card">
 
                     <a href="ceramides_intensive_repair_cream.php">
-                        <img src="./assets/img/logo.jpeg" class="w-100 mb-3" alt="p5">
+                        <img src="./assets/img/logo.webp" class="w-100 mb-3" alt="p5">
                         <h6 class="fw-bold">1% Ceramides Intensive Repair Cream</h6>
                         <p class="small text-muted mb-2">/UV Protection/</p>
                         <div class="small mb-2">★★★★★ (200 reviews)</div>
@@ -568,7 +568,7 @@
                                 <h4>SERUMS</h4>
                                 <p>Derm-backed actives for pigmentation, aging & acne.</p>
                             </div>
-                            <img src="./assets/img/logo.jpeg" class="explore_section_img" alt="Serums">
+                            <img src="./assets/img/logo.webp" class="explore_section_img" alt="Serums">
                             <a href="#" class="explore_section_shop_now">SHOP NOW</a>
                         </div>
                     </div>
@@ -583,7 +583,7 @@
                                 <h4>SERUMS</h4>
                                 <p>Derm-backed actives for pigmentation, aging & acne.</p>
                             </div>
-                            <img src="./assets/img/logo.jpeg" class="explore_section_img" alt="Serums">
+                            <img src="./assets/img/logo.webp" class="explore_section_img" alt="Serums">
                             <a href="#" class="explore_section_shop_now">SHOP NOW</a>
                         </div>
                     </div>
@@ -597,7 +597,7 @@
                                 <h4>SERUMS</h4>
                                 <p>Derm-backed actives for pigmentation, aging & acne.</p>
                             </div>
-                            <img src="./assets/img/logo.jpeg" class="explore_section_img" alt="Serums">
+                            <img src="./assets/img/logo.webp" class="explore_section_img" alt="Serums">
                             <a href="#" class="explore_section_shop_now">SHOP NOW</a>
                         </div>
                     </div>
@@ -611,7 +611,7 @@
                                 <h4>SERUMS</h4>
                                 <p>Derm-backed actives for pigmentation, aging & acne.</p>
                             </div>
-                            <img src="./assets/img/logo.jpeg" class="explore_section_img" alt="Serums">
+                            <img src="./assets/img/logo.webp" class="explore_section_img" alt="Serums">
                             <a href="#" class="explore_section_shop_now">SHOP NOW</a>
                         </div>
                     </div>
@@ -645,7 +645,7 @@
                         <h4>SERUMS</h4>
                         <p>Derm-backed actives for pigmentation, aging & acne.</p>
                     </div>
-                    <img src="./assets/img/logo.jpeg" class="explore_section_img" alt="Serums">
+                    <img src="./assets/img/logo.webp" class="explore_section_img" alt="Serums">
                     <a href="face_serum.php" class="explore_section_shop_now">SHOP NOW</a>
                     </a>
 
@@ -661,7 +661,7 @@
                             <h4>CREAMS</h4>
                             <p>Hydration & barrier repair solutions.</p>
                     </div>
-                    <img src="./assets/img/logo.jpeg" class="explore_section_img" alt="Creams">
+                    <img src="./assets/img/logo.webp" class="explore_section_img" alt="Creams">
                     <a href="moisturizers.php" class="explore_section_shop_now">SHOP NOW</a></a>
                 </div>
 
@@ -675,7 +675,7 @@
                             <h4>SUNSCREEN</h4>
                             <p>Advanced UV protection for daily use.</p>
                     </div>
-                    <img src="./assets/img/logo.jpeg" class="explore_section_img" alt="Sunscreen">
+                    <img src="./assets/img/logo.webp" class="explore_section_img" alt="Sunscreen">
                     <a href="sunscreens.php" class="explore_section_shop_now">SHOP NOW</a>
                     </a>
                 </div>
@@ -689,7 +689,7 @@
                             <h4>Face wash</h4>
                             <p>Gentle yet effective daily cleansing.</p>
                     </div>
-                    <img src="./assets/img/logo.jpeg" class="explore_section_img" alt="Cleanser">
+                    <img src="./assets/img/logo.webp" class="explore_section_img" alt="Cleanser">
                     <a href="face-wash.php" class="explore_section_shop_now">SHOP NOW</a>
                     </a>
                 </div>
@@ -840,37 +840,37 @@
 
             <div class="col-6 col-md-4 col-lg-2">
                 <div class="last_section">
-                    <img src="./assets/img/logo_1 (1).png" alt="">
+                    <img src="./assets/img/logo_1 (1).webp" alt="">
                 </div>
             </div>
 
             <div class="col-6 col-md-4 col-lg-2">
                 <div class="last_section">
-                    <img src="./assets/img/logo_1 (1).png" alt="">
+                    <img src="./assets/img/logo_1 (1).webp" alt="">
                 </div>
             </div>
 
             <div class="col-6 col-md-4 col-lg-2">
                 <div class="last_section">
-                    <img src="./assets/img/logo_1 (1).png" alt="">
+                    <img src="./assets/img/logo_1 (1).webp" alt="">
                 </div>
             </div>
 
             <div class="col-6 col-md-4 col-lg-2">
                 <div class="last_section">
-                    <img src="./assets/img/logo_1 (1).png" alt="">
+                    <img src="./assets/img/logo_1 (1).webp" alt="">
                 </div>
             </div>
 
             <div class="col-6 col-md-4 col-lg-2">
                 <div class="last_section">
-                    <img src="./assets/img/logo_1 (1).png" alt="">
+                    <img src="./assets/img/logo_1 (1).webp" alt="">
                 </div>
             </div>
 
             <div class="col-6 col-md-4 col-lg-2">
                 <div class="last_section">
-                    <img src="./assets/img/logo_1 (1).png" alt="">
+                    <img src="./assets/img/logo_1 (1).webp" alt="">
                 </div>
             </div>
 
@@ -1075,7 +1075,7 @@
         products.forEach(product => {
             const imageUrl = product.image?.url ?
                 `http://localhost:3000${product.image.url}` :
-                './assets/img/logo.jpeg';
+                './assets/img/logo.webp';
 
             const productName = product.name || 'Product Name';
             const productPrice = product.price?.regular?.text || 'N/A';

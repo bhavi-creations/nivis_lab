@@ -13,8 +13,8 @@
     <title>Nivis Labs</title>
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" sizes="32x32" href="./assets/img/favicon-32.png?v=3" />
-    <link rel="icon" type="image/png" sizes="192x192" href="./assets/img/favicon-192.png?v=3" />
+    <link rel="icon" type="image/webp" sizes="32x32" href="./assets/img/favicon-32.webp?v=3" />
+    <link rel="icon" type="image/webp" sizes="192x192" href="./assets/img/favicon-192.webp?v=3" />
     <link rel="apple-touch-icon" sizes="180x180" href="./assets/img/apple-touch-icon.png?v=3" />
     <script>
         // The home page renders these tags inside <body>, where browsers ignore icons.

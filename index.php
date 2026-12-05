@@ -115,26 +115,26 @@
     <div class="index_img_section__slides" id="indexHeroSlides" aria-live="polite">
         <a class="index_img_section__slide active" href="products.php" data-desktop-product="nivis-labs-korean-moon-light-night-cream" style="--hero-img: url('./assets/img/2.webp');">
             <picture>
-                <source media="(max-width: 640px)" srcset="./assets/img/1000.jpeg" data-alt="Nivis Labs Skin &amp; Hair Wellness for Every Climate">
+                <source media="(max-width: 640px)" srcset="./assets/img/1000.webp" data-alt="Nivis Labs Skin &amp; Hair Wellness for Every Climate">
                 <img class="index_img_section__product" src="./assets/img/2.webp" alt="Nivis Labs Korean Moon Light Night Cream" fetchpriority="high">
             </picture>
         </a>
         <a class="index_img_section__slide" href="products.php" data-desktop-product="nlfc01" data-mobile-product="nivis-labs-korean-moon-light-night-cream" style="--hero-img: url('./assets/img/6.webp');">
             <picture>
-                <source media="(max-width: 640px)" srcset="./assets/img/mobile2.jpeg" data-alt="Nivis Labs Korean Moon Light Night Cream">
+                <source media="(max-width: 640px)" srcset="./assets/img/mobile2_jpeg.webp" data-alt="Nivis Labs Korean Moon Light Night Cream">
                 <img class="index_img_section__product" src="./assets/img/6.webp" alt="Nivis Labs Foot Cream" loading="lazy">
             </picture>
         </a>
         <a class="index_img_section__slide" href="products.php" style="--hero-img: url('./assets/img/7.webp');">
             <picture>
-                <source media="(max-width: 640px)" srcset="./assets/img/mobile3.jpeg">
+                <source media="(max-width: 640px)" srcset="./assets/img/mobile3_jpeg.webp">
                 <img class="index_img_section__product" src="./assets/img/7.webp" alt="Nivis Labs Skincare, Simplified" loading="lazy">
             </picture>
         </a>
-        <a class="index_img_section__slide" href="products.php" data-mobile-product="nlfc01" style="--hero-img: url('./assets/img/8.jpeg');">
+        <a class="index_img_section__slide" href="products.php" data-mobile-product="nlfc01" style="--hero-img: url('./assets/img/8_jpeg.webp');">
             <picture>
-                <source media="(max-width: 640px)" srcset="./assets/img/mobile4.jpeg" data-alt="Nivis Labs Foot Cream">
-                <img class="index_img_section__product" src="./assets/img/8.jpeg" alt="Nivis Labs Skin &amp; Hair Wellness for Every Climate" loading="lazy">
+                <source media="(max-width: 640px)" srcset="./assets/img/mobile4_jpeg.webp" data-alt="Nivis Labs Foot Cream">
+                <img class="index_img_section__product" src="./assets/img/8_jpeg.webp" alt="Nivis Labs Skin &amp; Hair Wellness for Every Climate" loading="lazy">
             </picture>
         </a>
     </div>
@@ -3524,7 +3524,7 @@
                 <div class="trust-feature-item">
                     <div class="trust-icon-box">
                         <!-- <span class="fda-text">FDA</span> -->
-                         <img loading="lazy" decoding="async" src="./assets/img/fdx.png" alt="fdx" class="img-fluid">
+                         <img loading="lazy" decoding="async" src="./assets/img/fdx.webp" alt="fdx" class="img-fluid">
                     </div>
                     <p class="trust-feature-title">Indian FDA Approved</p>
                 </div>
@@ -3544,7 +3544,7 @@
                             <line x1="48" y1="29" x2="53" y2="25"></line>
                         </svg> -->
 
-                            <img loading="lazy" decoding="async" src="./assets/img/dermatologically-tested.png" alt="fdx" class="img-fluid">
+                            <img loading="lazy" decoding="async" src="./assets/img/dermatologically-tested.webp" alt="fdx" class="img-fluid">
                     </div>
                     <p class="trust-feature-title">Dermatologically Tested</p>
                 </div>
@@ -3562,7 +3562,7 @@
                             <circle cx="48" cy="62" r="2"></circle>
                             <line x1="9" y1="57" x2="69" y2="31"></line>
                         </svg> -->
-                            <img loading="lazy" decoding="async" src="./assets/img/no-toxic-chemicals.png" alt="fdx" class="img-fluid">
+                            <img loading="lazy" decoding="async" src="./assets/img/no-toxic-chemicals.webp" alt="fdx" class="img-fluid">
                     </div>
                     <p class="trust-feature-title">No Toxic Chemicals</p>
                 </div>
@@ -3580,7 +3580,7 @@
                             <path d="M62 61c-7 7-15 10-24 10-11 0-20-5-26-13"></path>
                             <polyline points="17,66 12,58 21,56"></polyline>
                         </svg> -->
-                            <img loading="lazy" decoding="async" src="./assets/img/plastic-positive.png" alt="fdx" class="img-fluid">
+                            <img loading="lazy" decoding="async" src="./assets/img/plastic-positive.webp" alt="fdx" class="img-fluid">
                     </div>
                     <p class="trust-feature-title">Plastic Positive</p>
                 </div>

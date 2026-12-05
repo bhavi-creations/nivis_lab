@@ -61,7 +61,7 @@
                         <div class="col-12">
                             <!-- Profile Header -->
                             <div class="doctor_bio_profile_container">
-                                <img src="./assets/img/Trisha_2_300x300_crop_center.png" alt="Dr. Trisha Khanna" class="doctor_bio_img">
+                                <img src="./assets/img/Trisha_2_300x300_crop_center.webp" alt="Dr. Trisha Khanna" class="doctor_bio_img">
                                 <div>
                                     <h3 class="doctor_bio_name">Dr. Trisha Khanna</h3>
                                     <p class="doctor_bio_credentials">
@@ -125,7 +125,7 @@
                         <div class="col-12">
                             <!-- Profile Header -->
                             <div class="doctor_bio_profile_container">
-                                <img src="./assets/img/Trisha_2_300x300_crop_center.png" alt="Dr. Trisha Khanna" class="doctor_bio_img">
+                                <img src="./assets/img/Trisha_2_300x300_crop_center.webp" alt="Dr. Trisha Khanna" class="doctor_bio_img">
                                 <div>
                                     <h3 class="doctor_bio_name">Dr. Trisha Khanna</h3>
                                     <p class="doctor_bio_credentials">
@@ -188,7 +188,7 @@
                         <div class="col-12">
                             <!-- Profile Header -->
                             <div class="doctor_bio_profile_container">
-                                <img src="./assets/img/Trisha_2_300x300_crop_center.png" alt="Dr. Trisha Khanna" class="doctor_bio_img">
+                                <img src="./assets/img/Trisha_2_300x300_crop_center.webp" alt="Dr. Trisha Khanna" class="doctor_bio_img">
                                 <div>
                                     <h3 class="doctor_bio_name">Dr. Trisha Khanna</h3>
                                     <p class="doctor_bio_credentials">
@@ -252,7 +252,7 @@
                         <div class="col-12">
                             <!-- Profile Header -->
                             <div class="doctor_bio_profile_container">
-                                <img src="./assets/img/Trisha_2_300x300_crop_center.png" alt="Dr. Trisha Khanna" class="doctor_bio_img">
+                                <img src="./assets/img/Trisha_2_300x300_crop_center.webp" alt="Dr. Trisha Khanna" class="doctor_bio_img">
                                 <div>
                                     <h3 class="doctor_bio_name">Dr. Trisha Khanna</h3>
                                     <p class="doctor_bio_credentials">

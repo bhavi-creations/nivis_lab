@@ -498,7 +498,7 @@ Vishakahapatnam -530045.
                     <!-- Replace with your exact Nivis Labs office image -->
                    
                      <img
-                        src="./assets/img/contact-img.png"
+                        src="./assets/img/contact-img.webp"
                         alt="Nivis Labs Office"
                     >
                      <!-- <img
