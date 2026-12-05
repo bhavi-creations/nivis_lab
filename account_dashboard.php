@@ -99,16 +99,30 @@ try {
     $paidOrders = [];
     $paidOrdersCount = 0;
     $productsPurchased = 0;
+    $paymentKey = static fn($value) => is_string($value)
+        ? preg_replace('/[\s-]+/', '_', strtolower(trim($value)))
+        : '';
 
     foreach ($profile['orders'] ?? [] as $order) {
-        $status = strtolower(trim((string) (
-            $order['paymentStatus']['code']
-            ?? $order['payment_status']
-            ?? 'pending'
-        )));
-        $isPaid = in_array($status, [
-            'paid', 'captured', 'success', 'succeeded', 'completed', 'complete', 'razorpay_captured'
+        $payment = $order['paymentStatus'] ?? null;
+        $paymentLabel = is_array($payment) ? trim((string) ($payment['name'] ?? '')) : '';
+        $code = $paymentKey(is_array($payment) ? ($payment['code'] ?? null) : $payment)
+            ?: $paymentKey($order['payment_status'] ?? null);
+        $label = $paymentKey($paymentLabel);
+        $status = $code ?: ($label ?: 'unknown');
+        $paidCode = in_array($code, [
+            'paid', 'captured', 'success', 'succeeded', 'completed', 'complete',
+            'cod_paid', 'cod_captured', 'razorpay_paid', 'razorpay_captured', 'stripe_captured', 'paypal_captured'
         ], true);
+        $paidLabel = in_array($label, ['paid', 'captured', 'payment_paid', 'payment_captured'], true);
+        $unconfirmedCode = preg_match('/(?:^|_)(?:pending|authorized|authorised|failed|canceled|cancelled|refunded|voided|unpaid|uncaptured|not_paid|partial_paid|partially_paid)(?:_|$)/', $code) === 1;
+        $isPaid = $paidCode || ($paidLabel && !$unconfirmedCode);
+        $statusText = $status === 'unknown' ? 'Payment status unavailable' : ucfirst(str_replace('_', ' ', $status));
+        if ($isPaid) {
+            $statusText = $paidLabel ? $paymentLabel : 'Paid';
+        } elseif ($paymentLabel !== '' && !$paidLabel) {
+            $statusText = $paymentLabel;
+        }
 
         $items = array_map(static function ($item) {
             $thumbnail = trim((string) ($item['thumbnail'] ?? ''));
@@ -131,11 +145,12 @@ try {
             ];
         }, $order['items'] ?? []);
 
+        $quantity = (int) ($order['totalQty'] ?? 0);
+        if ($quantity <= 0) $quantity = array_sum(array_column($items, 'quantity'));
+
         if ($isPaid) {
             $paidOrdersCount++;
-            // Prefer EverShop's order quantity total, which remains available
-            // even when an order has no expanded item rows in the response.
-            $productsPurchased += (int) ($order['totalQty'] ?? array_sum(array_column($items, 'quantity')));
+            $productsPurchased += $quantity;
         }
 
         $createdAt = $order['createdAt']['text']
@@ -169,14 +184,14 @@ try {
             'discount_amount' => $priceValue($order, 'discountAmount'),
             'tax_amount' => $priceValue($order, 'totalTaxAmount'),
             'total_weight' => $order['totalWeight'] ?? ['value' => 0, 'unit' => 'kg'],
-            'quantity' => (int) ($order['totalQty'] ?? array_sum(array_column($items, 'quantity'))),
+            'quantity' => $quantity,
             'coupon' => $order['coupon'] ?? '',
             'payment_method' => $order['paymentMethodName'] ?? '',
             'shipping_method' => $order['shippingMethodName'] ?? '',
             'status_label' => $order['status']['name'] ?? 'Processing',
             'no_shipping_required' => !empty($order['noShippingRequired']),
             'payment_status' => $isPaid ? 'paid' : $status,
-            'payment_status_label' => $order['paymentStatus']['name'] ?? ucfirst($status),
+            'payment_status_label' => $statusText,
             'shipment_status_label' => $order['shipmentStatus']['name'] ?? 'Pending',
             'created_at' => $createdAt,
             'customer_name' => $order['customerFullName'] ?? $profile['fullName'] ?? '',

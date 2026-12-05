@@ -33,14 +33,17 @@
         }
     }
 
-    function renderOrderRow(order) {
+    function renderOrderRow(order, showPaymentStatus = false) {
         const awb = order.shipment?.awb || '';
         const href = trackingUrl(order);
         const awbMarkup = awb && href
             ? `<a class="account-order-awb" href="${escape(href)}" target="_blank" rel="noopener noreferrer">AWB: ${escape(awb)}</a>`
             : `<span class="account-order-awb account-order-awb-pending">${awb ? `AWB: ${escape(awb)}` : 'AWB pending'}</span>`;
         return `<div class="account-order-row">
-            <button type="button" class="account-order-open" data-account-order="${escape(order.uuid)}">Order #${escape(order.order_id)}</button>
+            <div>
+                <button type="button" class="account-order-open" data-account-order="${escape(order.uuid)}">Order #${escape(order.order_id)}</button>
+                ${showPaymentStatus ? `<small class="account-order-payment">${escape(order.payment_status_label || 'Payment status unavailable')}</small>` : ''}
+            </div>
             ${awbMarkup}
         </div>`;
     }
@@ -255,6 +258,9 @@
             const quantity = Number.isFinite(Number(data.products_purchased))
                 ? Number(data.products_purchased)
                 : paid.reduce((sum, order) => sum + Number(order.quantity || (order.items || []).reduce((n, item) => n + Number(item.quantity || 0), 0)), 0);
+            const emptyPaidMessage = currentOrders.some(order => order.payment_status === 'unknown')
+                ? 'Payment status is unavailable for some orders.'
+                : 'No paid orders yet.';
 
             content.innerHTML = `<section class="account-panel">
                 ${renderAccountInfo(customer, summary.notice)}
@@ -275,8 +281,8 @@
                 </form>
             </section>
             ${ordersUnavailable ? renderAccountRetry('Your orders are temporarily unavailable.') : `<div class="account-stats"><div><strong>${paidCount}</strong><span>Paid orders</span></div><div><strong>${quantity}</strong><span>Products purchased</span></div></div>
-            <section class="account-order-section"><h3>Paid orders (${paidCount})</h3>${paid.length ? paid.map(renderOrderRow).join('') : '<div class="account-panel"><p>No paid orders yet.</p></div>'}</section>
-            <section class="account-order-section"><h3>My orders (${currentOrders.length})</h3>${currentOrders.length ? currentOrders.map(renderOrderRow).join('') : '<div class="account-panel"><p>No orders linked to this account yet. New checkout orders will appear here.</p></div>'}</section>`}`;
+            <section class="account-order-section"><h3>Paid orders (${paidCount})</h3>${paid.length ? paid.map(order => renderOrderRow(order)).join('') : `<div class="account-panel"><p>${emptyPaidMessage}</p></div>`}</section>
+            <section class="account-order-section"><h3>My orders (${currentOrders.length})</h3>${currentOrders.length ? currentOrders.map(order => renderOrderRow(order, true)).join('') : '<div class="account-panel"><p>No orders linked to this account yet. New checkout orders will appear here.</p></div>'}</section>`}`;
 
             document.getElementById('editAccountToggle').addEventListener('click', () => {
                 const form = document.getElementById('editAccountForm');

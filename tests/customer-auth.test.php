@@ -69,6 +69,14 @@ try {
     [, $json]=account_request('account_dashboard.php'); $data=json_decode($json,true);
     expect_account(($data['customer']['name']??'')==='Backend Customer','Dashboard uses backend profile');
     expect_account(($data['orders'][0]['order_id']??'')==='BACKEND-001' && $data['orders'][0]['items'][0]['quantity']===2,'Dashboard uses backend orders and quantities');
+    expect_account(count($data['orders'] ?? []) === 6, 'My orders includes all customer orders');
+    expect_account(($data['paid_orders_count'] ?? null) === 3
+        && array_column($data['paid_orders'] ?? [], 'order_id') === ['BACKEND-001', 'BACKEND-002', 'BACKEND-003'],
+        'Dashboard counts confirmed gateway codes and legacy paid labels only');
+    expect_account(($data['products_purchased'] ?? null) === 6, 'Products purchased uses quantities from paid orders only');
+    expect_account(($data['orders'][3]['payment_status'] ?? '') === 'cod_pending'
+        && ($data['orders'][3]['payment_status_label'] ?? '') !== 'Paid'
+        && ($data['orders'][5]['payment_status'] ?? '') === 'unknown', 'Dashboard preserves pending and missing payment states');
     expect_account(strpos($json,'fixture-access')===false,'Access token not exposed');
     account_request('logout.php');
     [, $json]=account_request('account_dashboard.php'); expect_account(json_decode($json,true)['authenticated']===false,'Logout removes backend session');

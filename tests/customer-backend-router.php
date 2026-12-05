@@ -47,5 +47,44 @@ if ($path === '/api/customers/password') {
 }
 if (($_SERVER['HTTP_AUTHORIZATION']??'') !== 'Bearer fixture-access') fixture_error(401,'Unauthorized');
 if ($path === '/api/customers/fixture-customer/addresses') fixture_response([]);
-if ($path === '/api/graphql') fixture_response(['currentCustomer'=>['customerId'=>98765,'uuid'=>'fixture-customer','fullName'=>'Backend Customer','email'=>'backend-test@example.invalid','addresses'=>[['telephone'=>'9876543210','address1'=>'Backend address','postcode'=>'533101','province'=>['name'=>'Andhra Pradesh'],'country'=>['name'=>'India'],'isDefault'=>true]],'orders'=>[['orderNumber'=>'BACKEND-001','uuid'=>'fixture-order','currency'=>'INR','grandTotal'=>['value'=>499],'createdAt'=>['text'=>'21 October 2026'],'paymentStatus'=>['code'=>'paid','name'=>'Paid'],'items'=>[['productName'=>'Backend serum','qty'=>2]]]]]]);
+if ($path === '/api/graphql') {
+    $orders = [
+        [
+            'orderNumber' => 'BACKEND-001', 'uuid' => 'fixture-order', 'currency' => 'INR',
+            'grandTotal' => ['value' => 499], 'createdAt' => ['text' => '21 October 2026'],
+            'paymentStatus' => ['code' => 'cod_captured', 'name' => 'Paid'], 'totalQty' => 0,
+            'items' => [['productName' => 'Backend serum', 'qty' => 2]]
+        ],
+        [
+            'orderNumber' => 'BACKEND-002', 'uuid' => 'fixture-razorpay',
+            'paymentStatus' => ['code' => 'razorpay_captured', 'name' => 'Captured'], 'totalQty' => 3
+        ],
+        [
+            'orderNumber' => 'BACKEND-003', 'uuid' => 'fixture-custom',
+            'paymentStatus' => ['code' => 'legacy_settled', 'name' => 'Paid'], 'totalQty' => 1
+        ],
+        [
+            'orderNumber' => 'BACKEND-004', 'uuid' => 'fixture-pending',
+            'paymentStatus' => ['code' => 'cod_pending', 'name' => 'Paid'], 'totalQty' => 4,
+            'shipment' => ['trackingNumber' => 'FIXTURE-AWB']
+        ],
+        [
+            'orderNumber' => 'BACKEND-005', 'uuid' => 'fixture-refunded',
+            'paymentStatus' => ['code' => 'razorpay_refunded', 'name' => 'Refunded'], 'totalQty' => 5
+        ],
+        [
+            'orderNumber' => 'BACKEND-006', 'uuid' => 'fixture-unknown',
+            'paymentStatus' => null, 'totalQty' => 6
+        ]
+    ];
+    fixture_response(['currentCustomer' => [
+        'customerId' => 98765, 'uuid' => 'fixture-customer', 'fullName' => 'Backend Customer',
+        'email' => 'backend-test@example.invalid',
+        'addresses' => [[
+            'telephone' => '9876543210', 'address1' => 'Backend address', 'postcode' => '533101',
+            'province' => ['name' => 'Andhra Pradesh'], 'country' => ['name' => 'India'], 'isDefault' => true
+        ]],
+        'orders' => $orders
+    ]]);
+}
 fixture_error(404,'Unknown test endpoint');
