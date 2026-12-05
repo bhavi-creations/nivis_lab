@@ -38,9 +38,9 @@
     <link rel="preconnect" href="<?= htmlspecialchars(EVERSHOP_ASSET_BASE_URL, ENT_QUOTES, 'UTF-8') ?>">
     <?php if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'index.php'): ?>
     <script>
-        window.nivisSpotlightRequest = fetch('fetch_category_products.php?category=all', {
+        window.nivisHomeCatalogRequest = fetch('fetch_category_products.php?category=all', {
             headers: { Accept: 'application/json' }
-        }).catch(() => null);
+        }).then(response => response.ok ? response.json() : null).catch(() => null);
     </script>
     <?php endif; ?>
 
@@ -52,7 +52,7 @@
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-    <link rel="stylesheet" href="./assets/css/style.css?v=28">
+    <link rel="stylesheet" href="./assets/css/style.css?v=29">
     <?php if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'index.php'): ?>
     <!-- Slick carousels are only used on the home page. -->
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" />

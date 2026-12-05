@@ -7441,6 +7441,10 @@ button:hover {
     margin: 0 auto 18px;
 }
 
+.dermat-choice-grid:has(> .dermat-choice-card:only-child) {
+    grid-template-columns: minmax(0, 220px);
+}
+
 .dermat-choice-grid .product-card {
     cursor: pointer;
     position: relative;
@@ -7467,12 +7471,10 @@ button:hover {
     text-decoration: none;
 }
 
-.dermat-choice-grid .dermat-choice-inner,
-.dermat-choice-grid .product-card a {
+.dermat-choice-grid .dermat-choice-inner {
     display: flex;
     flex: 1;
     flex-direction: column;
-    height: 100%;
 }
 
 .dermat-products-grid .product-img-wrap {
@@ -7485,9 +7487,10 @@ button:hover {
 }
 
 .dermat-choice-grid .product-img-wrap {
-    width: auto;
-    height: 176px;
-    margin: 10px 10px 0;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    margin: 0;
     border-radius: 12px;
     background:
         radial-gradient(circle at 50% 32%, rgba(255, 255, 255, 0.98), rgba(247, 248, 250, 0.98) 68%),
@@ -7501,12 +7504,16 @@ button:hover {
     padding: 8px;
 }
 
+.dermat-choice-grid .product-img-wrap img {
+    display: block;
+}
+
 .dermat-products-grid .product-info {
     padding: 12px 12px 6px 0;
 }
 
-.dermat-choice-grid .product-info {
-    padding: 11px 12px 12px;
+.dermat-choice-grid .dermat-choice-card .product-info {
+    padding: 12px 0 0;
     border-top: 1px solid #f0f0f0;
     flex: 1;
     display: flex;
@@ -7548,10 +7555,27 @@ button:hover {
 
 .dermat-choice-footer {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-top: 10px;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 10px;
+}
+
+.dermat-choice-footer .product-price {
+    flex: 1 1 84px;
+    min-width: 0;
+}
+
+.dermat-choice-footer .dermat-select-pill {
+    margin-inline-start: auto;
+    border: 0;
+}
+
+.dermat-choice-grid .product-card > .dermat-product-details-link {
+    display: flex;
+    justify-content: center;
+    margin-top: 12px;
 }
 
 .dermat-select-pill {
@@ -7962,8 +7986,6 @@ button:hover {
     }
 
     .dermat-choice-grid .product-img-wrap {
-        height: 118px;
-        margin: 7px 7px 0;
         border-radius: 10px;
     }
 

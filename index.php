@@ -113,48 +113,30 @@
         <line class="ray ray-3" x1="820" y1="380" x2="600" y2="800" />
     </svg>
     <div class="index_img_section__slides" id="indexHeroSlides" aria-live="polite">
-        <a class="index_img_section__slide active" href="products.php" style="--hero-img: url('./assets/img/2.webp');">
+        <a class="index_img_section__slide active" href="products.php" data-desktop-product="nivis-labs-korean-moon-light-night-cream" style="--hero-img: url('./assets/img/2.webp');">
             <picture>
-                <source media="(max-width: 640px)" srcset="./assets/img/1000.jpeg">
-                <img class="index_img_section__product" src="./assets/img/2.webp" alt="Nivis Labs featured skincare" fetchpriority="high">
+                <source media="(max-width: 640px)" srcset="./assets/img/1000.jpeg" data-alt="Nivis Labs Skin &amp; Hair Wellness for Every Climate">
+                <img class="index_img_section__product" src="./assets/img/2.webp" alt="Nivis Labs Korean Moon Light Night Cream" fetchpriority="high">
             </picture>
-            <!-- <div class="index_img_section__cta"><span>Buy Now</span><i class="bi bi-arrow-right-circle"></i></div> -->
         </a>
-        <!-- <a class="index_img_section__slide" href="products.php" style="--hero-img: url('./assets/img/instant-glow-bg.webp');">
+        <a class="index_img_section__slide" href="products.php" data-desktop-product="nlfc01" data-mobile-product="nivis-labs-korean-moon-light-night-cream" style="--hero-img: url('./assets/img/6.webp');">
             <picture>
-                <source media="(max-width: 640px)" srcset="./assets/img/mobile2.webp">
-                <img class="index_img_section__product" src="./assets/img/instant-glow-bg.webp" alt="Nivis Labs Instant Glow" loading="lazy">
+                <source media="(max-width: 640px)" srcset="./assets/img/mobile2.jpeg" data-alt="Nivis Labs Korean Moon Light Night Cream">
+                <img class="index_img_section__product" src="./assets/img/6.webp" alt="Nivis Labs Foot Cream" loading="lazy">
             </picture>
-            <!-- <div class="index_img_section__cta"><span>Buy Now</span><i class="bi bi-arrow-right-circle"></i></div> -->
-        </a>
-        <a class="index_img_section__slide" href="products.php" style="--hero-img: url('./assets/img/6.webp');">
-            <picture>
-                <source media="(max-width: 640px)" srcset="./assets/img/mobile2.jpeg">
-                <img class="index_img_section__product" src="./assets/img/6.webp" alt="Nivis Labs Nivis-Glow serum" loading="lazy">
-            </picture>
-            <!-- <div class="index_img_section__cta"><span>Buy Now</span><i class="bi bi-arrow-right-circle"></i></div> -->
         </a>
         <a class="index_img_section__slide" href="products.php" style="--hero-img: url('./assets/img/7.webp');">
             <picture>
                 <source media="(max-width: 640px)" srcset="./assets/img/mobile3.jpeg">
-                <img class="index_img_section__product" src="./assets/img/7.webp" alt="Nivis Labs UV Aqua sunscreen" loading="lazy">
+                <img class="index_img_section__product" src="./assets/img/7.webp" alt="Nivis Labs Skincare, Simplified" loading="lazy">
             </picture>
-            <!-- <div class="index_img_section__cta"><span>Buy Now</span><i class="bi bi-arrow-right-circle"></i></div> -->
         </a>
-        <a class="index_img_section__slide" href="products.php" style="--hero-img: url('./assets/img/8.jpeg');">
+        <a class="index_img_section__slide" href="products.php" data-mobile-product="nlfc01" style="--hero-img: url('./assets/img/8.jpeg');">
             <picture>
-                <source media="(max-width: 640px)" srcset="./assets/img/mobile4.jpeg">
-                <img class="index_img_section__product" src="./assets/img/8.jpeg" alt="Nivis Labs Folilock Cream Pro" loading="lazy">
+                <source media="(max-width: 640px)" srcset="./assets/img/mobile4.jpeg" data-alt="Nivis Labs Foot Cream">
+                <img class="index_img_section__product" src="./assets/img/8.jpeg" alt="Nivis Labs Skin &amp; Hair Wellness for Every Climate" loading="lazy">
             </picture>
-            <!-- <div class="index_img_section__cta"><span>Buy Now</span><i class="bi bi-arrow-right-circle"></i></div> -->
         </a>
-        <!-- <a class="index_img_section__slide" href="products.php" style="--hero-img: url('./assets/img/folilock-cream-pro-bg.webp');">
-            <picture>
-                <source media="(max-width: 640px)" srcset="./assets/img/mobile6.webp">
-                <img class="index_img_section__product" src="./assets/img/folilock-cream-pro-bg.webp" alt="Nivis Labs Folilock Cream Pro" loading="lazy">
-            </picture>
-            <!-- <div class="index_img_section__cta"><span>Buy Now</span><i class="bi bi-arrow-right-circle"></i></div> -->
-        </a> 
     </div>
     <button type="button" class="index_img_section__nav index_img_section__nav--prev" id="classicHeroPrev" aria-label="Previous image">
         <i class="bi bi-chevron-left" aria-hidden="true"></i>
@@ -176,9 +158,63 @@
             `<button type="button" aria-label="Show image ${index + 1}">${index + 1}</button>`
         ).join('');
         const dots = Array.from(dotsWrap.querySelectorAll('button'));
+        const posters = slides.map(slide => {
+            const mobileSource = slide.querySelector('source');
+            const image = slide.querySelector('img');
+            return { slide, image, desktopAlt: image.alt, mobileSource };
+        });
+        const mobilePosters = window.matchMedia(posters[0].mobileSource.media);
+        const initialCatalog = window.nivisHomeCatalogRequest;
         let current = 0;
         let timer = null;
         let touchStartX = null;
+        let catalogPending = Boolean(initialCatalog);
+        let availableProducts = new Map();
+
+        function posterProduct(slide) {
+            return mobilePosters.matches ? slide.dataset.mobileProduct : slide.dataset.desktopProduct;
+        }
+
+        function posterHref(product) {
+            const productKey = availableProducts.get(product);
+            return productKey ? `product-detail.php?product=${encodeURIComponent(productKey)}` : 'products.php';
+        }
+
+        function updatePosterLinks() {
+            posters.forEach(({ slide, image, desktopAlt, mobileSource }) => {
+                slide.href = posterHref(posterProduct(slide));
+                image.alt = mobilePosters.matches ? (mobileSource.dataset.alt || desktopAlt) : desktopAlt;
+            });
+        }
+
+        function useCatalog(products) {
+            if (!Array.isArray(products)) return;
+            availableProducts = new Map();
+            for (const product of products) {
+                const urlKey = product.urlKey || product.url_key;
+                const sku = String(product.sku ?? '').trim();
+                const skuKey = sku.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+                if (skuKey) availableProducts.set(skuKey, urlKey || sku);
+                if (urlKey) availableProducts.set(urlKey, urlKey);
+            }
+            updatePosterLinks();
+        }
+
+        mobilePosters.addEventListener('change', updatePosterLinks);
+        window.addEventListener('nivis-home-catalog', event => useCatalog(event.detail));
+        initialCatalog?.then(result => {
+            catalogPending = false;
+            useCatalog(result?.products);
+        });
+        hero.addEventListener('click', event => {
+            if (!catalogPending || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            const slide = event.target.closest('.index_img_section__slide');
+            const product = slide && posterProduct(slide);
+            if (!product) return;
+            event.preventDefault();
+            initialCatalog.then(() => window.location.assign(posterHref(product)));
+        });
+        updatePosterLinks();
 
         function showSlide(index) {
             current = (index + slides.length) % slides.length;
@@ -225,12 +261,12 @@
         });
         hero.addEventListener('touchend', event => {
             const endX = event.changedTouches[0]?.clientX;
-            if (touchStartX === null || typeof endX !== 'number' || Math.abs(endX - touchStartX) < 45) return;
-            showSlide(current + (endX < touchStartX ? 1 : -1));
-            startAutoplay();
+            const deltaX = touchStartX === null || typeof endX !== 'number' ? 0 : endX - touchStartX;
             touchStartX = null;
-        }, {
-            passive: true
+            if (Math.abs(deltaX) < 45) return;
+            if (event.cancelable) event.preventDefault();
+            showSlide(current + (deltaX < 0 ? 1 : -1));
+            startAutoplay();
         });
         document.addEventListener('visibilitychange', () => {
             if (document.hidden) stopAutoplay();
@@ -869,29 +905,29 @@
         `;
     }
 
-    function dermatProductCard(product, index = 0, selectable = false, active = false) {
+    function dermatProductCard(product, index, active = false) {
         const fallbackImage = './assets/img/product.webp';
         const imageUrl = dermatProductImage(product);
-        const selectableAttrs = selectable ? `role="button" tabindex="0" data-dermat-select="${index}"` : '';
+        const name = product.name || 'Product';
         const price = dermatPriceLabel(product);
         const productKey = product.urlKey || product.url_key || product.sku || product.id || product.name || '';
         const detailLink = `product-detail.php?product=${encodeURIComponent(productKey)}`;
 
         return `
-            <div class="product-card dermat-choice-card${active ? ' active' : ''}" ${dermatCartAttrs(product)} ${selectableAttrs}>
+            <div class="product-card dermat-choice-card${active ? ' active' : ''}" ${dermatCartAttrs(product)} data-dermat-select="${index}">
                 <div class="dermat-choice-inner">
                     <div class="product-img-wrap">
-                        <img class="img-primary" src="${escapeDermatHtml(imageUrl)}" alt="${escapeDermatHtml(product.name)}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackImage}';">
+                        <img class="img-primary" src="${escapeDermatHtml(imageUrl)}" alt="${escapeDermatHtml(name)}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackImage}';">
                     </div>
                     <div class="product-info">
-                        <div class="product-name">${escapeDermatHtml(product.name || 'Product')}</div>
+                        <div class="product-name">${escapeDermatHtml(name)}</div>
                         <div class="dermat-choice-footer">
                             <span class="product-price">${window.NivisPricing.html(price)}</span>
-                            <span class="dermat-select-pill">Select</span>
+                            <button class="dermat-select-pill" type="button" aria-label="Select ${escapeDermatHtml(name)}" aria-pressed="${active}">Select</button>
                         </div>
                     </div>
                 </div>
-            <span class="dermat-select-pill">    <a class="dermat-product-details-link" href="${escapeDermatHtml(detailLink)}" onclick="event.stopPropagation()">View details</a> </span>
+                <a class="dermat-product-details-link dermat-select-pill" href="${escapeDermatHtml(detailLink)}">View details</a>
             </div>
         `;
     }
@@ -1053,7 +1089,7 @@
 
         dermatSetRoutineFromProduct(type, selectedProduct);
         const choicesHtml = includeChoices ?
-            `<div class="dermat-products-grid dermat-choice-grid text-start">${visibleProducts.map((product, index) => dermatProductCard(product, index, true, index === selectedProductIndex)).join('')}</div>` :
+            `<div class="dermat-products-grid dermat-choice-grid text-start">${visibleProducts.map((product, index) => dermatProductCard(product, index, index === selectedProductIndex)).join('')}</div>` :
             '';
         if (hint) {
             hint.textContent = 'Selected product and related routine:';
@@ -1104,7 +1140,7 @@
 
         contentArea.innerHTML = `
             <div class="dermat-products-grid dermat-choice-grid text-start">
-                ${visibleProducts.map((product, index) => dermatProductCard(product, index, true, false)).join('')}
+                ${visibleProducts.map((product, index) => dermatProductCard(product, index)).join('')}
             </div>
         `;
     }
@@ -1299,15 +1335,9 @@
 
     document.addEventListener('DOMContentLoaded', function() {
         const dermatSection = document.querySelector('.dermat-routine-section');
-        dermatSection?.addEventListener('keydown', function(event) {
-            if (event.target.matches('[data-dermat-select]') && (event.key === 'Enter' || event.key === ' ')) {
-                event.preventDefault();
-                event.target.click();
-            }
-        });
         dermatSection?.addEventListener('click', function(event) {
             const selectionCard = event.target.closest('[data-dermat-select]');
-            if (selectionCard) {
+            if (selectionCard && !event.target.closest('.dermat-product-details-link')) {
                 const selectedIndex = Number(selectionCard.dataset.dermatSelect || 0);
                 renderDermatRoutineMode(dermatCurrentType, dermatVisibleProducts, selectedIndex, true);
                 document.querySelector('.dermat-routine-card')?.scrollIntoView({
@@ -3231,17 +3261,19 @@
             spotlightRequestPending = true;
 
             try {
-                const earlyResponse = window.nivisSpotlightRequest;
-                window.nivisSpotlightRequest = null;
-                const response = (await earlyResponse) || await fetch('fetch_category_products.php?category=all', {
-                    headers: {
-                        Accept: 'application/json'
-                    }
-                });
-                if (!response.ok) throw new Error('Product request failed');
-
-                const result = await response.json();
-                const products = result.products || [];
+                const earlyRequest = window.nivisHomeCatalogRequest;
+                window.nivisHomeCatalogRequest = null;
+                let result = await earlyRequest;
+                if (!result) {
+                    const response = await fetch('fetch_category_products.php?category=all', {
+                        headers: { Accept: 'application/json' }
+                    });
+                    if (!response.ok) throw new Error('Product request failed');
+                    result = await response.json();
+                }
+                if (!Array.isArray(result.products)) throw new Error('Invalid product response');
+                const products = result.products;
+                window.dispatchEvent(new CustomEvent('nivis-home-catalog', { detail: products }));
                 const snapshot = JSON.stringify(products);
                 if (snapshot === lastSpotlightSnapshot) return;
 
