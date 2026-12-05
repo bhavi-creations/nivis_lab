@@ -5294,7 +5294,7 @@
 
 
 .new_navbr_section__mobile_logo img {
-    width: 65px;
+    width: 32.5px;
     /* width: 150px; */
     max-width: 100%;
     height: auto;
@@ -7097,19 +7097,19 @@
 }
 
 .new_navbr_section__navbar .new_navbr_section__logo {
-    width: 200px;
-    flex-basis: 200px;
+    width: 100px;
+    flex-basis: 100px;
 }
 
 .new_navbr_section__navbar .new_navbr_section__logo img {
-    width: 185px !important;
+    width: 92.5px !important;
     height: auto;
     filter: drop-shadow(0 3px 10px rgba(0, 0, 0, .13));
 }
 
 .index_navbar_section__offcanvas-logo img {
     display: block;
-    width: 180px;
+    width: 90px;
     max-width: 100%;
     height: auto;
 }
@@ -8444,6 +8444,9 @@ button, .btn-cart, .btn-buy,
     opacity: 0;
 }
 
+.product-img-wrap.has-pending-alternate img.img-primary { opacity: 1 !important; }
+.product-img-wrap.has-pending-alternate img.img-secondary { visibility: hidden; }
+
 .care-products-page .spotlight-card__btn,
 .products-grid .spotlight-card__btn {
     margin-top: auto;
@@ -9030,8 +9033,8 @@ button, .btn-cart, .btn-buy,
         position: absolute;
         top: 50%;
         left: 50%;
-        width: clamp(88px, 31vw, 140px);
-        max-width: calc(100% - 160px);
+        width: clamp(44px, 15.5vw, 70px);
+        max-width: calc(50% - 80px);
         flex: 0 1 auto;
         padding: 0 !important;
         transform: translate(-50%, -50%);
@@ -9077,7 +9080,7 @@ button, .btn-cart, .btn-buy,
     }
 
     .new_navbr_section__navbar .new_navbr_section__logo {
-        width: clamp(88px, 29vw, 104px);
+        width: clamp(44px, 14.5vw, 52px);
     }
 
     .new_navbr_section__navbar .new_navbr_section__icons {
@@ -9094,6 +9097,21 @@ button, .btn-cart, .btn-buy,
 
 /* ---------------- "More Products Coming Soon" card (all products page) ---------------- */
 /* Same centred card as the care pages; the products page uses .all-products-theme instead of .care-products-page. */
+@media (max-width: 479px) {
+    #productsGrid[data-all-products] .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    #productsGrid[data-all-products] .product-card {
+        padding: 10px;
+    }
+
+    #productsGrid[data-all-products] .spotlight-card__btn {
+        padding-inline: 6px;
+    }
+}
+
 .all-products-theme .products-grid .care-products-coming-soon {
     display: grid !important;
     min-height: 400px;

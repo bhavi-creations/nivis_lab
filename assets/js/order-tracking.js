@@ -42,9 +42,9 @@
                 return;
             }
 
-            const order = (Array.isArray(data.orders) ? data.orders : []).find(entry =>
-                String(entry.order_id ?? '').trim().toLowerCase() === orderId.toLowerCase()
-            );
+            const order = (Array.isArray(data.orders) ? data.orders : []).find(entry => [entry.order_id, entry.uuid].some(reference =>
+                String(reference ?? '').trim().toLowerCase() === orderId.toLowerCase()
+            ));
             if (!order) {
                 message.textContent = 'No order with that ID was found in your account.';
                 return;

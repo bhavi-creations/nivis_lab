@@ -70,11 +70,7 @@
                     <button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal"></button>
 
                     <div class="refer_earn_input_group">
-                        <div class="refer_earn_country_code">
-                            <img src="https://flagcdn.com/w20/in.png" width="20" alt="India">
-                            <span>+91</span>
-                        </div>
-                        <input type="text" class="refer_earn_input" placeholder="Enter Mobile Number">
+                        <input type="tel" class="refer_earn_input" placeholder="Enter Mobile Number" aria-label="Mobile number">
                     </div>
 
                     <div class="d-flex align-items-start gap-2 mb-4">

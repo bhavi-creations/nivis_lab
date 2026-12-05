@@ -371,6 +371,7 @@ const NivisCart = {
   },
 
   async refresh(extra = {}) {
+    if (this.pendingSync) await this.pendingSync;
     const items = this.read();
     if (items.length > 0) {
       return await this.syncRemote(items, extra);
@@ -390,7 +391,7 @@ const NivisCart = {
     const existing = items.find((cartItem) => cartItem.id === id);
 
     if (existing) {
-      existing.quantity += qty;
+      existing.quantity = Number(existing.quantity || 0) + qty;
       existing.price = price;
       if (sku) existing.sku = sku;
       if (item.image) existing.image = item.image;
@@ -412,15 +413,21 @@ const NivisCart = {
 
   remove(id) {
     const itemId = String(id || '');
-    const items = this.read();
-    const existing = items.find((cartItem) => cartItem.id === itemId);
+    const existing = this.read().find((item) => String(item.id) === itemId);
+    return existing ? this.setQuantity(itemId, Number(existing.quantity) - 1) : this.toCart();
+  },
 
-    if (existing) {
-      existing.quantity -= 1;
-      if (existing.quantity <= 0) {
-        items.splice(items.indexOf(existing), 1);
-      }
-    }
+  setQuantity(id, quantity) {
+    const nextQuantity = Number(quantity);
+    if (!Number.isSafeInteger(nextQuantity) || nextQuantity < 0) return this.toCart();
+
+    const itemId = String(id || '');
+    const items = this.read();
+    const index = items.findIndex((item) => String(item.id) === itemId);
+    if (index === -1) return this.toCart(items);
+
+    if (nextQuantity === 0) items.splice(index, 1);
+    else items[index].quantity = nextQuantity;
 
     this.write(items);
     void this.queueSync().catch(() => {});

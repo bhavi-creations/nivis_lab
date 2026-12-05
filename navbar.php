@@ -34,6 +34,15 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <?php require_once __DIR__ . '/backend_config.php'; ?>
+    <link rel="preconnect" href="<?= htmlspecialchars(EVERSHOP_ASSET_BASE_URL, ENT_QUOTES, 'UTF-8') ?>">
+    <?php if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'index.php'): ?>
+    <script>
+        window.nivisSpotlightRequest = fetch('fetch_category_products.php?category=all', {
+            headers: { Accept: 'application/json' }
+        }).catch(() => null);
+    </script>
+    <?php endif; ?>
 
     <!-- Bootstrap 5 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
@@ -45,12 +54,11 @@
 
     <link rel="stylesheet" href="./assets/css/style.css?v=28">
     <?php if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'index.php'): ?>
-    <!-- Slick and Swiper carousels are only used on the home page. -->
+    <!-- Slick carousels are only used on the home page. -->
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" />
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@14.4.0/swiper-bundle.min.css">
     <?php endif; ?>
-    <link rel="stylesheet" href="./assets/css/new_style.css?v=33">
+    <link rel="stylesheet" href="./assets/css/new_style.css?v=35">
     <link rel="stylesheet" href="./assets/css/theme.css?v=19">
     <link rel="stylesheet" href="./assets/css/skin-experience.css?v=6">
     <link rel="stylesheet" href="./assets/css/product-pricing.css?v=5">
@@ -1082,7 +1090,7 @@
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="./assets/js/graphql-client.js?v=9"></script>
+    <script src="./assets/js/graphql-client.js?v=10"></script>
     <script src="./assets/js/search-suggestions.js?v=9"></script>
 
 

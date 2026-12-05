@@ -11,7 +11,8 @@ $signup = ($_GET['mode'] ?? 'signup') !== 'login';
 $error = $_SESSION['auth_error'] ?? '';
 $old = $_SESSION['auth_old'] ?? [];
 $sessionChallengeId = (string)($_SESSION['auth_challenge_id'] ?? '');
-$oldPhone = (string)($old['phone'] ?? '');
+$oldPhone = customer_whatsapp_phone((string)($old['phone'] ?? ''));
+$phoneFieldValue = preg_replace('/^\+91(?=[0-9]{10}$)/D', '', $oldPhone);
 $challengeId = customer_otp_challenge_matches($sessionChallengeId, $signup ? 'registration' : 'signin', $oldPhone)
     ? $sessionChallengeId : '';
 $resendAt = 0;
@@ -121,6 +122,20 @@ unset($_SESSION['auth_error'], $_SESSION['auth_old']);
             min-height: 76px
         }
 
+        .phone-field { display: flex; }
+        .phone-prefix {
+            display: grid;
+            place-items: center;
+            padding: 0 12px;
+            border: 1px solid var(--nivis-border);
+            border-right: 0;
+            border-radius: 8px 0 0 8px;
+            background: var(--nivis-surface);
+        }
+        .phone-prefix[hidden] { display: none; }
+        .phone-prefix:not([hidden]) + input { border-radius: 0 8px 8px 0; }
+        .phone-field input { min-width: 0; }
+
         input:focus,
         textarea:focus {
             outline: 2px solid var(--nivis-gold);
@@ -205,9 +220,13 @@ unset($_SESSION['auth_error'], $_SESSION['auth_old']);
 <?php endforeach; endforeach; ?></select>
                     <label for="postcode">PIN / Postal code</label><input id="postcode" name="postcode" maxlength="20" value="<?= customer_escape($old['postcode'] ?? '') ?>" autocomplete="postal-code" required>
                 <?php endif; ?>
-                <label for="phone">WhatsApp number</label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="\+[1-9][0-9]{7,14}" maxlength="16" title="Include the country code, for example +919876543210" value="<?= customer_escape($old['phone'] ?? '') ?>" required>
+                <label for="phone">WhatsApp number</label>
+                <div class="phone-field">
+                    <span id="phone-prefix" class="phone-prefix" aria-hidden="true" <?= str_starts_with($phoneFieldValue, '+') ? 'hidden' : '' ?>>+91</span>
+                    <input id="phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" pattern="[0-9]{10}|\+[1-9][0-9]{7,14}" maxlength="16" aria-describedby="phone-hint" value="<?= customer_escape($phoneFieldValue) ?>" required>
+                </div>
                 <?php if ($signup): ?><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" value="<?= customer_escape($old['email'] ?? '') ?>" required><?php endif; ?>
-                <p class="hint"><?= $signup ? 'Enter your number with country code. We will send a one-time code to verify it.' : 'Enter the WhatsApp number linked to your account, including its country code.' ?></p>
+                <p id="phone-hint" class="hint">Enter your 10-digit WhatsApp number. +91 is already included.</p>
                 <input type="hidden" id="challenge_id" name="challenge_id" value="<?= customer_escape($challengeId) ?>">
                 <input type="hidden" id="resend_at_ms" value="<?= $resendAt ?>">
                 <div id="otp-step" <?= $challengeId === '' ? 'hidden' : '' ?>>
@@ -222,7 +241,7 @@ unset($_SESSION['auth_error'], $_SESSION['auth_old']);
         <?php endif; ?>
     </main>
 <script src="assets/js/account-address.js?v=2" defer></script>
-<script src="assets/js/customer-otp.js?v=4" defer></script>
+<script src="assets/js/customer-otp.js?v=5" defer></script>
 </body>
 
 </html>

@@ -1,6 +1,7 @@
 shiprocket_config.local.php
 storage/shiprocket/
 cache/shiprocket/
+cache/catalog-raw-*.json
 
 # Local secrets and server-only credentials
 .env

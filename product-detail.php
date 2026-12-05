@@ -275,7 +275,7 @@
         </div>
 
         <span class="image-status" id="imageStatus" role="status">Loading image...</span>
-        <img class="main-img" id="mainImg" style="visibility: hidden" alt="Product" />
+        <img class="main-img" id="mainImg" style="visibility: hidden" alt="Product" fetchpriority="high" />
 
         <div class="arrow-zone right" id="arrowRight">
           <div class="arrow-btn"><i class="fa fa-chevron-right"></i></div>
@@ -316,6 +316,14 @@
         <span class="price-main" id="productPrice">Rs. 0</span>
       </div>
 
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <span id="productQuantityLabel">Quantity</span>
+        <div class="btn-group btn-group-sm align-items-center" role="group" aria-labelledby="productQuantityLabel">
+          <button type="button" class="btn btn-outline-dark" id="productQuantityMinus" aria-label="Decrease quantity" disabled>−</button>
+          <output class="px-3" id="productQuantity" aria-live="polite">1</output>
+          <button type="button" class="btn btn-outline-dark" id="productQuantityPlus" aria-label="Increase quantity" disabled>+</button>
+        </div>
+      </div>
       <div class="product-purchase-actions">
         <button class="btn-buy btn-buy--secondary" id="addToCartBtn" type="button" disabled>ADD TO CART</button>
         <button class="btn-buy" id="buyNowBtn" type="button" disabled>BUY NOW</button>
@@ -351,7 +359,11 @@
 <script>
   const addToCartButton = document.getElementById('addToCartBtn');
   const buyNowButton = document.getElementById('buyNowBtn');
+  const quantityOutput = document.getElementById('productQuantity');
+  const decreaseQuantity = document.getElementById('productQuantityMinus');
+  const increaseQuantity = document.getElementById('productQuantityPlus');
   let currentProduct = null;
+  let selectedQuantity = 1;
   let galleryImages = [];
   let currentImageIndex = 0;
   let galleryTimer = null;
@@ -574,7 +586,10 @@
     stopGalleryAutoSlide();
     if (isCursorOnGallery()) return;
     if (galleryImages.length > 1) {
-      galleryTimer = setInterval(() => setImage(currentImageIndex + 1), 3000);
+      const mainImage = document.getElementById('mainImg');
+      galleryTimer = setInterval(() => {
+        if (!document.hidden && mainImage.complete) setImage(currentImageIndex + 1);
+      }, 3000);
     }
   }
 
@@ -609,9 +624,10 @@
       galleryImages = ['./assets/img/product.webp'];
     }
 
+    setImage(0);
     const thumbCol = document.getElementById('thumbCol');
     thumbCol.innerHTML = galleryImages.map((image, index) => `
-      <img class="thumb-item${index === 0 ? ' active' : ''}" src="${escapeHtml(image)}" alt="${escapeHtml(product.name || 'Product')} image ${index + 1}" onerror="this.onerror=null;this.src='./assets/img/product.webp';" />
+      <img class="thumb-item${index === 0 ? ' active' : ''}" src="${escapeHtml(image)}" alt="${escapeHtml(product.name || 'Product')} image ${index + 1}" loading="lazy" decoding="async" fetchpriority="low" onerror="this.onerror=null;this.src='./assets/img/product.webp';" />
     `).join('');
 
     thumbCol.querySelectorAll('img').forEach((thumb, index) => {
@@ -621,7 +637,6 @@
     document.getElementById('arrowLeft')?.classList.toggle('is-hidden', galleryImages.length < 2);
     document.getElementById('arrowRight')?.classList.toggle('is-hidden', galleryImages.length < 2);
 
-    setImage(0);
     startGalleryAutoSlide();
   }
 
@@ -685,6 +700,7 @@
     renderGallery(product);
     renderBenefits(product);
     renderDetails(product);
+    increaseQuantity.disabled = false;
     addToCartButton.disabled = false;
     buyNowButton.disabled = false;
   }
@@ -699,7 +715,7 @@
       name: currentProduct.name || 'Product',
       price: currentProduct.priceNumber || priceNumber(currentProduct.price),
       image: (currentProduct.images && currentProduct.images[0]) || currentProduct.imageUrl || './assets/img/product.webp',
-      quantity: 1
+      quantity: selectedQuantity
     };
 
     if (button === buyNowButton) {
@@ -720,7 +736,7 @@
       return;
     }
 
-    window.NivisCart.add(cartItem, 1);
+    window.NivisCart.add(cartItem, cartItem.quantity);
 
     const drawer = document.getElementById('cartDrawer');
     if (drawer && window.bootstrap) {
@@ -790,7 +806,7 @@
                 data-product-image="${escapeHtml(image)}"
                 data-price="${escapeHtml(priceValue)}">
                 <a href="product-detail.php?product=${encodeURIComponent(key)}" class="product-detail-related__link">
-                  <img class="product-detail-related__image" src="${escapeHtml(image)}" alt="${escapeHtml(product.name || 'Product')}">
+                  <img class="product-detail-related__image" src="${escapeHtml(image)}" alt="${escapeHtml(product.name || 'Product')}" loading="lazy" decoding="async">
                   <div class="product-name product-detail-related__name">${escapeHtml(product.name || 'Product')}</div>
                   <div class="product-detail-related__meta">${escapeHtml(product.type || product.category || 'Product')}</div>
                   <div class="product-price product-detail-related__price">${window.NivisPricing.html(priceValue)}</div>
@@ -802,6 +818,12 @@
         }).join('')}
       </div>
     `;
+  }
+
+  function updateQuantity(change) {
+    selectedQuantity = Math.max(1, selectedQuantity + change);
+    quantityOutput.value = selectedQuantity;
+    decreaseQuantity.disabled = selectedQuantity === 1;
   }
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -825,6 +847,8 @@
     });
     addToCartButton.addEventListener('click', handleProductPurchase);
     buyNowButton.addEventListener('click', handleProductPurchase);
+    decreaseQuantity.addEventListener('click', () => updateQuantity(-1));
+    increaseQuantity.addEventListener('click', () => updateQuantity(1));
     initRatingPopover();
 
     document.querySelectorAll('.info-tab').forEach(tab => {
@@ -845,8 +869,8 @@
       });
     });
 
-    loadProductData();
   });
+  loadProductData();
 
   window.addEventListener('pageshow', () => {
     if (currentProduct) buyNowButton.disabled = false;

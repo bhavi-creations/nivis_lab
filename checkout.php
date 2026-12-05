@@ -54,11 +54,13 @@ include 'navbar.php';
                         </div>
                         <div class="col-md-6">
                             <label for="phone" class="form-label">Phone</label>
-                            <input type="tel" class="form-control rounded-0" id="phone" name="phone" autocomplete="tel" required>
+                            <input type="tel" class="form-control rounded-0" id="phone" name="phone" autocomplete="tel-national" required>
                         </div>
                         <div class="col-md-6">
                             <label for="country" class="form-label">Country</label>
-                            <input type="text" class="form-control rounded-0" id="country" name="country" value="IN" required>
+                            <select class="form-select rounded-0" id="country" name="country" autocomplete="country" required>
+                                <option value="IN" selected>INDIA</option>
+                            </select>
                         </div>
                         <div class="col-12">
                             <label for="address_1" class="form-label">Address line 1</label>
@@ -128,17 +130,16 @@ include 'navbar.php';
             </div>
 
             <div class="checkout-card border bg-white p-4">
-                <div class="mb-4" id="paymentMethodsSection" hidden>
+                <div class="mb-4">
                     <h5 class="mb-3">Payment method</h5>
-                    <div id="paymentMethodsList" class="d-grid gap-2"></div>
+                    <p class="border p-3 mb-0">Secure online payment via Razorpay</p>
                 </div>
                 <button type="submit" class="btn btn-dark w-100 rounded-0 py-3 fw-semibold" id="payNowBtn">
                     Checkout
                 </button>
                 <div class="alert alert-warning rounded-0 mt-3 d-none" id="shippingWarning"></div>
-                <p class="text-muted small mb-0 mt-3">
-                    Your shipping details are passed with the order so the payment request has complete checkout information.
-                </p>
+                <p id="paymentStatus" class="mt-3 mb-0" role="status" hidden></p>
+                <button type="button" class="btn btn-outline-dark mt-2" id="retryPaymentVerification" hidden>Retry verification</button>
             </div>
         </form>
     </div>
@@ -148,7 +149,7 @@ include 'navbar.php';
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content rounded-0">
             <div class="modal-header">
-                <h5 class="modal-title" id="shippingConfirmTitle">Shipping price updated</h5>
+                <h5 class="modal-title" id="shippingConfirmTitle">Review your order</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
@@ -199,51 +200,13 @@ include 'navbar.php';
     const shippingConfirmAmountEl = document.getElementById('shippingConfirmAmount');
     const shippingConfirmTotalEl = document.getElementById('shippingConfirmTotal');
     const confirmPaymentBtn = document.getElementById('confirmShippingPayment');
-    const paymentMethodsSection = document.getElementById('paymentMethodsSection');
-    const paymentMethodsList = document.getElementById('paymentMethodsList');
+    const paymentStatus = document.getElementById('paymentStatus');
+    const retryVerificationBtn = document.getElementById('retryPaymentVerification');
     let confirmingShipping = false;
     let quotedShipping = null;
     let cartPricing = null;
     let appliedCoupon = '';
-
-    function selectedPaymentMethod() {
-        return form.querySelector('[name="checkout_payment_method"]:checked')?.value || 'razorpay';
-    }
-
-    async function loadPaymentMethods() {
-        try {
-            let cartId = window.NivisCart?.getStoredCartId?.() || null;
-            if (!cartId && window.NivisCart?.getCartId) cartId = await window.NivisCart.getCartId();
-            if (!cartId) return;
-
-            const response = await fetch('create_razorpay_order.php', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ action: 'payment_methods', cart_id: cartId })
-            });
-            const result = await response.json();
-            if (!response.ok || !result.success || !Array.isArray(result.payment_methods)) return;
-
-            paymentMethodsList.replaceChildren();
-            const supportedMethods = result.payment_methods.filter((method) => ['razorpay', 'cod'].includes(method.code));
-            supportedMethods.forEach((method, index) => {
-                const label = document.createElement('label');
-                label.className = 'border p-3 d-flex align-items-center gap-2';
-                const radio = document.createElement('input');
-                radio.type = 'radio';
-                radio.name = 'checkout_payment_method';
-                radio.value = method.code;
-                radio.checked = method.code === 'razorpay' || (!supportedMethods.some((entry) => entry.code === 'razorpay') && index === 0);
-                const text = document.createElement('span');
-                text.textContent = method.name;
-                label.append(radio, text);
-                paymentMethodsList.append(label);
-            });
-            if (supportedMethods.length) paymentMethodsSection.hidden = false;
-        } catch (error) {
-            console.warn('Unable to load EverShop payment methods:', error);
-        }
-    }
+    let initialCartSync;
 
     function formatPrice(value) {
         return window.NivisPricing.format(value);
@@ -295,6 +258,7 @@ include 'navbar.php';
     }
 
     async function sendCouponAction(action, coupon = '') {
+        await initialCartSync;
         let cartId = window.NivisCart?.getStoredCartId?.() || null;
         if (!cartId && window.NivisCart?.refresh) cartId = await window.NivisCart.refresh();
         if (!cartId) throw new Error('Your cart is unavailable. Refresh checkout and try again.');
@@ -336,28 +300,37 @@ include 'navbar.php';
         localStorage.setItem(draftKey, JSON.stringify(data));
     }
 
+    function checkoutPhone(value) {
+        const phone = String(value).trim();
+        const compact = phone.replace(/[\s-]+/g, '');
+        return /^\+91[0-9]{10}$/.test(compact) ? compact.slice(3) : phone;
+    }
+
     function applyDraft() {
         const draft = getDraft();
-        ['full_name', 'email', 'phone', 'country', 'address_1', 'address_2', 'city', 'state', 'postcode'].forEach((field) => {
+        ['full_name', 'email', 'phone', 'address_1', 'address_2', 'city', 'state', 'postcode'].forEach((field) => {
             const input = form.querySelector(`[name="${field}"]`);
             if (input && draft[field]) {
-                input.value = draft[field];
+                input.value = field === 'phone' ? checkoutPhone(draft[field]) : draft[field];
             }
         });
     }
 
     async function applySavedCustomerDetails() {
+        const initialDetails = new FormData(form);
         try {
             const response = await fetch('checkout_customer.php', { credentials: 'same-origin', cache: 'no-store' });
             const result = await response.json();
             if (!response.ok || !result.authenticated || !result.customer) return;
             const customer = result.customer;
-            ['full_name', 'email', 'phone', 'country', 'address_1', 'address_2', 'city', 'postcode'].forEach((field) => {
+            ['full_name', 'email', 'phone', 'address_1', 'address_2', 'city', 'postcode'].forEach((field) => {
                 const input = form.querySelector(`[name="${field}"]`);
-                if (input && customer[field]) input.value = customer[field];
+                if (input && input.value === initialDetails.get(field) && customer[field]) {
+                    input.value = field === 'phone' ? checkoutPhone(customer[field]) : customer[field];
+                }
             });
             const state = form.querySelector('[name="state"]');
-            if (state && customer.state) {
+            if (state && state.value === initialDetails.get('state') && customer.state) {
                 const matchingOption = Array.from(state.options).find(option =>
                     option.value.toLowerCase() === customer.state.toLowerCase() || option.textContent.trim().toLowerCase() === customer.state.toLowerCase()
                 );
@@ -462,53 +435,75 @@ include 'navbar.php';
         return await verifyResponse.json();
     }
 
+    function resetPayButton() {
+        payBtn.disabled = false;
+        payBtn.textContent = payButtonLabel;
+    }
+
+    async function finishPayment(order, payment) {
+        payBtn.textContent = 'Verifying payment…';
+        paymentStatus.hidden = true;
+        retryVerificationBtn.hidden = true;
+        try {
+            const result = await verifyPayment(order.order_id, payment);
+            if (!result.success || !result.confirmation_url) throw new Error('Payment verification is pending.');
+
+            const currentCartId = window.NivisCart.getStoredCartId();
+            if (!currentCartId || currentCartId === order.cart_id) {
+                window.NivisCart.setStoredCartId(null);
+                window.NivisCart.write([]);
+                localStorage.removeItem(draftKey);
+            }
+            window.location.replace(result.confirmation_url);
+        } catch (error) {
+            payBtn.textContent = 'Payment verification pending';
+            paymentStatus.textContent = 'We could not verify your payment yet. Use Retry verification to check this payment again.';
+            paymentStatus.hidden = false;
+            retryVerificationBtn.hidden = false;
+            retryVerificationBtn.onclick = () => finishPayment(order, payment);
+        }
+    }
+
     async function submitCheckout(event) {
         event.preventDefault();
+        if (payBtn.disabled) return;
 
-        if (window.NivisCart?.refresh) {
-            try {
-                await window.NivisCart.refresh({
-                    customer_full_name: form.querySelector('[name="full_name"]')?.value || '',
-                    customer_email: form.querySelector('[name="email"]')?.value || ''
-                });
-            } catch (error) {
-                console.warn('Unable to refresh EverShop cart before checkout:', error);
-            }
-        }
-
-        const cart = getCart();
-        if (!cart.items.length || cart.total <= 0) {
-            alert('Your cart is empty.');
-            return;
-        }
-
-        const formData = Object.fromEntries(new FormData(form).entries());
-        localStorage.setItem(draftKey, JSON.stringify(formData));
-
-        const items = cart.items.map((item) => ({
-            id: item.id || item.productId || '',
-            sku: item.sku || item.productSku || item.productCode || '',
-            name: item.name || item.product_name || '',
-            product_name: item.product_name || item.name || '',
-            productCode: item.productCode || item.id || '',
-            productSku: item.productSku || item.sku || '',
-            qty: Math.max(1, Number(item.quantity || 1))
-        }));
-
-        let cartId = window.NivisCart?.getStoredCartId ? window.NivisCart.getStoredCartId() : null;
-        if (!cartId && window.NivisCart?.getCartId) {
-            try {
-                cartId = await window.NivisCart.getCartId();
-            } catch (error) {
-                console.warn('Unable to load EverShop cart id before checkout submit:', error);
-            }
-        }
-
-        payBtn.disabled = true;
         const action = confirmingShipping ? 'create_order' : 'calculate_shipping';
+        confirmingShipping = false;
+        payBtn.disabled = true;
         payBtn.textContent = action === 'calculate_shipping' ? 'Calculating Shipping...' : 'Preparing Payment...';
+        let waitingForPayment = false;
 
         try {
+            await initialCartSync;
+            if (window.NivisCart?.refresh) {
+                try {
+                    await window.NivisCart.refresh({
+                        customer_full_name: form.querySelector('[name="full_name"]')?.value || '',
+                        customer_email: form.querySelector('[name="email"]')?.value || ''
+                    });
+                } catch (error) {
+                    console.warn('Unable to refresh EverShop cart before checkout:', error);
+                }
+            }
+
+            const cart = getCart();
+            if (!cart.items.length || cart.total <= 0) throw new Error('Your cart is empty.');
+
+            const formData = Object.fromEntries(new FormData(form).entries());
+            localStorage.setItem(draftKey, JSON.stringify(formData));
+
+            const items = cart.items.map((item) => ({
+                id: item.id || item.productId || '',
+                sku: item.sku || item.productSku || item.productCode || '',
+                name: item.name || item.product_name || '',
+                product_name: item.product_name || item.name || '',
+                productCode: item.productCode || item.id || '',
+                productSku: item.productSku || item.sku || '',
+                qty: Math.max(1, Number(item.quantity || 1))
+            }));
+
+            const cartId = await window.NivisCart?.getCartId();
             const orderResponse = await fetch('create_razorpay_order.php', {
                 method: 'POST',
                 headers: {
@@ -516,7 +511,7 @@ include 'navbar.php';
                 },
                 body: JSON.stringify({
                     action,
-                    payment_method: selectedPaymentMethod(),
+                    payment_method: 'razorpay',
                     cart_id: cartId,
                     cart_total: cart.total,
                     items,
@@ -570,20 +565,11 @@ include 'navbar.php';
                     console.warn('Unable to refresh EverShop totals after shipping calculation:', pricingError);
                 }
                 renderShippingConfirmation(cart, shippingAmount, summary);
-                const selectedLabel = form.querySelector('[name="checkout_payment_method"]:checked')?.parentElement?.querySelector('span')?.textContent || 'Payment method';
-                document.getElementById('shippingConfirmTitle').textContent = `Order summary · ${selectedLabel}`;
-                confirmPaymentBtn.textContent = selectedPaymentMethod() === 'cod' ? 'Place Order' : 'Proceed to Payment';
                 bootstrap.Modal.getOrCreateInstance(shippingModalEl).show();
                 return;
             }
 
             if (!orderResult.gateway?.razorpayOrderId || !orderResult.gateway?.keyId || !orderResult.order_id) {
-                if (orderResult.payment_method === 'cod' && orderResult.order_id) {
-                    window.NivisCart.clear();
-                    localStorage.removeItem(draftKey);
-                    window.location.replace('index.php');
-                    return;
-                }
                 throw new Error(orderResult.message || 'Unable to create the payment order.');
             }
 
@@ -606,6 +592,7 @@ include 'navbar.php';
                 totalEl.textContent = formatPrice(payableAmount);
             }
 
+            let paymentReceived = false;
             const razorpay = new Razorpay({
                 key: orderResult.gateway.keyId,
                 amount: orderResult.gateway.amount,
@@ -621,53 +608,43 @@ include 'navbar.php';
                 theme: {
                     color: '#0a2b4a'
                 },
-                handler: async function(response) {
-                    const verifyResult = await verifyPayment(orderResult.order_id, response);
-
-                    if (!verifyResult.success) {
-                        alert(verifyResult.message || 'Payment verification failed.');
-                        return;
-                    }
-
-                    window.NivisCart.clear();
-                    localStorage.removeItem(draftKey);
-                    window.location.replace('index.php');
+                handler(response) {
+                    paymentReceived = true;
+                    payBtn.disabled = true;
+                    void finishPayment(orderResult, response);
                 },
                 modal: {
-                    ondismiss: function() {
-                        payBtn.disabled = false;
-                        payBtn.textContent = payButtonLabel;
+                    ondismiss() {
+                        if (!paymentReceived) resetPayButton();
                     }
                 }
             });
 
             razorpay.open();
+            waitingForPayment = true;
         } catch (error) {
             alert(error.message || 'Unable to start payment.');
         } finally {
-            payBtn.disabled = false;
-            payBtn.textContent = payButtonLabel;
-            confirmingShipping = false;
+            if (!waitingForPayment) resetPayButton();
         }
     }
 
-    async function initCheckout() {
+    function initCheckout() {
         applyDraft();
-        await applySavedCustomerDetails();
+        renderSummary();
+        if (<?= json_encode($checkoutAuthenticated) ?>) void applySavedCustomerDetails();
         document.getElementById('continueAsGuest')?.addEventListener('click', () => {
             document.getElementById('checkoutAccountOptions')?.remove();
             document.getElementById('full_name')?.focus();
         });
-        if (window.NivisCart?.refresh) {
-            try {
-                await window.NivisCart.refresh();
-            } catch (error) {
+        if (getCart().items.length) {
+            initialCartSync = window.NivisCart.refresh().catch(error => {
                 console.warn('Unable to refresh EverShop cart on checkout load:', error);
-            }
+            });
+            void initialCartSync.then(refreshCouponPricing).catch(error => {
+                console.warn('Unable to refresh coupon pricing on checkout load:', error);
+            });
         }
-        renderSummary();
-        await loadPaymentMethods();
-        await refreshCouponPricing();
         form.addEventListener('submit', submitCheckout);
         form.addEventListener('input', saveDraft);
         applyCouponBtn.addEventListener('click', async () => {

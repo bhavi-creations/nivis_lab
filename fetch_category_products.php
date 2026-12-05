@@ -14,7 +14,6 @@ require_once __DIR__ . '/care_category_matching.php';
 
 $graphqlUrl = EVERSHOP_GRAPHQL_URL;
 $category = trim($_GET["category"] ?? "");
-$cacheTtl = 60;
 $forceRefresh = isset($_GET["refresh"]) && $_GET["refresh"] === "1";
 
 function slugifyValue($value)
@@ -198,6 +197,35 @@ function fetchAllCatalogProducts()
     }
 
     return ['error' => 'Backend product list exceeded the supported page count'];
+}
+
+function cachedCatalogProducts(string $cacheDir, bool $forceRefresh): array
+{
+    // Category requests use the same paginated catalog response.
+    $cachePath = $cacheDir . '/catalog-raw-' . hash('sha256', EVERSHOP_GRAPHQL_URL) . '.json';
+    $file = @fopen($cachePath, 'c+');
+    if ($file === false) return fetchAllCatalogProducts();
+
+    try {
+        if (!flock($file, LOCK_EX)) return fetchAllCatalogProducts();
+        $cached = json_decode(stream_get_contents($file), true);
+        if (!$forceRefresh && ($cached['expires'] ?? 0) > time() && isset($cached['result'])) {
+            return $cached['result'];
+        }
+
+        $result = fetchAllCatalogProducts();
+        if (isset($result['data']['products']['items'])) {
+            $payload = json_encode(['expires' => time() + 60, 'result' => $result]);
+            if ($payload !== false) {
+                rewind($file);
+                ftruncate($file, 0);
+                fwrite($file, $payload);
+            }
+        }
+        return $result;
+    } finally {
+        fclose($file);
+    }
 }
 
 function normalizeImageUrl($url)
@@ -856,7 +884,7 @@ $cacheDir = __DIR__ . "/cache";
 $cacheVersion = $climateCollection ? "v20" : ($magicCollection ? "v16" : "v15");
 $cacheFile = $cacheDir . "/category-products-" . $cacheVersion . "-" . $categorySlug . ".json";
 
-if (!$forceRefresh && is_file($cacheFile) && time() - filemtime($cacheFile) < $cacheTtl) {
+if (!$forceRefresh && is_file($cacheFile) && time() - filemtime($cacheFile) < NIVIS_CATALOG_CACHE_TTL) {
     $cached = file_get_contents($cacheFile);
     $decoded = json_decode($cached, true);
     if (is_array($decoded) && isset($decoded['products']) && is_array($decoded['products'])) {
@@ -864,7 +892,7 @@ if (!$forceRefresh && is_file($cacheFile) && time() - filemtime($cacheFile) < $c
     }
 }
 
-$result = fetchAllCatalogProducts();
+$result = cachedCatalogProducts($cacheDir, $forceRefresh);
 
 if (!empty($result["error"]) || !empty($result["errors"])) {
     if (is_file($cacheFile)) {

@@ -614,9 +614,9 @@
 
 <?php /* Bootstrap JS is already loaded once by navbar.php. Razorpay is only needed on checkout. */ ?>
 <?php if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'checkout.php'): ?>
-<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
 <?php endif; ?>
-<script src="assets/js/category-products.js?v=36"></script>
+<script src="assets/js/category-products.js?v=38"></script>
 
 <script>
     const cartDrawerEl = document.getElementById('cartDrawer');
@@ -649,12 +649,6 @@
             image: imgEl ? imgEl.src : '',
             quantity: 1,
         };
-    }
-
-    function removeFromCart(itemId) {
-        if (!window.NivisCart) return;
-        window.NivisCart.remove(itemId);
-        renderCart();
     }
 
     let cartRelatedCatalog = null;
@@ -759,17 +753,22 @@
         const totalAmount = window.NivisCart?.total(cartItems) ?? cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
         const productHtml = cartItems.map(item => `
-            <div class="nivis-cart-item mb-3 pb-3 border-bottom">
+            <div class="nivis-cart-item mb-3 pb-3 border-bottom" data-cart-item="${escapeRelatedHtml(item.id)}">
                 <div class="nivis-cart-item__image" style="width: 60px; min-width: 60px;">
-                    <img src="${item.image}" alt="${item.name}" class="img-fluid rounded" />
+                    <img src="${escapeRelatedHtml(item.image || './assets/img/product.webp')}" alt="" class="img-fluid rounded" loading="lazy" decoding="async" />
                 </div>
                 <div class="nivis-cart-item__copy">
-                    <div class="fw-bold" style="font-size: 14px;">${item.name}</div>
-                    <div class="text-muted small">${formatPrice(item.price)} × ${item.quantity}</div>
+                    <div class="fw-bold" style="font-size: 14px;">${escapeRelatedHtml(item.name)}</div>
+                    <div class="text-muted small">${formatPrice(item.price)} each</div>
+                    <div class="btn-group btn-group-sm align-items-center mt-2" role="group" aria-label="Quantity for ${escapeRelatedHtml(item.name)}">
+                        <button type="button" class="btn btn-outline-dark" data-cart-action="decrease" aria-label="Decrease quantity" ${Number(item.quantity) <= 1 ? 'disabled' : ''}>−</button>
+                        <span class="px-2" aria-live="polite">${Number(item.quantity)}</span>
+                        <button type="button" class="btn btn-outline-dark" data-cart-action="increase" aria-label="Increase quantity">+</button>
+                    </div>
                 </div>
                 <div class="nivis-cart-item__total fw-bold">${window.NivisPricing.html(item.price * item.quantity, { showDiscount: false })}</div>
-                <button onclick="removeFromCart('${item.id}')" class="nivis-cart-item__remove btn btn-sm btn-dark" title="Remove">
-                    <i class="fas fa-trash"></i> Remove
+                <button type="button" data-cart-action="remove" class="nivis-cart-item__remove btn btn-sm btn-dark" aria-label="Remove ${escapeRelatedHtml(item.name)}">
+                    <i class="fas fa-trash" aria-hidden="true"></i> Remove
                 </button>
             </div>
         `).join('');
@@ -814,6 +813,20 @@
     }
 
     cartContentEl?.addEventListener('click', event => {
+        const quantityButton = event.target.closest('[data-cart-action]');
+        if (quantityButton && window.NivisCart) {
+            const itemId = quantityButton.closest('[data-cart-item]').dataset.cartItem;
+            const item = cartItems.find(entry => String(entry.id) === itemId);
+            if (!item) return;
+            const action = quantityButton.dataset.cartAction;
+            const nextQuantity = action === 'remove' ? 0 : Number(item.quantity) + (action === 'increase' ? 1 : -1);
+            window.NivisCart.setQuantity(itemId, nextQuantity);
+            const updatedRow = Array.from(cartContentEl.querySelectorAll('[data-cart-item]'))
+                .find(row => row.dataset.cartItem === itemId);
+            const nextControl = action === 'decrease' && nextQuantity === 1 ? 'increase' : action;
+            updatedRow?.querySelector(`[data-cart-action="${nextControl}"]`)?.focus();
+            return;
+        }
         const button = event.target.closest('[data-related-index]');
         if (!button) return;
         const product = getRelatedProducts()[Number(button.dataset.relatedIndex)];
@@ -906,7 +919,7 @@
         });
 
         if (!existingScript) {
-            script.src = 'assets/js/graphql-client.js?v=9';
+            script.src = 'assets/js/graphql-client.js?v=10';
             document.head.appendChild(script);
         } else {
             waitForCart();

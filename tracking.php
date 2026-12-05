@@ -34,5 +34,5 @@ $escapeOrderId = static fn($value) => htmlspecialchars($value, ENT_QUOTES | ENT_
     </section>
 </main>
 
-<script src="assets/js/order-tracking.js?v=1" defer></script>
+<script src="assets/js/order-tracking.js?v=2" defer></script>
 <?php include 'footer.php'; ?>

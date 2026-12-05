@@ -385,7 +385,7 @@ if ($productKey === "") {
 
 // The category card was just loaded from this feed. Reuse its complete product
 // data for a fast click, then query the backend when no fresh exact match exists.
-$freshProduct = findProductInCache($productKey, 60);
+$freshProduct = findProductInCache($productKey, NIVIS_CATALOG_CACHE_TTL);
 if ($freshProduct && $freshProduct['rank'] === 3) {
     jsonExit(["product" => $freshProduct['product']]);
 }

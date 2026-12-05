@@ -5,6 +5,7 @@
     const requestButton = document.getElementById('request-otp');
     const finishButton = document.getElementById('finish-auth');
     const phoneInput = document.getElementById('phone');
+    const phonePrefix = document.getElementById('phone-prefix');
     const challengeInput = document.getElementById('challenge_id');
     const resendAtInput = document.getElementById('resend_at_ms');
     const codeInput = document.getElementById('otp_code');
@@ -73,6 +74,7 @@
     };
 
     phoneInput?.addEventListener('input', () => {
+        if (phonePrefix) phonePrefix.hidden = phoneInput.value.trim().startsWith('+');
         if (challengeInput.value) clearChallenge();
     });
 

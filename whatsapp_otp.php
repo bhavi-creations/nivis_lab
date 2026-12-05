@@ -26,8 +26,8 @@ if (!is_array($input)) otp_json_error('Invalid request.');
 if (empty($_SESSION['csrf']) || !isset($input['csrf']) || !is_string($input['csrf']) || !hash_equals($_SESSION['csrf'], $input['csrf'])) otp_json_error('Your session expired. Refresh the page and try again.', 403);
 
 $action = $input['action'] ?? '';
-$phone = trim((string)($input['phone'] ?? ''));
-if (!preg_match('/^\+[1-9]\d{7,14}$/D', $phone)) otp_json_error('Enter the phone number with its country code, for example +919876543210.');
+$phone = customer_whatsapp_phone(is_string($input['phone'] ?? null) ? $input['phone'] : '');
+if (!preg_match('/^\+[1-9]\d{7,14}$/D', $phone)) otp_json_error('Enter a 10-digit Indian WhatsApp number or a number starting with its country code.');
 try {
     if ($action === 'request') {
         $purpose = ($input['purpose'] ?? '') === 'registration' ? 'registration' : 'signin';

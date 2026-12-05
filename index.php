@@ -633,9 +633,6 @@
 <script>
     const dermatCategoryMap = {
         acne: 'acne',
-        pigmentation: 'pigmentation',
-        'acne-marks': 'acne',
-        'dark-spots': 'pigmentation',
         'anti-ageing': 'anti-aging',
         dehydration: 'dehydration',
         'grey-hair': 'grey-hair',
@@ -644,7 +641,12 @@
         dandruff: 'dandruff',
         'sun-protection': 'sunscreen'
     };
-    const dermatAssignedTopics = new Set(['acne', 'acne-marks', 'pigmentation', 'anti-ageing', 'dehydration']);
+    const dermatAssignedTopics = new Set(['acne', 'anti-ageing', 'dehydration']);
+    const dermatBrightTopics = new Map([
+        ['pigmentation', 'Pigmentation'],
+        ['acne-marks', 'Acne Marks'],
+        ['dark-spots', 'Dark Spots']
+    ]);
 
     let dermatSelectedIndex = 1;
     let dermatCurrentType = '';
@@ -652,6 +654,7 @@
     let dermatAllProducts = [];
     let dermatCurrentRoutine = [];
     let dermatRequestId = 0;
+    let dermatBrightCatalog;
 
     function escapeDermatHtml(value) {
         return String(value ?? '').replace(/[&<>"']/g, function(char) {
@@ -937,6 +940,20 @@
 
     function dermatBuildRoutine(type, selectedProduct, products = dermatAllProducts) {
         const availableProducts = mergeDermatProducts(type, products);
+        if (dermatBrightTopics.has(type)) {
+            const serum = availableProducts.find(product => dermatCatalogKey(product) === 'biowallice-skarstat-face-serums');
+            const moisturizer = availableProducts.find(product => dermatCatalogKey(product) === 'nivis-labs-hydrofresh-hydrating-light-moisturiser-lotion')
+                || availableProducts.find(product => /^moisturi[sz]er$/i.test(product.type || ''));
+            const sunscreen = availableProducts.find(product => /\bsunscreen\b/i.test(product.type || product.name || ''));
+
+            return [
+                { label: 'CLEANSER', product: selectedProduct },
+                { label: 'SERUM', product: serum },
+                { label: 'MOISTURIZER', product: moisturizer },
+                { label: 'SUNSCREEN', product: sunscreen }
+            ].filter(item => item.product);
+        }
+
         const selectedKey = dermatProductKey(selectedProduct);
         const usedKeys = new Set(selectedKey ? [selectedKey] : []);
         const routine = [];
@@ -984,7 +1001,7 @@
     }
 
     function dermatRoutineDoctor(type) {
-        return 'Nivis Labs Internationsl';
+        return 'Nivis Labs International';
     }
 
     function dermatAddCardToCart(card) {
@@ -1041,6 +1058,7 @@
         if (hint) {
             hint.textContent = 'Selected product and related routine:';
         }
+        const routineConcern = dermatBrightTopics.get(type) || selectedProduct.displayConcern || selectedProduct.concern || selectedProduct.category || 'Skincare';
 
         contentArea.innerHTML = `
             ${choicesHtml}
@@ -1050,7 +1068,7 @@
                     <div class="dermat-brand-mark">NIVIS<br>LABS</div>
                     <div>
                         <div class="dermat-routine-doctor">${escapeDermatHtml(dermatRoutineDoctor(type))}</div>
-                        <div class="dermat-routine-tag">SOLUTION FOR ${escapeDermatHtml((selectedProduct.concern || selectedProduct.subtitle || selectedProduct.category || 'SKINCARE').toUpperCase())}</div>
+                        <div class="dermat-routine-tag">ROUTINE FOR ${escapeDermatHtml(routineConcern.toUpperCase())}</div>
                     </div>
                 </div>
                 <div class="dermat-routine-body">
@@ -1158,6 +1176,27 @@
         renderDermatProductChoices(type, visibleProducts);
     }
 
+    function dermatCatalogKey(product) {
+        return String(product.urlKey || product.url_key || '').trim().toLowerCase();
+    }
+
+    function loadDermatBrightCatalog() {
+        if (!dermatBrightCatalog) {
+            dermatBrightCatalog = fetch('fetch_category_products.php?category=all')
+                .then(async response => {
+                    if (!response.ok) throw new Error('Product request failed');
+                    const result = await response.json();
+                    if (result.error || !Array.isArray(result.products)) throw new Error('Invalid product response');
+                    return result.products;
+                })
+                .catch(error => {
+                    dermatBrightCatalog = undefined;
+                    throw error;
+                });
+        }
+        return dermatBrightCatalog;
+    }
+
     async function loadDermatProducts(type) {
         const requestId = ++dermatRequestId;
         const contentArea = document.getElementById('routine-content');
@@ -1171,6 +1210,21 @@
         `;
 
         try {
+            if (dermatBrightTopics.has(type)) {
+                const products = await loadDermatBrightCatalog();
+                if (requestId !== dermatRequestId) return;
+
+                const faceWash = products.find(product => dermatCatalogKey(product) === 'nivis-bright-glutathione-vit-c-face-wash');
+                if (!faceWash) {
+                    contentArea.innerHTML = '<p class="text-center">Nivis Bright Face Wash is currently unavailable.</p>';
+                    return;
+                }
+
+                dermatAllProducts = products;
+                renderDermatProductChoices(type, [{ ...faceWash, name: 'Nivis Bright Face Wash' }]);
+                return;
+            }
+
             const category = dermatCategoryMap[type] || type;
             if (dermatAssignedTopics.has(type)) {
                 const response = await fetch(`fetch_category_products.php?category=${encodeURIComponent(category)}`);
@@ -1202,7 +1256,7 @@
             renderDermatProducts(type, categoryProducts.length ? categoryProducts.concat(matchedProducts) : matchedProducts);
         } catch (error) {
             if (requestId !== dermatRequestId) return;
-            if (dermatAssignedTopics.has(type)) {
+            if (dermatAssignedTopics.has(type) || dermatBrightTopics.has(type)) {
                 contentArea.innerHTML = '<p class="text-center">Unable to load products right now.</p>';
                 return;
             }
@@ -1245,6 +1299,12 @@
 
     document.addEventListener('DOMContentLoaded', function() {
         const dermatSection = document.querySelector('.dermat-routine-section');
+        dermatSection?.addEventListener('keydown', function(event) {
+            if (event.target.matches('[data-dermat-select]') && (event.key === 'Enter' || event.key === ' ')) {
+                event.preventDefault();
+                event.target.click();
+            }
+        });
         dermatSection?.addEventListener('click', function(event) {
             const selectionCard = event.target.closest('[data-dermat-select]');
             if (selectionCard) {
@@ -2181,34 +2241,6 @@
 
 
 
-<script src="https://cdn.jsdelivr.net/npm/swiper@14.4.0/swiper-bundle.min.js"></script>
-<script>
-    var swiper = new Swiper(".team-slider", {
-        slidesPerView: 3, // Show 3 slides at a time
-        spaceBetween: 20, // Adjust spacing between slides
-        loop: true, // Enables infinite scrolling
-        autoplay: {
-            delay: 3000, // Auto-slide every 3 seconds
-            disableOnInteraction: false,
-        },
-
-        pagination: {
-            el: ".swiper-pagination",
-            clickable: true,
-        },
-        breakpoints: {
-            1024: {
-                slidesPerView: 3
-            },
-            768: {
-                slidesPerView: 2
-            },
-            0: {
-                slidesPerView: 1
-            }
-        }
-    });
-</script>
 <!-- <hr> -->
 
 <!-- <section class="explore_section_wrapper">
@@ -3121,7 +3153,7 @@
             // forward into the first one instead of rewinding back through all of them.
             const loopImages = slideImages.length > 1 ? [...slideImages, slideImages[0]] : slideImages;
             const slidesHtml = loopImages.map((image, index) => `
-                <img class="spotlight-slide" src="${escapeSpotlightHtml(image)}" alt="${index >= slideImages.length ? '' : `${escapeSpotlightHtml(product.name || 'Product')}${index ? ` view ${index + 1}` : ''}`}"${index >= slideImages.length ? ' aria-hidden="true"' : ''} loading="lazy" onerror="this.onerror=null;this.src='${fallbackImage}';">
+                <img class="spotlight-slide" ${index === 0 || index === slideImages.length ? 'src' : 'data-src'}="${escapeSpotlightHtml(image)}" alt="${index >= slideImages.length ? '' : `${escapeSpotlightHtml(product.name || 'Product')}${index ? ` view ${index + 1}` : ''}`}"${index >= slideImages.length ? ' aria-hidden="true"' : ''} ${index === 0 || index === slideImages.length ? 'loading="lazy"' : ''} decoding="async" onerror="this.onerror=null;this.src='${fallbackImage}';">
             `).join('');
             const dotsHtml = slideImages.length > 1 ?
                 `<div class="spotlight-slide-dots">${slideImages.map((_, index) => `<span class="${index === 0 ? 'is-active' : ''}"></span>`).join('')}</div>` :
@@ -3199,8 +3231,9 @@
             spotlightRequestPending = true;
 
             try {
-                const response = await fetch('fetch_category_products.php?category=all', {
-                    cache: 'no-store',
+                const earlyResponse = window.nivisSpotlightRequest;
+                window.nivisSpotlightRequest = null;
+                const response = (await earlyResponse) || await fetch('fetch_category_products.php?category=all', {
                     headers: {
                         Accept: 'application/json'
                     }
@@ -3241,7 +3274,7 @@
         loadSpotlightProducts();
         window.setInterval(function() {
             if (!document.hidden) loadSpotlightProducts();
-        }, 5000);
+        }, 60000);
 
         spotlightCarousel.on('mouseenter focusin', function() {
             if (spotlightCarousel.hasClass('slick-initialized')) {
@@ -3335,6 +3368,13 @@
             }
 
             const next = current + 1;
+            const nextImage = track.children[next];
+            if (nextImage?.dataset.src) {
+                nextImage.src = nextImage.dataset.src;
+                delete nextImage.dataset.src;
+            }
+            if (!nextImage?.complete || !nextImage.naturalWidth) return;
+
             slider.dataset.slideIndex = String(next);
             setSpotlightTrack(track, next, true);
 
@@ -3352,8 +3392,12 @@
         }
 
         window.setInterval(function() {
-            if (document.hidden) return;
-            document.querySelectorAll('#spotlightProductCarousel .spotlight-image-slider').forEach(advanceSpotlightSlide);
+            const carousel = spotlightCarousel[0];
+            if (document.hidden || !carousel) return;
+            const bounds = carousel.getBoundingClientRect();
+            if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) return;
+            const visibleSlides = carousel.querySelectorAll('.slick-active .spotlight-image-slider');
+            (visibleSlides.length ? visibleSlides : carousel.querySelectorAll('.spotlight-image-slider')).forEach(advanceSpotlightSlide);
         }, 1800);
 
         // 2. Countdown Timer Logic
@@ -3437,9 +3481,8 @@
 
 
 
-<!-- Bootstrap 5 (re-applied after the page styles; kept so the existing look does not change) -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <section class="trust-features-section">
     <div class="container">
         <div class="row g-4 justify-content-center">

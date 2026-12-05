@@ -15,7 +15,7 @@ if (empty($_SESSION['csrf']) || !hash_equals($_SESSION['csrf'], customer_value('
 $mode = customer_value('mode') === 'signup' ? 'signup' : 'login';
 $purpose = $mode === 'signup' ? 'registration' : 'signin';
 $email = strtolower(customer_value('email') ?: customer_value('username'));
-$name = customer_value('name'); $address = customer_value('address'); $phone = customer_value('phone');
+$name = customer_value('name'); $address = customer_value('address'); $phone = customer_whatsapp_phone(customer_value('phone'));
 $challengeId = customer_value('challenge_id'); $otpCode = customer_value('otp_code');
 $country = strtoupper(customer_value('country')); $province = customer_value('province'); $postcode = customer_value('postcode');
 $_SESSION['auth_old'] = compact('email','name','address','phone','country','province','postcode');

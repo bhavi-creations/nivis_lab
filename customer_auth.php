@@ -16,6 +16,10 @@ function customer_value($key) {
     return isset($_POST[$key]) && is_string($_POST[$key]) ? trim($_POST[$key]) : '';
 }
 function customer_escape($value) { return htmlspecialchars($value, ENT_QUOTES, 'UTF-8'); }
+function customer_whatsapp_phone(string $phone): string {
+    $phone = trim($phone);
+    return preg_match('/^[0-9]{10}$/D', $phone) ? '+91' . $phone : $phone;
+}
 function customer_otp_challenge_matches(string $challengeId, string $purpose, string $phone): bool {
     return $challengeId !== ''
         && hash_equals((string)($_SESSION['auth_challenge_id'] ?? ''), $challengeId)

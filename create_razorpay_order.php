@@ -384,7 +384,13 @@ GRAPHQL;
     if ($methodsResult['error'] || $methodsResult['http_code'] < 200 || $methodsResult['http_code'] >= 300 || !is_array($methods)) {
         jsonResponse(['success' => false, 'message' => 'Unable to load available payment methods from EverShop.'], 502);
     }
+    $methods = array_values(array_filter($methods, static fn($method) => ($method['code'] ?? '') === 'razorpay'));
     jsonResponse(['success' => true, 'payment_methods' => $methods]);
+}
+
+$paymentMethodCode = trim((string) ($input['payment_method'] ?? 'razorpay'));
+if ($paymentMethodCode !== 'razorpay') {
+    jsonResponse(['success' => false, 'message' => 'Please use Razorpay to pay online.'], 422);
 }
 
 if ($cartId === '') {
@@ -501,7 +507,6 @@ if (!site_discount_remove_legacy($cartId)) {
     jsonResponse(['success' => false, 'message' => 'Cart totals could not be refreshed. Please retry.'], 502);
 }
 
-$paymentMethodCode = trim((string) ($input['payment_method'] ?? 'razorpay'));
 $availableMethodsResult = postJson($baseUrl . '/graphql', [
     'query' => 'query AvailablePaymentMethods($id: String!) { cart(id: $id) { availablePaymentMethods { code name } } }',
     'variables' => ['id' => $cartId]
@@ -669,17 +674,6 @@ if ($evershopOrderResult['http_code'] < 200 || $evershopOrderResult['http_code']
     ], 500);
 }
 
-if ($paymentMethodCode === 'cod') {
-    jsonResponse([
-        'success' => true,
-        'payment_method' => 'cod',
-        'order_id' => $evershopOrderId,
-        'order_number' => $evershopOrder['order_number'] ?? null,
-        'cart_id' => $cartId,
-        'shipping' => $shippingQuote
-    ]);
-}
-
 $razorpayCreateOrderResult = postJson($baseUrl . '/razorpay/orders', [
     'order_id' => $evershopOrderId
 ]);
@@ -711,6 +705,15 @@ if (!$gateway) {
     ], 500);
 }
 
+$gatewayAmount = (int) ($razorpayData['amount'] ?? $amountSubunits);
+$_SESSION['nivis_checkout_payments'][$evershopOrderId] = [
+    'gateway_id' => (string) $gateway,
+    'cart_id' => $cartId,
+    'order_number' => (string) ($evershopOrder['order_number'] ?? $evershopOrder['orderNumber'] ?? ''),
+    'amount_subunits' => $gatewayAmount
+];
+$_SESSION['nivis_checkout_payments'] = array_slice($_SESSION['nivis_checkout_payments'], -10, null, true);
+
 jsonResponse([
     'success' => true,
     'order_id' => $evershopOrderId,
@@ -718,7 +721,7 @@ jsonResponse([
     'gateway' => [
         'razorpayOrderId' => $razorpayData['razorpayOrderId'],
         'keyId' => $razorpayData['keyId'] ?? null,
-        'amount' => $razorpayData['amount'] ?? $amountSubunits,
+        'amount' => $gatewayAmount,
         'currency' => $razorpayData['currency'] ?? RAZORPAY_CURRENCY,
         'status' => $razorpayData['status'] ?? null
     ],

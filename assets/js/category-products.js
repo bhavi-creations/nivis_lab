@@ -25,7 +25,22 @@
     window.updatePrice = updatePrice;
 
     injectDynamicProductStyles();
+    document.addEventListener('pointerover', loadAlternateImage);
+    document.addEventListener('focusin', loadAlternateImage);
     start();
+
+    function loadAlternateImage(event) {
+        if (event.type === 'pointerover' && event.pointerType === 'touch') return;
+        const wrap = event.target.closest('.product-card')?.querySelector('.product-img-wrap.has-pending-alternate');
+        const image = wrap?.querySelector('img[data-hover-image]');
+        if (!image) return;
+
+        image.addEventListener('load', () => {
+            wrap.classList.remove('has-pending-alternate');
+        }, { once: true });
+        image.src = image.dataset.hoverImage;
+        delete image.dataset.hoverImage;
+    }
 
     function start() {
         if (document.querySelector('[data-backend-category]')) return;
@@ -161,7 +176,7 @@
                 } finally {
                     activeProductRefresh = false;
                 }
-            }, 5000);
+            }, 60000);
         } catch (error) {
             document.body.classList.remove('dynamic-products-loading');
             document.body.classList.add('dynamic-products-ready');
@@ -571,11 +586,10 @@
                 data-ingredient="${escapeHtml(ingredientTokens)}"
                 data-type="${escapeHtml(typeTokens)}">
                 <a href="${escapeHtml(link)}">
-                    <div class="product-img-wrap spotlight-image-wrap mb-3">
-                        <img class="img-primary" src="${escapeHtml(primaryImage)}" alt="${escapeHtml(name)}" loading="lazy"
+                    <div class="product-img-wrap spotlight-image-wrap mb-3 has-pending-alternate">
+                        <img class="img-primary" src="${escapeHtml(primaryImage)}" alt="${escapeHtml(name)}" loading="lazy" decoding="async"
                             onerror="this.onerror=null;this.src='${fallbackImage}';">
-                        <img class="img-secondary" src="${escapeHtml(secondaryImage)}" alt="${escapeHtml(name)} alternate view" loading="lazy"
-                            onerror="this.onerror=null;this.src='${escapeHtml(primaryImage)}';">
+                        <img class="img-secondary" data-hover-image="${escapeHtml(secondaryImage)}" alt="" decoding="async">
                     </div>
                     <h6 class="fw-bold">${escapeHtml(name)} ${size}</h6>
                     <p class="small text-muted mb-2">${escapeHtml(subtitle)}</p>
@@ -661,48 +675,65 @@
         }
     }
 
-    function isProductsPage() {
-        const file = (window.location.pathname.split('/').pop() || '').toLowerCase();
-        return file === 'products.php' || file === 'products';
-    }
-
-    // Products page only: show each product once, even if it was uploaded
-    // several times in the backend (e.g. "Foaming Face Wash" and
-    // "Foaming Face Wash - Acne" with the same photos). Matches on id, SKU,
-    // URL key, base name (text before " - ") or main image file name.
-    function normalizeProductName(name) {
-        return String(name || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/[.\s]+$/, '');
-    }
-
-    function mainImageFileName(product) {
-        const url = (Array.isArray(product.images) && product.images[0]) || product.imageUrl || '';
-        const file = String(url).split('?')[0].split('/').pop().toLowerCase();
-        if (!file || file.length < 8 || file === 'product.webp') return '';
-        return file;
-    }
-
     function uniqueProducts(products) {
         const seen = new Set();
         return products.filter(product => {
-            const name = normalizeProductName(product.name);
-            const baseName = name.split(' - ')[0].trim();
-            const imageFile = mainImageFileName(product);
-            const keys = [
-                product.id && `id:${product.id}`,
-                product.sku && `sku:${String(product.sku).trim().toLowerCase()}`,
-                (product.urlKey || product.url_key) && `url:${String(product.urlKey || product.url_key).trim().toLowerCase()}`,
-                name && `name:${name}`,
-                baseName && `name:${baseName}`,
-                imageFile && `img:${imageFile}`
-            ].filter(Boolean);
-            if (keys.some(key => seen.has(key))) return false;
+            const keys = Object.entries({ id: product.id, sku: product.sku, url: product.urlKey || product.url_key })
+                .map(([field, value]) => [field, String(value ?? '').trim().toLowerCase()])
+                .filter(([, value]) => value)
+                .map(([field, value]) => `${field}:${value}`);
+            const primaryImage = product.images?.[0] || product.imageUrl || '';
+            const imageFile = primaryImage.split(/[?#]/)[0].split('/').pop().toLowerCase();
+            if (imageFile && !/^(product|logo|placeholder)\./.test(imageFile)) keys.push(`image:${imageFile}`);
+
+            // These products have appeared under multiple catalog URLs.
+            if (keys.some(key => /^(url|sku):(?:nluv01|b-uv-best-sunscreen-gel-spf-50-pa)$/.test(key))) {
+                keys.push('product:uv-best-sunscreen-gel');
+            }
+            if (keys.some(key => /^url:olnatures-advanced-foaming-face-wash(?:es)?$/.test(key))) {
+                keys.push('product:olnatures-foaming-face-wash');
+            }
+            if (!keys.length && product.name) keys.push(`name:${slugify(product.name)}:${slugify(product.size)}`);
+
+            const duplicate = keys.some(key => seen.has(key));
             keys.forEach(key => seen.add(key));
-            return true;
+            return !duplicate;
         });
     }
 
+    function renderAllProductSections(products) {
+        const sections = [
+            ['Sunscreens', /\bsunscreens?\b/],
+            ['Face Washes', /\b(?:face wash(?:es)?|face cleanser(?:s)?)\b/],
+            ['Moisturizers', /\b(?:moisturi[sz]ers?|moisturi[sz]ing|hydrofresh|night cream)\b/],
+            ['Glofine Products', /\bglofine?\b/],
+            ['Hair Care', /\b(?:hair|folilock|shampoo|scalp)\b/],
+            ['Baby Care', /\bbab(?:y|ies)\b/],
+            ['Foot Care', /\b(?:foot|feet)\b/]
+        ].map(([name, match]) => ({ name, match, products: [] }));
+        const otherProducts = { name: 'Other Products', products: [] };
+        const matchingOrder = [...sections.slice(3), ...sections.slice(0, 3)];
+
+        products.forEach(product => {
+            const description = [product.name, product.type, product.category, product.sku, product.urlKey || product.url_key]
+                .map(value => slugify(value).replace(/-/g, ' ')).filter(Boolean).join(' ');
+            const section = matchingOrder.find(entry => entry.match.test(description)) || otherProducts;
+            section.products.push(product);
+        });
+
+        return [...sections, otherProducts].filter(section => section.products.length).map(({ name, products: items }) => {
+            const heading = `all-products-${slugify(name)}`;
+            return `
+                <section class="mt-5" aria-labelledby="${heading}">
+                    <h2 class="h4 border-bottom pb-2 mb-3" id="${heading}">${name}</h2>
+                    <div class="products-grid">${items.map(spotlightStyleProductCard).join('')}</div>
+                </section>`;
+        }).join('');
+    }
+
     function renderIntoGrid(products, targetGrid, targetCount, categoryName) {
-        if (isProductsPage()) {
+        const allProducts = targetGrid.hasAttribute('data-all-products');
+        if (allProducts) {
             products = uniqueProducts(products);
         }
         document.body.classList.remove('dynamic-products-loading');
@@ -712,7 +743,7 @@
         const sidebarTitleEl = document.getElementById('sidebarTitle');
         
         if (titleEl && categoryName) {
-            titleEl.textContent = categoryName;
+            titleEl.textContent = allProducts ? 'All Products' : categoryName;
         }
         if (sidebarTitleEl && categoryName) {
             sidebarTitleEl.textContent = categoryName;
@@ -728,16 +759,20 @@
         populateDynamicFilters(products);
         syncPriceSliderForProducts(products);
         bindPriceInputs();
-        const categoryKey = getCategoryKey();
-        targetGrid.innerHTML = spotlightCollections.has(categoryKey)
-            ? products.map(spotlightStyleProductCard).join('') + spotlightStyleComingSoonCard()
-            : products.map(productCard).join('') + `
+        if (allProducts) {
+            targetGrid.classList.remove('products-grid');
+            targetGrid.innerHTML = renderAllProductSections(products);
+        } else {
+            targetGrid.innerHTML = spotlightCollections.has(getCategoryKey())
+                ? products.map(spotlightStyleProductCard).join('') + spotlightStyleComingSoonCard()
+                : products.map(productCard).join('') + `
                 <div class="product-coming-soon-card" role="status">
                     <div>
                         <span class="product-coming-soon-card__icon" aria-hidden="true">+</span>
                         <h2>More Products Coming Soon</h2>
                     </div>
                 </div>`;
+        }
         if (targetCount) {
             targetCount.textContent = `${products.length} product${products.length !== 1 ? 's' : ''}`;
         }
@@ -864,9 +899,9 @@
                 data-type="${escapeHtml(typeTokens)}">
 
                 <a href="${escapeHtml(detailHref)}">
-                    <div class="product-img-wrap">
-                        <img class="img-primary" src="${escapeHtml(primaryImage)}" alt="${escapeHtml(product.name)}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackImage}';" />
-                        <img class="img-secondary" src="${escapeHtml(secondaryImage)}" alt="${escapeHtml(product.name)} alternate view" loading="lazy" onerror="this.onerror=null;this.src=this.closest('.product-img-wrap').querySelector('.img-primary').src;" />
+                    <div class="product-img-wrap has-pending-alternate">
+                        <img class="img-primary" src="${escapeHtml(primaryImage)}" alt="${escapeHtml(product.name)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${fallbackImage}';" />
+                        <img class="img-secondary" data-hover-image="${escapeHtml(secondaryImage)}" alt="" decoding="async" />
                         <div class="product-hover-popover">
                             <div class="product-hover-popover__title">${escapeHtml(product.name)}</div>
                             <p class="product-hover-popover__text">${escapeHtml(popupText)}</p>

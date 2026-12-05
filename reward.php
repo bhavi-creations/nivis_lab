@@ -293,9 +293,7 @@
         </div>
         <div class="login-card">
           <div class="input-group mb-3 border rounded p-1">
-            <span class="input-group-text bg-white border-0"><img src="https://flagcdn.com/w20/in.png" width="18">
-              +91</span>
-            <input type="text" class="form-control border-0" placeholder="Enter Mobile Number">
+            <input type="tel" class="form-control border-0" placeholder="Enter Mobile Number" aria-label="Mobile number">
           </div>
           <div class="form-check small text-start mb-3">
             <input class="form-check-input" type="checkbox" id="notify" checked>

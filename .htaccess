@@ -28,6 +28,7 @@ SetEnvIf Host "aws.yourdomain.com" IS_AWS=1
 
 # Remove .php extension from URL (301 redirect)
 RewriteCond %{ENV:IS_AWS} !^1$
+RewriteCond %{REQUEST_URI} !/(fetch_category_products|fetch_product_detail)\.php$ [NC]
 RewriteCond %{THE_REQUEST} ^GET\ /[^?\s]+\.php [NC]
 RewriteCond %{REQUEST_URI} ^(.*/)[^/]+\.php$ [NC]
 RewriteRule ^(.*)\.php$ %1$1 [R=301,L,NE]
