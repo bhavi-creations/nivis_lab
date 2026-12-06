@@ -3663,36 +3663,12 @@
 </style>
 
 
-<div class="container" id="homeGoogleReviews">
-    <div class="elfsight-app-c6132dc9-0a06-42b6-ab29-a8d2574860ad"></div>
+<div class="container">
+
+<!-- Elfsight Google Reviews | Untitled Google Reviews -->
+<script src="https://elfsightcdn.com/platform.js" async></script>
+<div class="elfsight-app-8c17be01-a274-45f5-9624-9ee479de203a" data-elfsight-app-lazy></div>
 </div>
-
-<script>
-    (function () {
-        const reviews = document.getElementById('homeGoogleReviews');
-
-        function loadReviews() {
-            const script = document.createElement('script');
-            script.src = 'https://elfsightcdn.com/platform.js';
-            script.async = true;
-            reviews.append(script);
-        }
-
-        if (!('IntersectionObserver' in window)) {
-            loadReviews();
-            return;
-        }
-
-        const observer = new IntersectionObserver(function (entries) {
-            if (entries.some(entry => entry.isIntersecting)) {
-                observer.disconnect();
-                loadReviews();
-            }
-        }, { rootMargin: '400px 0px' });
-
-        observer.observe(reviews);
-    })();
-</script>
 
 
 <?php include 'footer.php'; ?>
