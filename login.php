@@ -180,7 +180,8 @@ unset($_SESSION['auth_error'], $_SESSION['auth_old']);
             }
         }
     </style>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"><link rel="stylesheet" href="assets/css/theme.css?v=3"><link rel="stylesheet" href="assets/css/account-login.css?v=4"><link rel="icon" type="image/webp" sizes="32x32" href="assets/img/favicon-32.webp"><link rel="icon" type="image/webp" sizes="192x192" href="assets/img/favicon-192.webp"><link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png"></head>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"><link rel="stylesheet" href="assets/css/theme.css?v=20"><link rel="stylesheet" href="assets/css/account-login.css?v=4"><link rel="icon" type="image/webp" sizes="32x32" href="assets/img/favicon-32.webp"><link rel="icon" type="image/webp" sizes="192x192" href="assets/img/favicon-192.webp"><link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png"></head>
 
 <body class="nivis-theme nivis-login">
     <main class="card">
