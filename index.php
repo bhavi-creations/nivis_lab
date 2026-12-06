@@ -615,7 +615,7 @@
 
 <div class="container py-5 img_section_container dermat-routine-section">
     <div class="img_section text-center">
-        <h2 class="fw-bold mb-4" style="letter-spacing: 1px; color:white">Build Your Perfect Skin Routine</h2>
+        <h2 class="fw-bold mb-4 concern-section-title" style="letter-spacing: 1px">Build Your Perfect Skin Routine</h2>
 
 
         <div class="d-flex flex-nowrap justify-content-start overflow-auto pb-3 no-scrollbar dermat-concern-row" id="dermatConcernRow">
@@ -1752,7 +1752,7 @@
     </style>
     <div class="container ">
         <div class="img_section text-center text-center">
-            <h2 class="fw-bold mb-4" style="letter-spacing: 1px; color:white">Hair Concern</h2>
+            <h2 class="fw-bold mb-4 concern-section-title" style="letter-spacing: 1px">Hair Concern</h2>
 
 
             <div class="d-flex flex-wrap justify-content-center overflow-auto pb-3 no-scrollbar dermat-concern-row" id="hairConcernRow">

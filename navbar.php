@@ -49,8 +49,8 @@
     <!-- Critical layout CSS: these must load before first paint. -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="./assets/css/style.min.css?v=32">
-    <link rel="stylesheet" href="./assets/css/new_style.min.css?v=41">
-    <link rel="stylesheet" href="./assets/css/theme.min.css?v=21">
+    <link rel="stylesheet" href="./assets/css/new_style.min.css?v=43">
+    <link rel="stylesheet" href="./assets/css/theme.min.css?v=22">
 
     <!-- Non-critical CSS loads without blocking render (icons, fonts, carousel). -->
     <!-- All Google Fonts in one request; this replaces the chained @import lines that were in the CSS files. -->
@@ -345,8 +345,8 @@
             <span class="index_navbar_section__offcanvas-logo">
                 <img src="./assets/img/nivis-labs-international.webp" alt="Nivis Labs International" loading="lazy" decoding="async">
             </span>
-            <button class="index_navbar_section__offcanvas-close" id="navClose">
-                <i class="bi bi-x-lg"></i>
+            <button class="index_navbar_section__offcanvas-close" id="navClose" type="button" aria-label="Close menu">
+                <i class="bi bi-x-lg" aria-hidden="true"></i>
             </button>
         </div>
 

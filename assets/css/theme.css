@@ -883,6 +883,11 @@ body.nivis-theme {
     /* color: #092f46 !important; */
 }
 
+.nivis-theme .concern-section-title,
+.nivis-theme .skin-assessment-panel .skin-title_index {
+    color: var(--nivis-ink) !important;
+}
+
 .nivis-theme h1,
 .nivis-theme .page-title {
     font-size: clamp(48px, 4.5vw, 56px);
