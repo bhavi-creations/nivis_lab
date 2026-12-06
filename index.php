@@ -10,45 +10,58 @@
         margin-top: 0 !important;
     }
 
+    #indexHero.index_img_section {
+        aspect-ratio: auto;
+        cursor: auto;
+    }
+
+    #indexHero .index_img_section__viewport {
+        position: relative;
+        aspect-ratio: 3 / 1;
+        overflow: hidden;
+    }
+
     #indexHero .index_img_section__nav {
         display: inline-flex;
     }
 
     #indexHero .index_img_section__dots {
-        position: absolute;
-        right: 0;
-        bottom: 14px;
-        left: 0;
-        z-index: 15;
         display: flex;
+        flex-wrap: wrap;
         justify-content: center;
         gap: 8px;
+        padding: 8px;
     }
 
     #indexHero .index_img_section__dots button {
-        width: 9px;
-        height: 9px;
+        display: grid;
+        place-items: center;
+        width: 48px;
+        height: 48px;
         padding: 0;
-        overflow: hidden;
-        border: 1px solid rgba(9, 47, 70, .5);
-        border-radius: 50%;
-        background: rgba(255, 255, 255, .7);
-        color: transparent;
-        font-size: 0;
+        border: 0;
+        background: transparent;
         cursor: pointer;
     }
 
-    #indexHero .index_img_section__dots button.active {
+    #indexHero .index_img_section__dots button::before {
+        content: "";
+        box-sizing: border-box;
+        width: 9px;
+        height: 9px;
+        border: 1px solid rgba(9, 47, 70, .5);
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .7);
+    }
+
+    #indexHero .index_img_section__dots button.active::before {
         background: #075563;
         border-color: #075563;
     }
 
     @media (max-width: 767.98px) {
-        #indexHero.index_img_section {
-            height: auto;
-            min-height: 0;
+        #indexHero .index_img_section__viewport {
             aspect-ratio: auto;
-            background: #f3f5f5;
         }
 
         #indexHero .index_img_section__slides {
@@ -92,59 +105,57 @@
         #indexHero .index_img_section__nav--next {
             right: 8px;
         }
-
-        #indexHero .index_img_section__dots {
-            bottom: 10px;
-        }
     }
 
 </style>
 
 <section class="index_img_section" id="indexHero" aria-label="Featured products image slider" aria-roledescription="carousel">
-    <div class="index_img_section__bg"></div>
-    <div class="index_img_section__stripes"></div>
-    <div class="index_img_section__glow"></div>
-    <svg class="index_img_section__rays" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <line class="ray ray-1" x1="820" y1="380" x2="1440" y2="60" />
-        <line class="ray ray-2" x1="820" y1="380" x2="1440" y2="200" />
-        <line class="ray ray-3" x1="820" y1="380" x2="1440" y2="720" />
-        <line class="ray ray-4" x1="820" y1="380" x2="200" y2="800" />
-        <line class="ray ray-1" x1="820" y1="380" x2="100" y2="50" />
-        <line class="ray ray-3" x1="820" y1="380" x2="600" y2="800" />
-    </svg>
-    <div class="index_img_section__slides" id="indexHeroSlides" aria-live="polite">
-        <a class="index_img_section__slide active" href="products.php" data-desktop-product="nivis-labs-korean-moon-light-night-cream" style="--hero-img: url('./assets/img/2.webp');">
-            <picture>
-                <source media="(max-width: 640px)" srcset="./assets/img/1000.webp" width="1254" height="1254" data-alt="Nivis Labs Skin &amp; Hair Wellness for Every Climate">
-                <img class="index_img_section__product" src="./assets/img/2.webp" width="1600" height="500" alt="Nivis Labs Korean Moon Light Night Cream" fetchpriority="high">
-            </picture>
-        </a>
-        <a class="index_img_section__slide" href="products.php" data-desktop-product="nlfc01" data-mobile-product="nivis-labs-korean-moon-light-night-cream">
-            <picture>
-                <source media="(max-width: 640px)" data-srcset="./assets/img/mobile2_jpeg.webp" width="802" height="802" data-alt="Nivis Labs Korean Moon Light Night Cream">
-                <img class="index_img_section__product" data-src="./assets/img/6.webp" width="1600" height="500" alt="Nivis Labs Foot Cream">
-            </picture>
-        </a>
-        <a class="index_img_section__slide" href="products.php">
-            <picture>
-                <source media="(max-width: 640px)" data-srcset="./assets/img/mobile3_jpeg.webp" width="1003" height="1003">
-                <img class="index_img_section__product" data-src="./assets/img/7.webp" width="1600" height="500" alt="Nivis Labs Skincare, Simplified">
-            </picture>
-        </a>
-        <a class="index_img_section__slide" href="products.php" data-mobile-product="nlfc01">
-            <picture>
-                <source media="(max-width: 640px)" data-srcset="./assets/img/mobile4_jpeg.webp" width="1003" height="1003" data-alt="Nivis Labs Foot Cream">
-                <img class="index_img_section__product" data-src="./assets/img/8_jpeg.webp" width="1600" height="500" alt="Nivis Labs Skin &amp; Hair Wellness for Every Climate">
-            </picture>
-        </a>
+    <div class="index_img_section__viewport">
+        <div class="index_img_section__bg"></div>
+        <div class="index_img_section__stripes"></div>
+        <div class="index_img_section__glow"></div>
+        <svg class="index_img_section__rays" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <line class="ray ray-1" x1="820" y1="380" x2="1440" y2="60" />
+            <line class="ray ray-2" x1="820" y1="380" x2="1440" y2="200" />
+            <line class="ray ray-3" x1="820" y1="380" x2="1440" y2="720" />
+            <line class="ray ray-4" x1="820" y1="380" x2="200" y2="800" />
+            <line class="ray ray-1" x1="820" y1="380" x2="100" y2="50" />
+            <line class="ray ray-3" x1="820" y1="380" x2="600" y2="800" />
+        </svg>
+        <div class="index_img_section__slides" id="indexHeroSlides" aria-live="polite">
+            <a class="index_img_section__slide active" href="products.php" data-desktop-product="nivis-labs-korean-moon-light-night-cream" style="--hero-img: url('./assets/img/2.webp');">
+                <picture>
+                    <source media="(max-width: 640px)" srcset="./assets/img/1000.webp" width="1254" height="1254" data-alt="Nivis Labs Skin &amp; Hair Wellness for Every Climate">
+                    <img class="index_img_section__product" src="./assets/img/2.webp" width="1600" height="500" alt="Nivis Labs Korean Moon Light Night Cream" fetchpriority="high">
+                </picture>
+            </a>
+            <a class="index_img_section__slide" href="products.php" data-desktop-product="nlfc01" data-mobile-product="nivis-labs-korean-moon-light-night-cream">
+                <picture>
+                    <source media="(max-width: 640px)" data-srcset="./assets/img/mobile2_jpeg.webp" width="802" height="802" data-alt="Nivis Labs Korean Moon Light Night Cream">
+                    <img class="index_img_section__product" data-src="./assets/img/6.webp" width="1600" height="500" alt="Nivis Labs Foot Cream">
+                </picture>
+            </a>
+            <a class="index_img_section__slide" href="products.php">
+                <picture>
+                    <source media="(max-width: 640px)" data-srcset="./assets/img/mobile3_jpeg.webp" width="1003" height="1003">
+                    <img class="index_img_section__product" data-src="./assets/img/7.webp" width="1600" height="500" alt="Nivis Labs Skincare, Simplified">
+                </picture>
+            </a>
+            <a class="index_img_section__slide" href="products.php" data-mobile-product="nlfc01">
+                <picture>
+                    <source media="(max-width: 640px)" data-srcset="./assets/img/mobile4_jpeg.webp" width="1003" height="1003" data-alt="Nivis Labs Foot Cream">
+                    <img class="index_img_section__product" data-src="./assets/img/8_jpeg.webp" width="1600" height="500" alt="Nivis Labs Skin &amp; Hair Wellness for Every Climate">
+                </picture>
+            </a>
+        </div>
+        <button type="button" class="index_img_section__nav index_img_section__nav--prev" id="classicHeroPrev" aria-label="Previous image">
+            <i class="bi bi-chevron-left" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="index_img_section__nav index_img_section__nav--next" id="classicHeroNext" aria-label="Next image">
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </button>
     </div>
-    <button type="button" class="index_img_section__nav index_img_section__nav--prev" id="classicHeroPrev" aria-label="Previous image">
-        <i class="bi bi-chevron-left" aria-hidden="true"></i>
-    </button>
-    <button type="button" class="index_img_section__nav index_img_section__nav--next" id="classicHeroNext" aria-label="Next image">
-        <i class="bi bi-chevron-right" aria-hidden="true"></i>
-    </button>
-    <div class="index_img_section__dots" id="classicHeroDots" aria-label="Image slider navigation"></div>
+    <div class="index_img_section__dots" id="classicHeroDots" role="group" aria-label="Image slider navigation"></div>
 </section>
 
 <script>
@@ -155,7 +166,7 @@
         if (!hero || !slides.length || !dotsWrap) return;
 
         dotsWrap.innerHTML = slides.map((_, index) =>
-            `<button type="button" aria-label="Show image ${index + 1}">${index + 1}</button>`
+            `<button type="button" aria-label="Show image ${index + 1}"></button>`
         ).join('');
         const dots = Array.from(dotsWrap.querySelectorAll('button'));
         const posters = slides.map(slide => {
