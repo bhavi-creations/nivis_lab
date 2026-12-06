@@ -1979,7 +1979,6 @@
         position: absolute;
         inset: 0;
         display: flex;
-        transition: transform .9s ease-in-out;
         will-change: transform;
     }
 
@@ -2016,12 +2015,6 @@
         width: 14px;
         border-radius: 3px;
         background: #082f49;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .nivis_index_third_section #spotlightProductCarousel .spotlight-image-slider .spotlight-slides {
-            transition: none;
-        }
     }
 </style>
 
@@ -3197,6 +3190,10 @@
 <script>
     $(document).ready(function() {
         const spotlightCarousel = $('#spotlightProductCarousel');
+        const SPOTLIGHT_IMAGE_INTERVAL_MS = 2500;
+        const SPOTLIGHT_SLIDE_MS = 400;
+        const spotlightReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let spotlightImageTimer;
         let lastSpotlightSnapshot = null;
         let spotlightRequestPending = false;
 
@@ -3230,7 +3227,7 @@
             // forward into the first one instead of rewinding back through all of them.
             const loopImages = slideImages.length > 1 ? [...slideImages, slideImages[0]] : slideImages;
             const slidesHtml = loopImages.map((image, index) => `
-                <img class="spotlight-slide" ${index === 0 || index === slideImages.length ? 'src' : 'data-src'}="${escapeSpotlightHtml(image)}" alt="${index >= slideImages.length ? '' : `${escapeSpotlightHtml(product.name || 'Product')}${index ? ` view ${index + 1}` : ''}`}"${index >= slideImages.length ? ' aria-hidden="true"' : ''} ${index === 0 || index === slideImages.length ? 'loading="lazy"' : ''} decoding="async" onerror="this.onerror=null;this.src='${fallbackImage}';">
+                <img class="spotlight-slide" ${index === 0 ? 'src' : 'data-src'}="${escapeSpotlightHtml(image)}" alt="${index >= slideImages.length ? '' : `${escapeSpotlightHtml(product.name || 'Product')}${index ? ` view ${index + 1}` : ''}`}"${index >= slideImages.length ? ' aria-hidden="true"' : ''} ${index === 0 ? 'loading="lazy"' : ''} decoding="async" onerror="this.onerror=null;this.src='${fallbackImage}';">
             `).join('');
             const dotsHtml = slideImages.length > 1 ?
                 `<div class="spotlight-slide-dots">${slideImages.map((_, index) => `<span class="${index === 0 ? 'is-active' : ''}"></span>`).join('')}</div>` :
@@ -3279,7 +3276,7 @@
                 slidesToScroll: 1,
                 autoplay: true,
                 // Slow enough that each card's image slider is visible before the cards move on.
-                autoplaySpeed: 4000,
+                autoplaySpeed: 3000,
                 speed: 450,
                 responsive: [{
                         breakpoint: 1024,
@@ -3348,12 +3345,8 @@
                     spotlightCarousel.slick('slickPause');
                 }
             }
+            restartSpotlightImageTimer();
         }
-
-        loadSpotlightProducts();
-        window.setInterval(function() {
-            if (!document.hidden) loadSpotlightProducts();
-        }, 60000);
 
         spotlightCarousel.on('mouseenter focusin', function() {
             if (spotlightCarousel.hasClass('slick-initialized')) {
@@ -3365,6 +3358,7 @@
             if (!this.matches(':hover') && !this.contains(document.activeElement) &&
                 spotlightCarousel.hasClass('slick-initialized')) {
                 spotlightCarousel.slick('slickPlay');
+                restartSpotlightImageTimer();
             }
         });
 
@@ -3422,37 +3416,40 @@
             this.classList.remove('is-hovered');
         });
 
-        // Each spotlight card cycles through all of its product images with a slide animation.
-        // Slides 0..count-1 are the real images; slide `count` is the copy of the first one.
-        const SPOTLIGHT_SLIDE_MS = 900;
-
-        const spotlightReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
         function setSpotlightTrack(track, index, animate) {
-            track.style.transition = animate && !spotlightReducedMotion.matches ?`transform ${SPOTLIGHT_SLIDE_MS}ms ease-in-out` : 'none';
+            track.style.transition = animate && !spotlightReducedMotion.matches ? `transform ${SPOTLIGHT_SLIDE_MS}ms ease-in-out` : 'none';
             track.style.transform = `translateX(-${index * 100}%)`;
         }
 
-        function advanceSpotlightSlide(slider) {
+        function getSpotlightImageSliders() {
+            const selector = spotlightCarousel.hasClass('slick-initialized') ?
+                '.slick-active .spotlight-image-slider' : '.spotlight-image-slider';
+            return Array.from(spotlightCarousel[0]?.querySelectorAll(selector) ?? []);
+        }
+
+        function prepareSpotlightSlide(slider) {
             const count = Number(slider.dataset.slideCount) || 1;
             const track = slider.querySelector('.spotlight-slides');
-            if (!track || count < 2) return;
+            if (!track || count < 2) return null;
 
-            let current = Number(slider.dataset.slideIndex) || 0;
-            // If the previous step ended on the copy, jump back to the real first image unseen.
-            if (current >= count) {
-                current = 0;
+            const current = Number(slider.dataset.slideIndex) || 0;
+            const next = (current % count) + 1;
+            const image = track.children[next];
+            if (!image) return null;
+
+            if (image.dataset.src) {
+                image.src = image.dataset.src;
+                delete image.dataset.src;
+            }
+            return { slider, track, count, current, next, image };
+        }
+
+        function advanceSpotlightSlide({ slider, track, count, current, next }) {
+            // The last slide is a copy of the first image for a seamless loop.
+            if (current === count) {
                 setSpotlightTrack(track, 0, false);
                 void track.offsetWidth;
             }
-
-            const next = current + 1;
-            const nextImage = track.children[next];
-            if (nextImage?.dataset.src) {
-                nextImage.src = nextImage.dataset.src;
-                delete nextImage.dataset.src;
-            }
-            if (!nextImage?.complete || !nextImage.naturalWidth) return;
 
             slider.dataset.slideIndex = String(next);
             setSpotlightTrack(track, next, true);
@@ -3470,14 +3467,41 @@
             }
         }
 
-        window.setInterval(function() {
+        function advanceSpotlightSlides() {
             const carousel = spotlightCarousel[0];
             if (document.hidden || !carousel) return;
             const bounds = carousel.getBoundingClientRect();
             if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) return;
-            const visibleSlides = carousel.querySelectorAll('.slick-active .spotlight-image-slider');
-            (visibleSlides.length ? visibleSlides : carousel.querySelectorAll('.spotlight-image-slider')).forEach(advanceSpotlightSlide);
-        }, 3000);
+
+            const slides = getSpotlightImageSliders().map(prepareSpotlightSlide).filter(Boolean);
+            // Keep the group on its current images while any next image is still loading.
+            if (slides.some(({ image }) => !image.complete)) return;
+
+            const readySlides = slides.filter(({ image }) => image.naturalWidth > 0);
+            readySlides.forEach(advanceSpotlightSlide);
+            readySlides.forEach(({ slider }) => prepareSpotlightSlide(slider));
+        }
+
+        function restartSpotlightImageTimer() {
+            window.clearInterval(spotlightImageTimer);
+            const sliders = getSpotlightImageSliders();
+            if (!sliders.length) return;
+            const bounds = spotlightCarousel[0].getBoundingClientRect();
+            if (bounds.bottom > -200 && bounds.top < window.innerHeight + 200) {
+                sliders.forEach(prepareSpotlightSlide);
+            }
+            spotlightImageTimer = window.setInterval(advanceSpotlightSlides, SPOTLIGHT_IMAGE_INTERVAL_MS);
+        }
+
+        spotlightCarousel.on('beforeChange', function() {
+            window.clearInterval(spotlightImageTimer);
+        });
+        spotlightCarousel.on('afterChange breakpoint', restartSpotlightImageTimer);
+
+        loadSpotlightProducts();
+        window.setInterval(function() {
+            if (!document.hidden) loadSpotlightProducts();
+        }, 60000);
 
         // 2. Countdown Timer Logic
         function startTimer(duration) {
