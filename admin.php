@@ -96,7 +96,7 @@
 </div>
 
 <!-- GraphQL Client Script -->
-<script src="./assets/js/graphql-client.js"></script>
+<script src="./assets/js/graphql-client.js?v=10"></script>
 
 <script>
 // जब page load हो, तो GraphQL से data fetch करें

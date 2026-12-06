@@ -44,26 +44,39 @@
     </script>
     <?php endif; ?>
 
-    <!-- Bootstrap 5 -->
+    <!-- Critical layout CSS: these must load before first paint. -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <!-- Bootstrap Icons -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./assets/css/style.css?v=30">
+    <link rel="stylesheet" href="./assets/css/new_style.css?v=38">
+    <link rel="stylesheet" href="./assets/css/theme.css?v=20">
 
-    <link rel="stylesheet" href="./assets/css/style.css?v=29">
+    <!-- Non-critical CSS loads without blocking render (icons, fonts, carousel). -->
+    <!-- All Google Fonts in one request; this replaces the chained @import lines that were in the CSS files. -->
+    <link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&family=Inter:wght@400;500&family=Manrope:wght@500;600;700&family=Bai+Jamjuree:wght@200;300;400;500;600;700&family=Plus+Jakarta+Sans:wght@200..800&display=swap" />
+    <link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
     <?php if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'index.php'): ?>
     <!-- Slick carousels are only used on the home page. -->
-    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" />
-    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css" />
+    <link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" />
+    <link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css" />
     <?php endif; ?>
-    <link rel="stylesheet" href="./assets/css/new_style.css?v=37">
-    <link rel="stylesheet" href="./assets/css/theme.css?v=19">
-    <link rel="stylesheet" href="./assets/css/skin-experience.css?v=6">
-    <link rel="stylesheet" href="./assets/css/product-pricing.css?v=5">
-    <link rel="stylesheet" href="./assets/css/order-tracking.css?v=1">
-    <script src="./assets/js/product-pricing.js?v=6"></script>
+    <noscript>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&family=Inter:wght@400;500&family=Manrope:wght@500;600;700&family=Bai+Jamjuree:wght@200;300;400;500;600;700&family=Plus+Jakarta+Sans:wght@200..800&display=swap" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css" />
+    </noscript>
+
+    <!-- Small CSS/JS files are inlined so they cost no extra network request.
+         Edit the files in assets/ as before; they are read here on every page load. -->
+    <style><?php
+        foreach (['skin-experience.css', 'product-pricing.css', 'order-tracking.css'] as $inlineCss) {
+            readfile(__DIR__ . '/assets/css/' . $inlineCss);
+            echo "\n";
+        }
+    ?></style>
+    <script><?php readfile(__DIR__ . '/assets/js/product-pricing.js'); ?></script>
 
     <style>
         /* A global "button:hover { background:#7d0c14 }" rule turned these navbar buttons

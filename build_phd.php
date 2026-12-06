@@ -71,7 +71,8 @@
       padding: 40px;
     }
   </style>
-  <link rel="stylesheet" href="./assets/css/theme.css?v=3">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Manrope:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="./assets/css/theme.css?v=4">
 </head>
 
 <body class="nivis-theme">
