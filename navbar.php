@@ -49,7 +49,7 @@
     <!-- Critical layout CSS: these must load before first paint. -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="./assets/css/style.min.css?v=32">
-    <link rel="stylesheet" href="./assets/css/new_style.min.css?v=40">
+    <link rel="stylesheet" href="./assets/css/new_style.min.css?v=41">
     <link rel="stylesheet" href="./assets/css/theme.min.css?v=21">
 
     <!-- Non-critical CSS loads without blocking render (icons, fonts, carousel). -->
