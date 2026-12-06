@@ -34,17 +34,9 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <?php
-    require_once __DIR__ . '/backend_config.php';
-    $isStorefrontHome = basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'index.php';
-    $storefrontFonts = 'https://fonts.googleapis.com/css2?family=Bai+Jamjuree:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700'
-        . '&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700;800'
-        . '&family=Inter:wght@400;500&family=Manrope:wght@500;600;700'
-        . '&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap';
-    $storefrontFonts = htmlspecialchars($storefrontFonts, ENT_QUOTES, 'UTF-8');
-    ?>
+    <?php require_once __DIR__ . '/backend_config.php'; ?>
     <link rel="preconnect" href="<?= htmlspecialchars(EVERSHOP_ASSET_BASE_URL, ENT_QUOTES, 'UTF-8') ?>">
-    <?php if ($isStorefrontHome): ?>
+    <?php if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'index.php'): ?>
     <script>
         window.nivisHomeCatalogRequest = fetch('fetch_category_products.php?category=all', {
             headers: { Accept: 'application/json' }
@@ -56,41 +48,22 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
     <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
-    <?php if ($isStorefrontHome): ?>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'">
-    <link rel="preload" as="style" href="<?= $storefrontFonts ?>" onload="this.rel='stylesheet'">
-    <noscript>
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-        <link rel="stylesheet" href="<?= $storefrontFonts ?>">
-    </noscript>
-    <?php else: ?>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="<?= $storefrontFonts ?>">
-    <?php endif; ?>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-    <link rel="stylesheet" href="./assets/css/style.css?v=30">
-    <?php if ($isStorefrontHome): ?>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css" media="print" onload="this.media='all'">
-    <noscript>
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css">
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css">
-    </noscript>
+    <link rel="stylesheet" href="./assets/css/style.css?v=29">
+    <?php if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'index.php'): ?>
+    <!-- Slick carousels are only used on the home page. -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css" />
     <?php endif; ?>
     <link rel="stylesheet" href="./assets/css/new_style.css?v=37">
-    <link rel="stylesheet" href="./assets/css/theme.css?v=20">
+    <link rel="stylesheet" href="./assets/css/theme.css?v=19">
     <link rel="stylesheet" href="./assets/css/skin-experience.css?v=6">
-    <?php if ($isStorefrontHome): ?>
-    <link rel="stylesheet" href="./assets/css/product-pricing.css?v=5" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="./assets/css/product-pricing.css?v=5"></noscript>
-    <!-- Keep the navbar tracking styles and pricing helper available immediately. -->
-    <style><?php readfile(__DIR__ . '/assets/css/order-tracking.css'); ?></style>
-    <script><?php readfile(__DIR__ . '/assets/js/product-pricing.js'); ?></script>
-    <?php else: ?>
     <link rel="stylesheet" href="./assets/css/product-pricing.css?v=5">
     <link rel="stylesheet" href="./assets/css/order-tracking.css?v=1">
     <script src="./assets/js/product-pricing.js?v=6"></script>
-    <?php endif; ?>
 
     <style>
         /* A global "button:hover { background:#7d0c14 }" rule turned these navbar buttons
