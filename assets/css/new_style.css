@@ -5375,8 +5375,9 @@
 
 
 .new_navbr_section__mobile_plus {
-    width: 29px;
-    height: 29px;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
 
     display: flex;
 
@@ -5387,7 +5388,7 @@
 
     color: #e2b373;
 
-    font-size: 18px;
+    font-size: 24px;
 }
 
 

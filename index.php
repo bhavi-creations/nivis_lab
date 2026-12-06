@@ -1979,7 +1979,7 @@
         position: absolute;
         inset: 0;
         display: flex;
-        transition: transform .6s ease-in-out;
+        transition: transform .9s ease-in-out;
         will-change: transform;
     }
 
@@ -3424,7 +3424,7 @@
 
         // Each spotlight card cycles through all of its product images with a slide animation.
         // Slides 0..count-1 are the real images; slide `count` is the copy of the first one.
-        const SPOTLIGHT_SLIDE_MS = 600;
+        const SPOTLIGHT_SLIDE_MS = 900;
 
         const spotlightReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -3477,7 +3477,7 @@
             if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) return;
             const visibleSlides = carousel.querySelectorAll('.slick-active .spotlight-image-slider');
             (visibleSlides.length ? visibleSlides : carousel.querySelectorAll('.spotlight-image-slider')).forEach(advanceSpotlightSlide);
-        }, 1800);
+        }, 3000);
 
         // 2. Countdown Timer Logic
         function startTimer(duration) {

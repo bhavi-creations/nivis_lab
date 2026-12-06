@@ -7,6 +7,11 @@
 </div>
 
 <style>
+  .product-detail-page .info-tabs {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
   .product-detail-page .benefit-icon {
     font-size: 18px;
   }

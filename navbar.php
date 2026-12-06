@@ -48,8 +48,8 @@
 
     <!-- Critical layout CSS: these must load before first paint. -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="./assets/css/style.min.css?v=31">
-    <link rel="stylesheet" href="./assets/css/new_style.min.css?v=39">
+    <link rel="stylesheet" href="./assets/css/style.min.css?v=32">
+    <link rel="stylesheet" href="./assets/css/new_style.min.css?v=40">
     <link rel="stylesheet" href="./assets/css/theme.min.css?v=21">
 
     <!-- Non-critical CSS loads without blocking render (icons, fonts, carousel). -->
@@ -362,7 +362,7 @@
             <!-- CATEGORY -->
             <li class="index_navbar_section__mob-item" data-has-sub="true">
                 <div class="index_navbar_section__mob-row">
-                    <a href="products.php" class="index_navbar_section__mob-label" style="color: inherit; text-decoration: none;">Category</a>
+                    <a href="products.php" class="index_navbar_section__mob-label" style="color: inherit; text-decoration: none;">All Products</a>
                     <span class="index_navbar_section__mob-plus"><i class="bi bi-plus"></i></span>
                 </div>
                 <ul class="index_navbar_section__mob-sub" id="navbarCategoryMobile">
@@ -512,7 +512,7 @@
                             <a href="products.php"
                                 class="new_navbr_section__link">
 
-                                CATEGORY
+                                ALL PRODUCTS
 
                             </a>
 
@@ -900,7 +900,7 @@
 
                         <a href="products.php" class="new_navbr_section__mobile_label"
                             style="color: inherit; text-decoration: none;">
-                            Category
+                            All Products
                         </a>
 
                         <span class="new_navbr_section__mobile_plus">
