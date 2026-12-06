@@ -48,9 +48,9 @@
 
     <!-- Critical layout CSS: these must load before first paint. -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="./assets/css/style.css?v=30">
-    <link rel="stylesheet" href="./assets/css/new_style.css?v=38">
-    <link rel="stylesheet" href="./assets/css/theme.css?v=20">
+    <link rel="stylesheet" href="./assets/css/style.min.css?v=31">
+    <link rel="stylesheet" href="./assets/css/new_style.min.css?v=39">
+    <link rel="stylesheet" href="./assets/css/theme.min.css?v=21">
 
     <!-- Non-critical CSS loads without blocking render (icons, fonts, carousel). -->
     <!-- All Google Fonts in one request; this replaces the chained @import lines that were in the CSS files. -->
