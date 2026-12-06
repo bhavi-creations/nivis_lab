@@ -3571,7 +3571,7 @@
                 <div class="trust-feature-item">
                     <div class="trust-icon-box">
                         <!-- <span class="fda-text">FDA</span> -->
-                         <img loading="lazy" decoding="async" src="./assets/img/fdx.webp" alt="fdx" class="img-fluid">
+                         <img loading="lazy" decoding="async" src="./assets/img/fdx.png" alt="fdx" class="img-fluid">
                     </div>
                     <p class="trust-feature-title">Indian FDA Approved</p>
                 </div>
@@ -3591,7 +3591,7 @@
                             <line x1="48" y1="29" x2="53" y2="25"></line>
                         </svg> -->
 
-                            <img loading="lazy" decoding="async" src="./assets/img/dermatologically-tested.webp" alt="fdx" class="img-fluid">
+                            <img loading="lazy" decoding="async" src="./assets/img/dermatologically-tested.png" alt="fdx" class="img-fluid">
                     </div>
                     <p class="trust-feature-title">Dermatologically Tested</p>
                 </div>
@@ -3609,7 +3609,7 @@
                             <circle cx="48" cy="62" r="2"></circle>
                             <line x1="9" y1="57" x2="69" y2="31"></line>
                         </svg> -->
-                            <img loading="lazy" decoding="async" src="./assets/img/no-toxic-chemicals.webp" alt="fdx" class="img-fluid">
+                            <img loading="lazy" decoding="async" src="./assets/img/no-toxic-chemicals.png" alt="fdx" class="img-fluid">
                     </div>
                     <p class="trust-feature-title">No Toxic Chemicals</p>
                 </div>
@@ -3627,7 +3627,7 @@
                             <path d="M62 61c-7 7-15 10-24 10-11 0-20-5-26-13"></path>
                             <polyline points="17,66 12,58 21,56"></polyline>
                         </svg> -->
-                            <img loading="lazy" decoding="async" src="./assets/img/plastic-positive.webp" alt="fdx" class="img-fluid">
+                            <img loading="lazy" decoding="async" src="./assets/img/plastic-positive.png" alt="fdx" class="img-fluid">
                     </div>
                     <p class="trust-feature-title">Plastic Positive</p>
                 </div>
