@@ -123,7 +123,7 @@
 
                 <img class="nivis_footer_new_section__column_logo"
                     src="./assets/img/new_logo_head.webp"
-                    width="360" height="360" loading="lazy" decoding="async"
+                    width="200" height="200" loading="lazy" decoding="async"
                     alt="Nivis Labs International">
 
 
@@ -402,7 +402,7 @@
 
             <img class="nivis_footer_new_section__brand_logo"
                 src="./assets/img/nivis-labs-international.webp"
-                width="700" height="203" loading="lazy" decoding="async"
+                width="500" height="145" loading="lazy" decoding="async"
                 alt="Nivis Labs International">
 
             <!-- <p>
