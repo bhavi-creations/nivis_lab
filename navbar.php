@@ -68,8 +68,8 @@
     <?php endif; ?>
 
     <!-- Critical layout CSS: these must load before first paint. -->
-    <link rel="stylesheet" href="./assets/vendor/bootstrap-5.3.3.min.css?v=5.3.3">
-    <link rel="stylesheet" href="./assets/css/storefront.min.css?v=<?= filemtime(__DIR__ . '/assets/css/storefront.min.css') ?>">
+    <link rel="stylesheet" href="./assets/vendor/bootstrap-5.3.3.min.css?v=5.3.3-2">
+    <link rel="stylesheet" href="./assets/css/storefront.min.css?v=<?= filemtime(__DIR__ . '/assets/css/storefront.min.css') ?>-2">
 
     <!-- Non-critical CSS loads without blocking render (icons, fonts, carousel). -->
     <!-- All Google Fonts in one request; this replaces the chained @import lines that were in the CSS files. -->

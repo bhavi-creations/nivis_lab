@@ -2088,7 +2088,7 @@ foreach (['all', 'acne', 'anti-ageing', 'dehydration', 'grey-hair', 'thin-hair',
 
 
 <!-- Preserve Bootstrap's homepage cascade order using the stylesheet already loaded in the head. -->
-<link rel="stylesheet" href="./assets/vendor/bootstrap-5.3.3.min.css?v=5.3.3">
+<link rel="stylesheet" href="./assets/vendor/bootstrap-5.3.3.min.css?v=5.3.3-2">
 <section class="trust-features-section">
     <div class="container">
         <div class="row g-4 justify-content-center">

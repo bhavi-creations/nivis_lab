@@ -8,21 +8,6 @@ RewriteRule ^checkout/$ %1checkout [R=301,L,NE,NC]
 RewriteRule (^|/)\.git(?:/|$) - [F,L,NC]
 RewriteRule ^(?:cache|private|storage|tools|tests|vendor|\.vscode)(?:/|$) - [F,L,NC]
 
-# Serve the build's compressed CSS where the client accepts it.
-<IfModule mod_headers.c>
-    RewriteCond %{HTTP:Accept-Encoding} (^|,)[[:space:]]*gzip[[:space:]]*(,|$) [NC]
-    RewriteCond %{REQUEST_FILENAME}.gz -f
-    RewriteRule ^(assets/(?:css/storefront\.min\.css|vendor/bootstrap-5\.3\.3\.min\.css))$ $1.gz [L,E=no-gzip:1]
-
-    <FilesMatch "\.css(?:\.gz)?$">
-        Header merge Vary Accept-Encoding
-    </FilesMatch>
-    <FilesMatch "\.css\.gz$">
-        ForceType text/css
-        Header set Content-Encoding gzip
-    </FilesMatch>
-</IfModule>
-
 # ============================================
 # ENVIRONMENT-BASED CONFIGURATION
 # ============================================
