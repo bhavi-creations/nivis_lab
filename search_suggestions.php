@@ -7,9 +7,10 @@ header("Access-Control-Allow-Origin: *");
 header("Content-Type: application/json");
 
 require_once __DIR__ . '/backend_config.php';
+require_once __DIR__ . '/public_catalog_cache.php';
 
-$queryText = trim($_GET["q"] ?? "");
-$limit = max(1, min(12, (int) ($_GET["limit"] ?? 10)));
+$queryText = is_string($_GET["q"] ?? null) ? trim($_GET["q"]) : "";
+$limit = max(1, min(12, (int) (is_scalar($_GET["limit"] ?? null) ? $_GET["limit"] : 10)));
 
 function searchJsonExit($payload)
 {
@@ -54,11 +55,11 @@ function searchImageUrl($url)
         return "./assets/img/product.webp";
     }
 
-    if (preg_match('/^https?:\/\//i', $url) || strpos($url, "./") === 0 || strpos($url, "/") === 0) {
+    if (preg_match('#^(?:https?:)?//#i', $url) || str_starts_with($url, './') || str_starts_with($url, '/assets/img/')) {
         return $url;
     }
 
-    return EVERSHOP_ASSET_BASE_URL . $url;
+    return EVERSHOP_ASSET_BASE_URL . '/' . ltrim($url, '/');
 }
 
 function searchGraphqlRequest($query)
@@ -82,23 +83,11 @@ function searchGraphqlRequest($query)
     curl_setopt_array($ch, $options);
     $response = curl_exec($ch);
 
-    if (curl_errno($ch)) {
-        $error = curl_error($ch);
-
-        if (stripos($error, "ssl") !== false || stripos($error, "certificate") !== false) {
-            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-            curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
-            $response = curl_exec($ch);
-        }
-
-        if (curl_errno($ch)) {
-            $error = curl_error($ch);
-            curl_close($ch);
-            return ["error" => $error];
-        }
-    }
-
+    $status = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
     curl_close($ch);
+    if ($response === false || $status !== 200) {
+        return ["error" => "Catalog request failed"];
+    }
     $decoded = json_decode($response, true);
 
     return is_array($decoded) ? $decoded : ["error" => "Invalid JSON from backend"];
@@ -173,7 +162,7 @@ function categoryItem($category)
     ];
 }
 
-if ($queryText === "") {
+if ($queryText === "" || strlen($queryText) > 256) {
     searchJsonExit(["query" => "", "items" => []]);
 }
 
@@ -206,12 +195,11 @@ $graphqlQuery = '{
     }
 }';
 
-$result = searchGraphqlRequest($graphqlQuery);
-
-if (!empty($result["error"]) || !empty($result["errors"])) {
-    $message = !empty($result["error"]) ? $result["error"] : json_encode($result["errors"]);
-    searchJsonExit(["query" => $queryText, "items" => [], "error" => "Unable to search backend: " . $message]);
-}
+$searchCachePath = __DIR__ . '/cache/catalog-search-' . hash('sha256', EVERSHOP_GRAPHQL_URL . $graphqlQuery) . '.json';
+$result = cachedPublicCatalog($searchCachePath, NIVIS_CATALOG_CACHE_TTL, static function () use ($graphqlQuery) {
+    $result = searchGraphqlRequest($graphqlQuery);
+    return empty($result['error']) && empty($result['errors']) && isset($result['data']) ? $result : null;
+});
 
 $needle = searchNeedle($queryText);
 $needleSlug = searchSlug($queryText);
@@ -237,9 +225,9 @@ foreach (($result["data"]["products"]["items"] ?? []) as $product) {
 
 // Include locally cached products too, so names like "Foot Cream" are
 // searchable even when the backend GraphQL result omits that product.
-$productCachePath = __DIR__ . "/cache/category-products-v15-all.json";
-if (is_file($productCachePath)) {
-    $productCache = json_decode(file_get_contents($productCachePath), true);
+$productCachePath = __DIR__ . '/cache/category-products-' . NIVIS_CATEGORY_CACHE_VERSION . '-all.json';
+$productCache = readPublicCatalogJson($productCachePath);
+if ($productCache !== null) {
     foreach (($productCache["products"] ?? []) as $product) {
         $haystack = productSearchText($product);
         $haystackSlug = searchSlug($haystack);
@@ -248,6 +236,10 @@ if (is_file($productCachePath)) {
             $items[] = productItem($product);
         }
     }
+}
+
+if ($result === null && $productCache === null) {
+    searchJsonExit(['query' => $queryText, 'items' => [], 'error' => 'Unable to search the catalog right now.']);
 }
 
 $uniqueItems = [];

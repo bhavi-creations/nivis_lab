@@ -95,9 +95,6 @@
     </div>
 </div>
 
-<!-- GraphQL Client Script -->
-<script src="./assets/js/graphql-client.js?v=10"></script>
-
 <script>
 // जब page load हो, तो GraphQL से data fetch करें
 document.addEventListener('DOMContentLoaded', async () => {
@@ -149,6 +146,20 @@ async function loadAllProducts() {
 }
 
 // Products को Display करें
+function escapeAdminProduct(value) {
+    return String(value ?? '').replace(/[&<>"']/g, character => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[character]));
+}
+
+function adminProductImage(value) {
+    try {
+        const image = new URL(value, document.baseURI);
+        if (image.protocol === 'https:' || image.protocol === 'http:') return image.href;
+    } catch {}
+    return './assets/img/product.webp';
+}
+
 function displayProducts(products) {
     const container = document.getElementById('products-container');
     
@@ -160,19 +171,22 @@ function displayProducts(products) {
     container.innerHTML = products.map(product => `
         <div class="col-md-4 col-lg-3">
             <div class="product-card">
-                <img loading="lazy" decoding="async" src="${product.imageUrl}" alt="${product.name}" onerror="this.src='https://placehold.co/200x150/ccc/999?text=No+Image'">
-                <h6 class="card-title">${product.name}</h6>
-                <p class="text-muted small">${product.description}</p>
+                <img loading="lazy" decoding="async" src="${escapeAdminProduct(adminProductImage(product.imageUrl))}" alt="${escapeAdminProduct(product.name)}" onerror="this.onerror=null;this.src='https://placehold.co/200x150/ccc/999?text=No+Image'">
+                <h6 class="card-title">${escapeAdminProduct(product.name)}</h6>
+                <p class="text-muted small">${escapeAdminProduct(product.description)}</p>
                 <div class="d-flex justify-content-between align-items-center">
-                    <span class="badge bg-info">${product.category}</span>
-                    <strong>₹${product.price}</strong>
+                    <span class="badge bg-info">${escapeAdminProduct(product.category)}</span>
+                    <strong>₹${escapeAdminProduct(product.price)}</strong>
                 </div>
-                <button class="btn btn-sm btn-success mt-2 w-100" onclick="addProductToCart('${product.id}', '${product.name}')">
+                <button class="btn btn-sm btn-success mt-2 w-100" data-admin-product-id="${escapeAdminProduct(product.id)}" data-admin-product-name="${escapeAdminProduct(product.name)}">
                     Add to Cart
                 </button>
             </div>
         </div>
     `).join('');
+    container.querySelectorAll('[data-admin-product-id]').forEach(button => {
+        button.addEventListener('click', () => addProductToCart(button.dataset.adminProductId, button.dataset.adminProductName));
+    });
 }
 
 // Cart में Add करें
@@ -205,6 +219,5 @@ function showMessage(message, type) {
 }
 </script>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

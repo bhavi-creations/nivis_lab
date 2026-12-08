@@ -2,7 +2,26 @@
 RewriteEngine On
 
 # Keep the checkout route canonical without a trailing slash.
-RewriteRule ^checkout/$ /checkout [R=301,L,NC]
+RewriteCond %{REQUEST_URI} ^(.*/)checkout/$ [NC]
+RewriteRule ^checkout/$ %1checkout [R=301,L,NE,NC]
+
+RewriteRule (^|/)\.git(?:/|$) - [F,L,NC]
+RewriteRule ^(?:cache|private|storage|tools|tests|vendor|\.vscode)(?:/|$) - [F,L,NC]
+
+# Serve the build's compressed CSS where the client accepts it.
+<IfModule mod_headers.c>
+    RewriteCond %{HTTP:Accept-Encoding} (^|,)[[:space:]]*gzip[[:space:]]*(,|$) [NC]
+    RewriteCond %{REQUEST_FILENAME}.gz -f
+    RewriteRule ^(assets/(?:css/storefront\.min\.css|vendor/bootstrap-5\.3\.3\.min\.css))$ $1.gz [L,E=no-gzip:1]
+
+    <FilesMatch "\.css(?:\.gz)?$">
+        Header merge Vary Accept-Encoding
+    </FilesMatch>
+    <FilesMatch "\.css\.gz$">
+        ForceType text/css
+        Header set Content-Encoding gzip
+    </FilesMatch>
+</IfModule>
 
 # ============================================
 # ENVIRONMENT-BASED CONFIGURATION
@@ -66,21 +85,23 @@ AddDefaultCharset UTF-8
 
 # Keep dynamic PHP pages and product responses out of browser caches.
 <IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header onsuccess unset X-Powered-By
+    Header always unset X-Powered-By
     <FilesMatch "\.php$">
-        Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
-        Header set Pragma "no-cache"
-        Header set Expires "0"
+        Header onsuccess unset Cache-Control
+        Header always set Cache-Control "private, no-store, max-age=0"
+        Header always set Pragma "no-cache"
+        Header always set Expires "0"
     </FilesMatch>
 </IfModule>
 
-# Let browsers keep static files for 1 year so repeat visits open instantly.
-# IMPORTANT when updating a file:
-#   - CSS/JS: links carry ?v=N, so bump N (e.g. style.css?v=30 -> ?v=31).
-#   - Images/videos/fonts: upload the new file under a NEW name (or add ?v=2
-#     to its link); otherwise returning visitors keep the old copy for a year.
+# Versioned assets can be immutable. Unversioned filenames are revalidated sooner.
 <IfModule mod_headers.c>
-    <FilesMatch "\.(webp|png|jpe?g|gif|svg|ico|avif|woff2?|ttf|otf|eot|mp4|webm|css|js)$">
-        Header set Cache-Control "public, max-age=31536000, immutable"
+    <FilesMatch "\.(webp|png|jpe?g|gif|svg|ico|avif|woff2?|ttf|otf|eot|mp4|webm|css(?:\.gz)?|js)$">
+        Header set Cache-Control "public, max-age=604800"
+        Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{QUERY_STRING} =~ m#(?:^|&)v=[A-Za-z0-9._-]+(?:&|$)#"
         Header unset Pragma
         Header unset Expires
     </FilesMatch>
@@ -130,15 +151,8 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^([a-zA-Z0-9_-]+)$ fullblog.php?id=$1 [L,QSA]
 
 
-# Protect this review copy when served from a public_html directory.
-<IfModule mod_rewrite.c>
-    RewriteEngine On
-    RewriteRule (^|/)\.git(?:/|$) - [F,L,NC]
-    RewriteRule ^(?:tools|tests|\.vscode)(?:/|$) - [F,L,NC]
-</IfModule>
-
 <IfModule mod_authz_core.c>
-    <FilesMatch "^(shiprocket_config|contact_mail\.local)\.php$">
+    <FilesMatch "^(?:config|backend_config|razorpay_config|smtp_settings|contact_mail\.local|shiprocket_config(?:\.local(?:\.example)?)?|public_catalog_cache|storefront_seo)\.php$">
         Require all denied
     </FilesMatch>
 </IfModule>

@@ -11,9 +11,10 @@ header("Expires: 0");
 
 require_once __DIR__ . '/backend_config.php';
 require_once __DIR__ . '/care_category_matching.php';
+require_once __DIR__ . '/public_catalog_cache.php';
 
 $graphqlUrl = EVERSHOP_GRAPHQL_URL;
-$category = trim($_GET["category"] ?? "");
+$category = is_string($_GET["category"] ?? null) ? trim($_GET["category"]) : "";
 $forceRefresh = isset($_GET["refresh"]) && $_GET["refresh"] === "1";
 
 function slugifyValue($value)
@@ -69,33 +70,10 @@ function executeCurlRequest($url, $options)
     curl_setopt_array($ch, $options);
     $response = curl_exec($ch);
 
-    if (curl_errno($ch)) {
-        $error = curl_error($ch);
-        $hasSslError = stripos($error, 'ssl') !== false || stripos($error, 'certificate') !== false;
-        curl_close($ch);
-
-        if ($hasSslError) {
-            $options[CURLOPT_SSL_VERIFYPEER] = false;
-            $options[CURLOPT_SSL_VERIFYHOST] = false;
-            $ch = curl_init($url);
-            curl_setopt_array($ch, $options);
-            $response = curl_exec($ch);
-
-            if (curl_errno($ch)) {
-                $error = curl_error($ch);
-                curl_close($ch);
-                return ["error" => $error];
-            }
-
-            curl_close($ch);
-            return $response;
-        }
-
-        return ["error" => $error];
-    }
-
+    $status = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
     curl_close($ch);
-    return $response;
+
+    return $response !== false && $status === 200 ? $response : ["error" => "Catalog request failed"];
 }
 
 function graphqlRequest($query)
@@ -199,33 +177,13 @@ function fetchAllCatalogProducts()
     return ['error' => 'Backend product list exceeded the supported page count'];
 }
 
-function cachedCatalogProducts(string $cacheDir, bool $forceRefresh): array
+function cachedCatalogProducts(bool $forceRefresh): array
 {
     // Category requests use the same paginated catalog response.
-    $cachePath = $cacheDir . '/catalog-raw-' . hash('sha256', EVERSHOP_GRAPHQL_URL) . '.json';
-    $file = @fopen($cachePath, 'c+');
-    if ($file === false) return fetchAllCatalogProducts();
-
-    try {
-        if (!flock($file, LOCK_EX)) return fetchAllCatalogProducts();
-        $cached = json_decode(stream_get_contents($file), true);
-        if (!$forceRefresh && ($cached['expires'] ?? 0) > time() && isset($cached['result'])) {
-            return $cached['result'];
-        }
-
+    return cachedPublicCatalog(rawCatalogCachePath(), NIVIS_CATALOG_CACHE_TTL, static function () {
         $result = fetchAllCatalogProducts();
-        if (isset($result['data']['products']['items'])) {
-            $payload = json_encode(['expires' => time() + 60, 'result' => $result]);
-            if ($payload !== false) {
-                rewind($file);
-                ftruncate($file, 0);
-                fwrite($file, $payload);
-            }
-        }
-        return $result;
-    } finally {
-        fclose($file);
-    }
+        return isset($result['data']['products']['items']) ? $result : null;
+    }, $forceRefresh) ?? ['error' => 'Catalog unavailable'];
 }
 
 function normalizeImageUrl($url)
@@ -828,16 +786,9 @@ function productMatchesCategory($product, $categoryKeys)
     return false;
 }
 
-function fetchProductsByCategorySlug($slug)
+function fetchProductsByCategorySlugs(array $slugs): array
 {
-    if (!$slug) {
-        return [];
-    }
-
-    $safeSlug = addslashes($slug);
-    $query = '
-        query {
-            productsByCategory(categorySlug: "' . $safeSlug . '") {
+    $fields = '
                 id
                 sku
                 name
@@ -860,17 +811,23 @@ function fetchProductsByCategorySlug($slug)
                     url_key
                     urlKey
                 }
-            }
-        }
     ';
 
-    $result = graphqlRequest($query);
-    $items = $result["data"]["productsByCategory"] ?? [];
+    $queries = [];
+    foreach (array_values($slugs) as $index => $slug) {
+        if ($slug !== '') {
+            $queries[] = 'category' . $index . ': productsByCategory(categorySlug: ' . json_encode($slug) . ') {' . $fields . '}';
+        }
+    }
+    if (!$queries) {
+        return [];
+    }
 
-    return is_array($items) ? $items : [];
+    $result = graphqlRequest('query {' . implode("\n", $queries) . '}');
+    return $result['data'] ?? [];
 }
 
-if ($category === "") {
+if ($category === "" || strlen($category) > 150) {
     jsonExit(["error" => "Missing category"]);
 }
 
@@ -881,8 +838,7 @@ $magicCollection = canonicalSeeTheMagicCollection($categorySlug);
 $categorySlug = $careCategory ?: ($climateCollection ?: ($magicCollection ?: $categorySlug));
 $isAllProductsCategory = in_array($categorySlug, ["all", "products", "all-products"], true);
 $cacheDir = __DIR__ . "/cache";
-$cacheVersion = $climateCollection ? "v20" : ($magicCollection ? "v16" : NIVIS_CATEGORY_CACHE_VERSION);
-$cacheFile = $cacheDir . "/category-products-" . $cacheVersion . "-" . $categorySlug . ".json";
+$cacheFile = categoryCatalogCachePath($categorySlug);
 
 if (!$forceRefresh && is_file($cacheFile) && time() - filemtime($cacheFile) < NIVIS_CATALOG_CACHE_TTL) {
     $cached = file_get_contents($cacheFile);
@@ -892,7 +848,7 @@ if (!$forceRefresh && is_file($cacheFile) && time() - filemtime($cacheFile) < NI
     }
 }
 
-$result = cachedCatalogProducts($cacheDir, $forceRefresh);
+$result = cachedCatalogProducts($forceRefresh);
 
 if (!empty($result["error"]) || !empty($result["errors"])) {
     if (is_file($cacheFile)) {
@@ -929,8 +885,8 @@ if ($careCategory) {
 if (!$isAllProductsCategory && !$careCategory && !$climateCollection && count($products) === 0 && !$backendConnectionError) {
     $productsById = [];
 
-    foreach ($categoryKeys as $key) {
-        foreach (fetchProductsByCategorySlug($key) as $product) {
+    foreach (fetchProductsByCategorySlugs($categoryKeys) as $categoryProducts) {
+        foreach ($categoryProducts ?? [] as $product) {
             $id = normalizeText($product["id"] ?? $product["sku"] ?? $product["name"] ?? "");
             $productsById[$id ?: md5(json_encode($product))] = $product;
         }
@@ -975,7 +931,7 @@ foreach ($products as &$product) {
 }
 unset($product);
 
-$payload = json_encode([
+$payload = [
     "category" => [
         "id" => null,
         "name" => $categoryName,
@@ -983,14 +939,14 @@ $payload = json_encode([
         "matchedCategories" => $categoryKeys
     ],
     "products" => array_map("normalizeProduct", $products)
-]);
+];
 
 if (!$backendConnectionError && count($products) > 0) {
     if (!is_dir($cacheDir)) {
         mkdir($cacheDir, 0755, true);
     }
 
-    file_put_contents($cacheFile, $payload, LOCK_EX);
+    writePublicCatalogJson($cacheFile, $payload);
 }
 
 jsonExit($payload);

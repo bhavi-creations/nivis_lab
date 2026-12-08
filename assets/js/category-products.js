@@ -76,9 +76,12 @@
             }
             bindSpotlightStyleProductCart(grid);
             patchCaseInsensitiveFilters();
-            showLoadingState(grid, count);
-            document.body.classList.add('dynamic-products-loading');
-            loadProductsForExistingGrid(categoryKey, grid, count);
+            const saved = document.getElementById('categoryCatalogSnapshot');
+            if (!saved) {
+                showLoadingState(grid, count);
+                document.body.classList.add('dynamic-products-loading');
+            }
+            loadProductsForExistingGrid(categoryKey, grid, count, saved ? JSON.parse(saved.textContent) : null);
             return;
         }
 
@@ -138,51 +141,58 @@
     }
 
     async function fetchCategoryProducts(category) {
-        const response = await fetch(apiUrl(`fetch_category_products.php?category=${encodeURIComponent(category)}`), {
-            cache: 'no-store',
-            headers: { Accept: 'application/json' }
-        });
-        if (!response.ok) throw new Error('Product request failed');
-
-        const result = await response.json();
-
-        if (result.error) {
-            throw new Error(result.error);
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 18000);
+        try {
+            const response = await fetch(apiUrl(`fetch_category_products.php?category=${encodeURIComponent(category)}`), {
+                cache: 'no-store',
+                headers: { Accept: 'application/json' },
+                signal: controller.signal
+            });
+            if (!response.ok) throw new Error('Product request failed');
+            const result = await response.json();
+            if (result.error) throw new Error(result.error);
+            return result;
+        } finally {
+            clearTimeout(timeout);
         }
-
-        return result;
     }
 
-    async function loadProductsForExistingGrid(category, targetGrid, targetCount) {
-        try {
-            const result = await fetchCategoryProducts(category);
-            let snapshot = JSON.stringify(result.products || []);
-            renderIntoGrid(result.products || [], targetGrid, targetCount, result.category?.name || category);
-
-            window.setInterval(async () => {
-                if (document.hidden || activeProductRefresh) return;
-                activeProductRefresh = true;
-
-                try {
-                    const refreshed = await fetchCategoryProducts(category);
-                    const products = refreshed.products || [];
-                    const nextSnapshot = JSON.stringify(products);
-                    if (nextSnapshot !== snapshot) {
-                        snapshot = nextSnapshot;
-                        renderIntoGrid(products, targetGrid, targetCount, refreshed.category?.name || category);
-                    }
-                } catch (error) {
-                    console.error('Unable to refresh category products:', error);
-                } finally {
-                    activeProductRefresh = false;
-                }
-            }, 60000);
-        } catch (error) {
-            document.body.classList.remove('dynamic-products-loading');
-            document.body.classList.add('dynamic-products-ready');
-            targetGrid.innerHTML = `<div class="alert alert-danger w-100">${escapeHtml(error.message || 'Products loading failed.')}</div>`;
-            if (targetCount) targetCount.textContent = '0 products';
+    async function loadProductsForExistingGrid(category, targetGrid, targetCount, saved) {
+        let snapshot;
+        function updateGrid(result) {
+            const products = result.products || [];
+            const nextSnapshot = JSON.stringify(products);
+            if (nextSnapshot === snapshot) return;
+            snapshot = nextSnapshot;
+            renderIntoGrid(products, targetGrid, targetCount, result.category?.name || category);
         }
+
+        if (saved) updateGrid(saved);
+        try {
+            updateGrid(await fetchCategoryProducts(category));
+        } catch (error) {
+            if (!saved) {
+                document.body.classList.remove('dynamic-products-loading');
+                document.body.classList.add('dynamic-products-ready');
+                const message = error.name === 'AbortError' ? 'Product loading timed out. Please try again.' : error.message;
+                targetGrid.innerHTML = `<div class="alert alert-danger w-100">${escapeHtml(message || 'Products loading failed.')}</div>`;
+                if (targetCount) targetCount.textContent = '0 products';
+            }
+        }
+
+        window.setInterval(async () => {
+            if (document.hidden || activeProductRefresh) return;
+            activeProductRefresh = true;
+
+            try {
+                updateGrid(await fetchCategoryProducts(category));
+            } catch (error) {
+                console.error('Unable to refresh category products:', error);
+            } finally {
+                activeProductRefresh = false;
+            }
+        }, 60000);
     }
 
     function showLoadingState(targetGrid, targetCount) {
@@ -826,14 +836,14 @@
 
     function renderFilterGroup(groupId, products, field) {
         const group = document.getElementById(groupId);
-        if (!group || group.dataset.dynamicReady === 'true') return;
+        if (!group) return;
+        const selected = new Set(Array.from(group.querySelectorAll('input:checked'), input => input.value));
 
         const options = new Map();
         products.forEach(product => addProductFilterOptions(options, product, field));
 
         if (options.size === 0) {
             group.innerHTML = '<p class="filter-empty">No filters available</p>';
-            group.dataset.dynamicReady = 'true';
             return;
         }
 
@@ -841,14 +851,13 @@
             .sort((a, b) => a[1].label.localeCompare(b[1].label))
             .map(([value, option]) => `
                 <label>
-                    <input type="checkbox" value="${escapeHtml(value)}">
+                    <input type="checkbox" value="${escapeHtml(value)}"${selected.has(value) ? ' checked' : ''}>
                     ${escapeHtml(option.label)}
                     <span class="count">(${option.count})</span>
                 </label>
             `)
             .join('');
 
-        group.dataset.dynamicReady = 'true';
         group.querySelectorAll('input[type="checkbox"]').forEach(input => {
             input.addEventListener('change', () => {
                 if (typeof window.applyFilters === 'function') {

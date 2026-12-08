@@ -3,7 +3,7 @@
 <div class="breadcrumb-bar product-detail-breadcrumb">
   <a href="index.php">Home</a> /
   <a href="products.php">Products</a> /
-  <a id="breadcrumbProduct" href="#">Product</a>
+  <a id="breadcrumbProduct" href="product-detail.php?product=<?= rawurlencode($storefrontQuery) ?>" aria-current="page">Product</a>
 </div>
 
 <style>
@@ -676,9 +676,58 @@
     document.getElementById('tab-details').innerHTML = details || 'No additional details available.';
   }
 
+  function updateProductMetadata(product) {
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical || !product.name) return;
+
+    const url = new URL(canonical.href);
+    const urlKey = product.urlKey || product.url_key;
+    if (urlKey) url.searchParams.set('product', urlKey);
+    canonical.href = url.href;
+
+    const title = product.name + ' | Nivis Labs';
+    document.title = title;
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', title);
+    const description = String(product.description || product.subtitle || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+    if (description) {
+      const summary = description.length > 160 ? description.slice(0, 159).trimEnd() + '…' : description;
+      document.querySelector('meta[name="description"]')?.setAttribute('content', summary);
+      document.querySelector('meta[property="og:description"]')?.setAttribute('content', summary);
+    }
+
+    const images = galleryImages.filter(image => !isPlaceholderImage(image)).flatMap(image => {
+      try {
+        const asset = new URL(image, url);
+        return asset.protocol === 'https:' || asset.protocol === 'http:' ? [asset.href] : [];
+      } catch {
+        return [];
+      }
+    });
+    const item = { '@type': 'Product', name: product.name, url: url.href };
+    if (images.length) item.image = images;
+    if (description) item.description = description;
+    if (product.sku) item.sku = String(product.sku);
+    const price = window.NivisPricing.amount(product.priceNumber || product.price);
+    if (price) item.offers = { '@type': 'Offer', url: url.href, price, priceCurrency: 'INR' };
+
+    const markup = document.createElement('script');
+    markup.type = 'application/ld+json';
+    markup.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [item, {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', url).href },
+          { '@type': 'ListItem', position: 2, name: 'Products', item: new URL('/products', url).href },
+          { '@type': 'ListItem', position: 3, name: product.name, item: url.href }
+        ]
+      }]
+    });
+    document.head.appendChild(markup);
+  }
+
   function renderProduct(product) {
     currentProduct = product;
-    document.title = 'Nivis Labs ';
 
     setText('breadcrumbProduct', product.name || 'Product');
     setText('productTitle', product.name || 'Product');
@@ -705,6 +754,7 @@
     document.getElementById('tab-how').textContent = product.howToUse || 'Use as directed on the product label.';
 
     renderGallery(product);
+    updateProductMetadata(product);
     renderBenefits(product);
     renderDetails(product);
     increaseQuantity.disabled = false;

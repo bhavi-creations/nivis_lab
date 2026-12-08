@@ -27,17 +27,10 @@ curl_setopt_array($ch, [
 ]);
 
 $response = curl_exec($ch);
-if (curl_errno($ch)) {
-    $error = curl_error($ch);
-    if (stripos($error, 'ssl') !== false || stripos($error, 'certificate') !== false) {
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
-        $response = curl_exec($ch);
-    }
-}
+$status = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
 curl_close($ch);
 
-if (!$response) {
+if ($response === false || $status !== 200) {
     echo json_encode(['error' => 'Unable to fetch categories from backend']);
     exit;
 }

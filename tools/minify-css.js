@@ -1,6 +1,7 @@
 // Conservative CSS minifier: strips comments and redundant whitespace only.
 // Strings and url(...) contents are preserved verbatim.
 const fs = require('fs');
+const { gzipSync } = require('node:zlib');
 
 function minify(css) {
   // 1. Tokenise: protect strings and url(), drop comments.
@@ -43,6 +44,21 @@ function minify(css) {
 }
 
 for (const f of process.argv.slice(2)) {
+  if (f === '--storefront') {
+    const sources = [
+      'assets/css/style.min.css',
+      'assets/css/new_style.min.css',
+      'assets/css/theme.min.css'
+    ];
+    const bundle = sources.map(file => fs.readFileSync(file, 'utf8').trim()).join('\n');
+    const bundlePath = 'assets/css/storefront.min.css';
+    fs.writeFileSync(bundlePath, bundle + '\n');
+    for (const path of [bundlePath, 'assets/vendor/bootstrap-5.3.3.min.css']) {
+      fs.writeFileSync(path + '.gz', gzipSync(fs.readFileSync(path), { level: 9 }));
+    }
+    console.log('assets/css/storefront.min.css', bundle.length);
+    continue;
+  }
   const src = fs.readFileSync(f, 'utf8');
   const min = minify(src);
   const dest = f.replace(/\.css$/, '.min.css');

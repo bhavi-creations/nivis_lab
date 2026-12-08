@@ -8,9 +8,10 @@ header("Content-Type: application/json");
 header("Cache-Control: no-store");
 
 require_once __DIR__ . '/backend_config.php';
+require_once __DIR__ . '/public_catalog_cache.php';
 
 $graphqlUrl = EVERSHOP_GRAPHQL_URL;
-$productKey = trim($_GET["product"] ?? "");
+$productKey = is_string($_GET['product'] ?? null) ? trim($_GET['product']) : '';
 
 function jsonExit($payload)
 {
@@ -267,33 +268,10 @@ function executeCurlRequest($url, $options)
     curl_setopt_array($ch, $options);
     $response = curl_exec($ch);
 
-    if (curl_errno($ch)) {
-        $error = curl_error($ch);
-        $hasSslError = stripos($error, 'ssl') !== false || stripos($error, 'certificate') !== false;
-        curl_close($ch);
-
-        if ($hasSslError) {
-            $options[CURLOPT_SSL_VERIFYPEER] = false;
-            $options[CURLOPT_SSL_VERIFYHOST] = false;
-            $ch = curl_init($url);
-            curl_setopt_array($ch, $options);
-            $response = curl_exec($ch);
-
-            if (curl_errno($ch)) {
-                $error = curl_error($ch);
-                curl_close($ch);
-                return ["error" => $error];
-            }
-
-            curl_close($ch);
-            return $response;
-        }
-
-        return ["error" => $error];
-    }
-
+    $status = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
     curl_close($ch);
-    return $response;
+
+    return $response !== false && $status === 200 ? $response : ["error" => "Catalog request failed"];
 }
 
 function graphqlRequest($query)
@@ -325,9 +303,8 @@ function graphqlRequest($query)
     return is_array($decoded) ? $decoded : ["error" => "Invalid JSON from GraphQL server", "raw" => $response];
 }
 
-function productMatchRank($product, $productKey)
+function productMatchRank($product, string $needle)
 {
-    $needle = slugifyValue($productKey);
     if ($needle === '') {
         return 0;
     }
@@ -379,7 +356,8 @@ function findProductInCache($productKey, $maxAgeSeconds = null)
     return $bestProduct ? ['product' => normalizeProduct($bestProduct), 'rank' => $bestRank] : null;
 }
 
-if ($productKey === "") {
+$productKey = slugifyValue($productKey);
+if ($productKey === '' || strlen($productKey) > 200) {
     jsonExit(["error" => "Missing product"]);
 }
 
@@ -388,6 +366,15 @@ if ($productKey === "") {
 $freshProduct = findProductInCache($productKey, NIVIS_CATALOG_CACHE_TTL);
 if ($freshProduct && $freshProduct['rank'] === 3) {
     jsonExit(["product" => $freshProduct['product']]);
+}
+
+$catalog = readPublicCatalogJson(rawCatalogCachePath());
+if (($catalog['expires'] ?? 0) > time()) {
+    foreach ($catalog['result']['data']['products']['items'] ?? [] as $candidate) {
+        if (productMatchRank($candidate, $productKey) === 3) {
+            jsonExit(['product' => normalizeProduct($candidate)]);
+        }
+    }
 }
 
 // Search every backend page; the default collection contains only 20 items.

@@ -1,16 +1,21 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
+    <?php require_once __DIR__ . '/storefront_seo.php'; ?>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <meta name="title" content="Nivis Labs | Dermatologist-Tested Skincare Products for Healthy Skin" />
-    <meta name="description" content="Science backed skincare formulated for every climate." />
-    <meta property="og:title" content="Nivis Labs" />
-    <meta property="og:description" content="Science backed skincare formulated for every climate." />
+    <meta name="description" content="<?= storefrontMeta($storefrontDescription) ?>" />
+    <meta property="og:title" content="<?= storefrontMeta($storefrontTitle) ?>" />
+    <meta property="og:description" content="<?= storefrontMeta($storefrontDescription) ?>" />
     <meta property="og:site_name" content="Nivis Labs" />
-    <title>Nivis Labs</title>
+    <?php if ($storefrontNoindex): ?>
+        <meta name="robots" content="noindex" />
+    <?php else: ?>
+        <link rel="canonical" href="<?= storefrontMeta($storefrontCanonical) ?>" />
+    <?php endif; ?>
+    <title><?= storefrontMeta($storefrontTitle) ?></title>
 
     <!-- Favicon -->
     <link rel="icon" type="image/webp" sizes="32x32" href="./assets/img/favicon-32.webp?v=3" />
@@ -46,7 +51,8 @@
             try {
                 const response = await fetch(`fetch_category_products.php?category=${encodeURIComponent(category)}`, {
                     headers: { Accept: 'application/json' },
-                    signal: controller.signal
+                    signal: controller.signal,
+                    priority: 'low'
                 });
                 if (!response.ok) throw new Error('Product request failed');
                 const result = await response.json();
@@ -62,10 +68,8 @@
     <?php endif; ?>
 
     <!-- Critical layout CSS: these must load before first paint. -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="./assets/css/style.min.css?v=32">
-    <link rel="stylesheet" href="./assets/css/new_style.min.css?v=43">
-    <link rel="stylesheet" href="./assets/css/theme.min.css?v=22">
+    <link rel="stylesheet" href="./assets/vendor/bootstrap-5.3.3.min.css?v=5.3.3">
+    <link rel="stylesheet" href="./assets/css/storefront.min.css?v=<?= filemtime(__DIR__ . '/assets/css/storefront.min.css') ?>">
 
     <!-- Non-critical CSS loads without blocking render (icons, fonts, carousel). -->
     <!-- All Google Fonts in one request; this replaces the chained @import lines that were in the CSS files. -->
@@ -92,6 +96,7 @@
             readfile(__DIR__ . '/assets/css/' . $inlineCss);
             echo "\n";
         }
+        readfile(__DIR__ . '/assets/css/storefront-icons.css');
     ?></style>
     <script><?php readfile(__DIR__ . '/assets/js/product-pricing.js'); ?></script>
 
@@ -138,6 +143,7 @@
     </style>
 
 
+<?php if ($storefrontRoute === 'index'): ?>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -148,6 +154,7 @@
       "name": "NIVIS LABS INTERNATIONAL",
       "alternateName": "Nivis Labs",
       "url": "https://nivislabs.in/",
+      "logo": "https://nivislabs.in/assets/img/favicon-192.webp",
       "description": "Nivis Labs International offers science-led skincare, haircare and personal wellness products designed for diverse skin needs and climatic conditions.",
       "brand": {
         "@id": "https://nivislabs.in/#brand"
@@ -199,6 +206,7 @@
   ]
 }
 </script>
+<?php endif; ?>
 
 </head>
 
@@ -1119,9 +1127,9 @@
 
 
     <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="./assets/js/graphql-client.js?v=10"></script>
-    <script src="./assets/js/search-suggestions.js?v=10"></script>
+    <script src="./assets/vendor/bootstrap-5.3.3.bundle.min.js?v=5.3.3" defer></script>
+    <script src="./assets/js/graphql-client.js?v=10" defer></script>
+    <script src="./assets/js/search-suggestions.min.js?v=11" defer></script>
 
 
   
@@ -1301,63 +1309,11 @@
 
         loadNavbarCategories();
 
-        /* â”€â”€â”€ Hero keyboard accessibility â”€â”€â”€ */
-        const indexHero = document.getElementById('indexHero');
-        if (indexHero) {
-            indexHero.addEventListener('keydown', e => {
-                if (e.key === 'Enter') window.location.href = 'product-detail.html';
-            });
-        }
-
         /* â”€â”€â”€ Cart functionality â”€â”€â”€ */
         function updateCartBadge() {
             const badge = document.getElementById('cartBadge');
             if (!badge || !window.NivisCart) return;
             badge.textContent = window.NivisCart.count();
-        }
-
-        function displayCart(cart) {
-            const cartItems = document.getElementById('cart-items');
-            const cartTotal = document.getElementById('cart-total');
-
-            if (!cartItems || !cartTotal) return; // Modal might not be loaded on all pages
-
-            if (window.NivisCart) {
-                const localCart = cart || window.NivisCart.toCart();
-
-                if (localCart.items.length === 0) {
-                    cartItems.innerHTML = '<p>Your cart is empty.</p>';
-                    cartTotal.innerHTML = '';
-                    return;
-                }
-
-                cartItems.innerHTML = localCart.items.map(item => `
-                    <div class="d-flex justify-content-between align-items-center mb-2">
-                        <div><strong>${item.name}</strong> (x${item.quantity})</div>
-                        <div>${window.NivisPricing.html(Number(item.price || 0) * Number(item.quantity || 0), { showDiscount: false })}</div>
-                    </div>
-                `).join('');
-
-                cartTotal.innerHTML = `<strong>Total: Rs. ${localCart.total}</strong>`;
-                return;
-            }
-
-            if (cart.items.length === 0) {
-                cartItems.innerHTML = '<p>Your cart is empty.</p>';
-                cartTotal.innerHTML = '';
-                return;
-            }
-
-            cartItems.innerHTML = cart.items.map(item => `
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                    <div>
-                        <strong>${item.product.name}</strong> (x${item.quantity})
-                    </div>
-                    <div>${window.NivisPricing.html(item.product.price * item.quantity, { showDiscount: false })}</div>
-                </div>
-            `).join('');
-
-            cartTotal.innerHTML = `<strong>Total: â‚¹${cart.total}</strong>`;
         }
 
         // Update cart badge on page load

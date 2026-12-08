@@ -1,9 +1,25 @@
-﻿<?php include 'navbar.php'; ?>
+<?php
+// The homepage renders public content and can be compressed when the web server does not do so.
+if (function_exists('ob_gzhandler') && !ini_get('zlib.output_compression')
+    && (!function_exists('apache_get_modules') || !in_array('mod_deflate', apache_get_modules(), true))) {
+    $acceptedEncoding = $_SERVER['HTTP_ACCEPT_ENCODING'] ?? '';
+    if (preg_match('/(?:^|,)\s*gzip\s*(?:;\s*q=(?:1(?:\.0+)?|0\.[0-9]*[1-9][0-9]*))?\s*(?:,|$)/i', $acceptedEncoding)) {
+        ob_start('ob_gzhandler');
+    } else {
+        header('Vary: Accept-Encoding', false);
+    }
+}
+include 'navbar.php';
+?>
 <style>
     html:has(#indexHero),
     body:has(#indexHero) {
         margin: 0 !important;
         padding-top: 0 !important;
+    }
+
+    body:has(#indexHero) {
+        padding-top: 1.5rem !important;
     }
 
     body:has(#indexHero) .new_navbr_section__offer_bar {
@@ -125,25 +141,25 @@
         <div class="index_img_section__slides" id="indexHeroSlides" aria-live="polite">
             <a class="index_img_section__slide active" href="products.php" data-desktop-product="nivis-labs-korean-moon-light-night-cream" style="--hero-img: url('./assets/img/2.webp');">
                 <picture>
-                    <source media="(max-width: 640px)" srcset="./assets/img/1000.webp" width="1254" height="1254" data-alt="Nivis Labs Skin &amp; Hair Wellness for Every Climate">
+                    <source media="(max-width: 640px)" srcset="./assets/img/1000-480w.webp 480w, ./assets/img/1000.webp 800w" sizes="100vw" width="800" height="800" data-alt="Nivis Labs Skin &amp; Hair Wellness for Every Climate">
                     <img class="index_img_section__product" src="./assets/img/2.webp" width="1600" height="500" alt="Nivis Labs Korean Moon Light Night Cream" fetchpriority="high">
                 </picture>
             </a>
             <a class="index_img_section__slide" href="products.php" data-desktop-product="nlfc01" data-mobile-product="nivis-labs-korean-moon-light-night-cream">
                 <picture>
-                    <source media="(max-width: 640px)" data-srcset="./assets/img/mobile2_jpeg.webp" width="802" height="802" data-alt="Nivis Labs Korean Moon Light Night Cream">
+                    <source media="(max-width: 640px)" data-srcset="./assets/img/mobile2_jpeg-480w.webp 480w, ./assets/img/mobile2_jpeg.webp 800w" sizes="100vw" width="800" height="800" data-alt="Nivis Labs Korean Moon Light Night Cream">
                     <img class="index_img_section__product" data-src="./assets/img/6.webp" width="1600" height="500" alt="Nivis Labs Foot Cream">
                 </picture>
             </a>
             <a class="index_img_section__slide" href="products.php">
                 <picture>
-                    <source media="(max-width: 640px)" data-srcset="./assets/img/mobile3_jpeg.webp" width="1003" height="1003">
+                    <source media="(max-width: 640px)" data-srcset="./assets/img/mobile3_jpeg-480w.webp 480w, ./assets/img/mobile3_jpeg.webp 800w" sizes="100vw" width="800" height="800">
                     <img class="index_img_section__product" data-src="./assets/img/7.webp" width="1600" height="500" alt="Nivis Labs Skincare, Simplified">
                 </picture>
             </a>
             <a class="index_img_section__slide" href="products.php" data-mobile-product="nlfc01">
                 <picture>
-                    <source media="(max-width: 640px)" data-srcset="./assets/img/mobile4_jpeg.webp" width="1003" height="1003" data-alt="Nivis Labs Foot Cream">
+                    <source media="(max-width: 640px)" data-srcset="./assets/img/mobile4_jpeg-480w.webp 480w, ./assets/img/mobile4_jpeg.webp 800w" sizes="100vw" width="800" height="800" data-alt="Nivis Labs Foot Cream">
                     <img class="index_img_section__product" data-src="./assets/img/8_jpeg.webp" width="1600" height="500" alt="Nivis Labs Skin &amp; Hair Wellness for Every Climate">
                 </picture>
             </a>
@@ -352,110 +368,6 @@
 </div> -->
 
 
-<!-- <div class="container my-5 mb-5">
-
-    <div class="skin-wrapper_index">
-
-
-        <div class="skin-label_index">SKIN ASSESSMENT</div>
-
-
-        <div class="skin-section_index">
-
-            <div class="row align-items-center">
-
-
-                <div class="col-md-7">
-                    <p class="text-danger fw-semibold mb-1">
-                        AI-POWERED SKIN ANALYSIS
-                    </p>
-
-                    <h2 class="skin-title_index">
-                        GET CURATED HELP FOR YOUR SKIN
-                    </h2>
-
-                    <p class="text-muted">
-                        Answer 3 quick questions — our AI dermat advisor will build a personalised routine just for
-                        you.
-                    </p>
-
-                    <button class="skin-btn_index">
-                        START MY SKIN ASSESSMENT →
-                    </button>
-                </div>
-
-
-                <div class="col-md-5">
-
-                    <div class="feature-box_index">
-                        <div class="feature-icon_index">
-                            <i class="fa fa-user"></i>
-                        </div>
-                        <div>
-                            <strong>Know your skin</strong><br>
-                            <small>Identify your skin type in seconds</small>
-                        </div>
-                    </div>
-
-                    <div class="feature-box_index">
-                        <div class="feature-icon_index">
-                            <i class="fa fa-heartbeat"></i>
-                        </div>
-                        <div>
-                            <strong>Target concerns</strong><br>
-                            <small>Acne, pigmentation, aging & more</small>
-                        </div>
-                    </div>
-
-                    <div class="feature-box_index">
-                        <div class="feature-icon_index">
-                            <i class="fa fa-image"></i>
-                        </div>
-                        <div>
-                            <strong>Photo analysis</strong><br>
-                            <small>AI analyses your skin for better results</small>
-                        </div>
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-    </div>
-
-
-
-</div>  -->
-
-
-
-
-<!-- <div class="container my-5">
-    <div class="count_section text-center">
-        <div class="sale-badge mb-3">SALE ENDS IN</div>
-        <div class="d-flex justify-content-center align-items-center gap-2">
-            <div class="timer-box">
-                <div class="time-num" id="hrs">09</div>
-                <div class="time-label">HRS</div>
-            </div>
-            <span class="fs-3 fw-bold">:</span>
-            <div class="timer-box">
-                <div class="time-num" id="min">19</div>
-                <div class="time-label">MIN</div>
-            </div>
-            <span class="fs-3 fw-bold">:</span>
-            <div class="timer-box border-danger">
-                <div class="time-num red-text" id="sec">53</div>
-                <div class="time-label">SEC</div>
-            </div>
-        </div>
-        <div class="mt-3 small"><span class="dot"></span> <strong>2743</strong> people viewing right now</div>
-        <div class="progress-container mx-auto">
-            <div class="progress-bar-custom"></div>
-        </div>
-    </div>
-</div> -->
 
 
 
@@ -467,58 +379,13 @@
 
 
 
-<!-- <div class="container mb-5">
-    <div class="img_section text-center">
-        <h2 class="fw-bold mb-4">SHOP BY CONCERN</h2>
-        <div class="row g-2 justify-content-center">
-
-            <div class="col-lg-2-custom">
-                <div class="concern-card"><img loading="lazy" decoding="async" src="./assets/img/logo.webp" alt="2">
-                    <div class="concern-overlay">Acne </div>
-                </div>
-            </div>
-
-            <div class="col-lg-2-custom">
-                <div class="concern-card"><img loading="lazy" decoding="async" src="./assets/img/logo.webp" alt="1">
-                    <div class="concern-overlay">Pigmentation </div>
-                </div>
-            </div>
-            <div class="col-lg-2-custom">
-                <div class="concern-card"><img loading="lazy" decoding="async" src="./assets/img/logo.webp" alt="3">
-                    <div class="concern-overlay">Acne Marks </div>
-                </div>
-            </div>
-
-            <div class="col-lg-2-custom">
-                <div class="concern-card"><img loading="lazy" decoding="async" src="./assets/img/logo.webp" alt="1">
-                    <div class="concern-overlay">Dark Spot </div>
-                </div>
-            </div>
-            <div class="col-lg-2-custom">
-                <div class="concern-card"><img loading="lazy" decoding="async" src="./assets/img/logo.webp" alt="1">
-                    <div class="concern-overlay">Anti-Ageing </div>
-                </div>
-            </div>
 
 
 
 
 
 
-            <div class="col-lg-2-custom">
-                <div class="concern-card"><img loading="lazy" decoding="async" src="./assets/img/logo.webp" alt="4">
-                    <div class="concern-overlay">Dehydration</div>
-                </div>
-            </div>
-            <div class="col-lg-2-custom">
-                <div class="concern-card"><img loading="lazy" decoding="async" src="./assets/img/logo.webp" alt="5">
-                    <div class="concern-overlay">Eczema </div>
-                </div>
-            </div>
 
-        </div>
-    </div>
-</div> -->
 
 
 <style>
@@ -635,7 +502,7 @@
             <div class="concern-item" onclick="showDermatRoutine('acne', this, 1)">
                 <div class="concern-card">
                     <div class="routine-concern-image" style="--concern-photo-zoom: 2; --concern-photo-position: 75% center;">
-                        <div class="routine-concern-photo"><img src="./assets/img/Acne.webp" loading="lazy" decoding="async" alt="Nivis Labs Acne"></div>
+                        <div class="routine-concern-photo"><img src="./assets/img/Acne.webp" srcset="./assets/img/Acne-320w.webp 320w, ./assets/img/Acne.webp 400w" sizes="320px" width="400" height="400" loading="lazy" decoding="async" alt="Nivis Labs Acne"></div>
                         <span class="routine-concern-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="m9 5 7 7-7 7" />
                             </svg></span>
@@ -649,7 +516,7 @@
             <div class="concern-item" onclick="showDermatRoutine('pigmentation', this, 2)">
                 <div class="concern-card">
                     <div class="routine-concern-image" style="--concern-photo-zoom: 2; --concern-photo-origin: 65% 25%;">
-                        <div class="routine-concern-photo"><img src="./assets/img/pigmentation.webp" loading="lazy" decoding="async" alt="Nivis Labs Pigmentation"></div>
+                        <div class="routine-concern-photo"><img src="./assets/img/pigmentation.webp" srcset="./assets/img/pigmentation-320w.webp 320w, ./assets/img/pigmentation.webp 400w" sizes="320px" width="400" height="400" loading="lazy" decoding="async" alt="Nivis Labs Pigmentation"></div>
                         <span class="routine-concern-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="m9 5 7 7-7 7" />
                             </svg></span>
@@ -661,7 +528,7 @@
             <div class="concern-item" onclick="showDermatRoutine('acne-marks', this, 3)">
                 <div class="concern-card">
                     <div class="routine-concern-image" style="--concern-photo-zoom: 1.3;">
-                        <div class="routine-concern-photo"><img src="./assets/img/Acne Marks.webp" loading="lazy" decoding="async" alt="Nivis Labs Acne Marks"></div>
+                        <div class="routine-concern-photo"><img src="./assets/img/Acne Marks.webp" srcset="./assets/img/Acne%20Marks-320w.webp 320w, ./assets/img/Acne%20Marks.webp 400w" sizes="320px" width="400" height="400" loading="lazy" decoding="async" alt="Nivis Labs Acne Marks"></div>
                         <span class="routine-concern-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="m9 5 7 7-7 7" />
                             </svg></span>
@@ -673,7 +540,7 @@
             <div class="concern-item" onclick="showDermatRoutine('dark-spots', this, 4)">
                 <div class="concern-card">
                     <div class="routine-concern-image" style="--concern-photo-zoom: 1.2;">
-                        <div class="routine-concern-photo"><img src="./assets/img/Dark Spots.webp" loading="lazy" decoding="async" alt="Nivis Labs Dark Spots"></div>
+                        <div class="routine-concern-photo"><img src="./assets/img/Dark Spots.webp" srcset="./assets/img/Dark%20Spots-320w.webp 320w, ./assets/img/Dark%20Spots.webp 400w" sizes="320px" width="400" height="400" loading="lazy" decoding="async" alt="Nivis Labs Dark Spots"></div>
                         <span class="routine-concern-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="m9 5 7 7-7 7" />
                             </svg></span>
@@ -685,7 +552,7 @@
             <div class="concern-item" onclick="showDermatRoutine('anti-ageing', this, 5)">
                 <div class="concern-card">
                     <div class="routine-concern-image">
-                        <div class="routine-concern-photo"><img src="./assets/img/Anti-Aging.webp" loading="lazy" decoding="async" alt="Nivis Labs Anti-Aging"></div>
+                        <div class="routine-concern-photo"><img src="./assets/img/Anti-Aging.webp" srcset="./assets/img/Anti-Aging-320w.webp 320w, ./assets/img/Anti-Aging.webp 400w" sizes="320px" width="400" height="400" loading="lazy" decoding="async" alt="Nivis Labs Anti-Aging"></div>
                         <span class="routine-concern-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="m9 5 7 7-7 7" />
                             </svg></span>
@@ -697,7 +564,7 @@
             <div class="concern-item" onclick="showDermatRoutine('dehydration', this, 6)">
                 <div class="concern-card">
                     <div class="routine-concern-image" style="--concern-photo-zoom: 1.2;">
-                        <div class="routine-concern-photo"><img src="./assets/img/Dehydration.webp" loading="lazy" decoding="async" alt="Nivis Labs Dehydration"></div>
+                        <div class="routine-concern-photo"><img src="./assets/img/Dehydration.webp" srcset="./assets/img/Dehydration-320w.webp 320w, ./assets/img/Dehydration.webp 400w" sizes="320px" width="400" height="400" loading="lazy" decoding="async" alt="Nivis Labs Dehydration"></div>
                         <span class="routine-concern-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="m9 5 7 7-7 7" />
                             </svg></span>
@@ -1804,7 +1671,7 @@ foreach (['all', 'acne', 'anti-ageing', 'dehydration', 'grey-hair', 'thin-hair',
                 <div class="concern-item" onclick="showHairConcern('grey-hair', this)">
                     <div class="concern-card">
                         <div class="hair-concern-image">
-                            <img src="./assets/img/grey-hair.webp" loading="lazy" decoding="async" alt="Grey hair care">
+                            <img src="./assets/img/grey-hair.webp" srcset="./assets/img/grey-hair-320w.webp 320w, ./assets/img/grey-hair.webp 576w" sizes="180px" width="576" height="576" loading="lazy" decoding="async" alt="Grey hair care">
                             <span class="hair-concern-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="m9 5 7 7-7 7" />
                                 </svg></span>
@@ -1816,7 +1683,7 @@ foreach (['all', 'acne', 'anti-ageing', 'dehydration', 'grey-hair', 'thin-hair',
                 <div class="concern-item" onclick="showHairConcern('thin-hair', this)">
                     <div class="concern-card">
                         <div class="hair-concern-image">
-                            <img src="./assets/img/thin-hair.webp" loading="lazy" decoding="async" alt="Thin hair care">
+                            <img src="./assets/img/thin-hair.webp" srcset="./assets/img/thin-hair-320w.webp 320w, ./assets/img/thin-hair.webp 900w" sizes="180px" width="900" height="900" loading="lazy" decoding="async" alt="Thin hair care">
                             <span class="hair-concern-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="m9 5 7 7-7 7" />
                                 </svg></span>
@@ -1828,7 +1695,7 @@ foreach (['all', 'acne', 'anti-ageing', 'dehydration', 'grey-hair', 'thin-hair',
                 <div class="concern-item" onclick="showHairConcern('hair-fall', this)">
                     <div class="concern-card">
                         <div class="hair-concern-image">
-                            <img src="./assets/img/hair_fall.webp" loading="lazy" decoding="async" alt="Hair fall care">
+                            <img src="./assets/img/hair_fall.webp" srcset="./assets/img/hair_fall-320w.webp 320w, ./assets/img/hair_fall.webp 500w" sizes="180px" width="500" height="500" loading="lazy" decoding="async" alt="Hair fall care">
                             <span class="hair-concern-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="m9 5 7 7-7 7" />
                                 </svg></span>
@@ -1840,7 +1707,7 @@ foreach (['all', 'acne', 'anti-ageing', 'dehydration', 'grey-hair', 'thin-hair',
                 <div class="concern-item" onclick="showHairConcern('dandruff', this)">
                     <div class="concern-card">
                         <div class="hair-concern-image">
-                            <img src="./assets/img/dandruff.webp" loading="lazy" decoding="async" alt="Nivis Labs Anti-Aging">
+                            <img src="./assets/img/dandruff.webp" srcset="./assets/img/dandruff-320w.webp 320w, ./assets/img/dandruff.webp 500w" sizes="180px" width="500" height="500" loading="lazy" decoding="async" alt="Dandruff care">
                             <span class="hair-concern-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="m9 5 7 7-7 7" />
                                 </svg></span>
@@ -2130,202 +1997,10 @@ foreach (['all', 'acne', 'anti-ageing', 'dehydration', 'grey-hair', 'thin-hair',
 
 <!-- formulated sesction   -->
 <!-- explore  section stylings  -->
-<!-- <section class="video_section_wrapper">
-    <div class="container">
-        <h2 class="video_section_title">NIVIS LABS FORMULAS IN FOCUS</h2>
-        <div class="video_section_carousel">
-
-            <div class="px-2">
-                <div class="video_section_card">
-                    <div class="video_section_container">
-                        <video autoplay controls muted loop playsinline poster="./assets/img/reel_1.mp4">
-                            <source src="./assets/img/reel_1.mp4" type="video/mp4">
-                            Your browser does not support the video tag.
-                        </video>
-                    </div>
-
-                </div>
-            </div>
-
-            <div class="px-2">
-                <div class="video_section_card">
-                    <div class="video_section_container">
-                        <video autoplay muted loop playsinline controls poster="./assets/img/reel_2.mp4">
-                            <source src="./assets/img/reel_2.mp4" type="video/mp4">
-                        </video>
-                    </div>
-
-                </div>
-            </div>
-
-           <div class="px-2">
-                <div class="video_section_card">
-                    <div class="video_section_container">
-                        <video autoplay muted loop playsinline controls>
-                            <source src="./assets/img/reel_3.mp4" type="video/mp4">
-                        </video>
-                    </div>
-
-                </div>
-            </div>
-
-            <div class="px-2">
-                <div class="video_section_card">
-                    <div class="video_section_container">
-                        <video autoplay muted loop playsinline controls>
-                            <source src="./assets/img/reel_4.mp4" type="video/mp4">
-                        </video>
-                    </div>
-
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section> -->
-
-
-<!-- <section class="video_section_wrapper d-none d-lg-block">
-    <div class="container">
-        <h2 class="video_section_title text-center fw-bold">NIVIS LABS FORMULAS IN FOCUS</h2>
-        <div class="video_section_carousel ">
-
-            <div class="px-2">
-                <div class="video_section_card">
-                    <div class="video_section_container">
-                        <video autoplay controls muted loop playsinline poster="./assets/img/reel_1.mp4">
-                            <source src="./assets/img/reel_1.mp4" type="video/mp4">
-                            Your browser does not support the video tag.
-                        </video>
-                    </div>
-
-                </div>
-            </div>
-
-            <div class="px-2">
-                <div class="video_section_card">
-                    <div class="video_section_container">
-                        <video autoplay muted loop playsinline controls poster="./assets/img/reel_2.mp4">
-                            <source src="./assets/img/new_video_1.mp4" type="video/mp4">
-                        </video>
-                    </div>
-
-                </div>
-            </div>
-
-            <div class="px-2">
-                <div class="video_section_card">
-                    <div class="video_section_container">
-                        <video autoplay muted loop playsinline controls>
-                            <source src="./assets/img/UV Aqua.mp4" type="video/mp4">
-                        </video>
-                    </div>
-
-                </div>
-            </div>
-
-            <div class="px-2">
-                <div class="video_section_card">
-                    <div class="video_section_container">
-                        <video autoplay muted loop playsinline controls>
-                            <source src="./assets/img/nivis glow.mp4" type="video/mp4">
-                        </video>
-                    </div>
-
-                </div>
-            </div>
-
-        </div>
 
 
 
 
-
-
-    </div>
-</section>
-
-
-<section class="video_section_wrapper d-block d-lg-none">
-    <div class="container">
-        <h2 class="video_section_title">NIVIS LABS FORMULAS IN FOCUS</h2>
-        <div class="video_section_carousel ">
-
-            <div class="swiper-container team-slider">
-                <div class="swiper-wrapper">
-
-                    <div class="swiper-slide">
-                        <div class="px-2">
-                            <div class="video_section_card">
-                                <div class="video_section_container">
-                                    <video autoplay controls muted loop playsinline poster="./assets/img/reel_1.mp4">
-                                        <source src="./assets/img/reel_1.mp4" type="video/mp4">
-                                        Your browser does not support the video tag.
-                                    </video>
-                                </div>
-
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="swiper-slide ">
-                        <div class="px-2">
-                            <div class="video_section_card">
-                                <div class="video_section_container">
-                                    <video autoplay controls muted loop playsinline poster="./assets/img/new_video_1.mp4">
-                                        <source src="./assets/img/new_video_1.mp4" type="video/mp4">
-                                        Your browser does not support the video tag.
-                                    </video>
-                                </div>
-
-                            </div>
-                        </div>
-                    </div>
-
-
-
-                    <div class="swiper-slide">
-                        <div class="px-2">
-                            <div class="video_section_card">
-                                <div class="video_section_container">
-                                    <video autoplay controls muted loop playsinline poster="./assets/img/UV Aqua.mp4">
-                                        <source src="./assets/img/UV Aqua.mp4" type="video/mp4">
-                                        Your browser does not support the video tag.
-                                    </video>
-                                </div>
-
-                            </div>
-                        </div>
-                    </div>
-
-
-
-
-                    <div class="swiper-slide">
-                        <div class="px-2">
-                            <div class="video_section_card">
-                                <div class="video_section_container">
-                                    <video autoplay controls muted loop playsinline poster="./assets/img/nivis glow.mp4">
-                                        <source src="./assets/img/nivis glow.mp4" type="video/mp4">
-                                        Your browser does not support the video tag.
-                                    </video>
-                                </div>
-
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
-
-
-
-
-
-    </div>
-</section> -->
 
 
 
@@ -2346,163 +2021,11 @@ foreach (['all', 'acne', 'anti-ageing', 'dehydration', 'grey-hair', 'thin-hair',
 
 <!-- <hr> -->
 
-<!-- <section class="explore_section_wrapper">
-    <div class="container ">
-
-        <h2 class="explore_section_title">EXPLORE OUR CATEGORIES</h2>
-        <div class="row">
-            <div class="col-md-6 col-lg-3">
-                <div class="explore_section_carousel">
-                    <div>
-                        <div class="explore_section_card">
-                            <div class="explore_section_content">
-                                <h4>SERUMS</h4>
-                                <p>Derm-backed actives for pigmentation, aging & acne.</p>
-                            </div>
-                            <img loading="lazy" decoding="async" src="./assets/img/logo.webp" class="explore_section_img" alt="Serums">
-                            <a href="#" class="explore_section_shop_now">SHOP NOW</a>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-            <div class="col-md-6 col-lg-3">
-                <div class="explore_section_carousel">
-                    <div>
-                        <div class="explore_section_card">
-                            <div class="explore_section_content">
-                                <h4>SERUMS</h4>
-                                <p>Derm-backed actives for pigmentation, aging & acne.</p>
-                            </div>
-                            <img loading="lazy" decoding="async" src="./assets/img/logo.webp" class="explore_section_img" alt="Serums">
-                            <a href="#" class="explore_section_shop_now">SHOP NOW</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-3">
-                <div class="explore_section_carousel">
-                    <div>
-                        <div class="explore_section_card">
-                            <div class="explore_section_content">
-                                <h4>SERUMS</h4>
-                                <p>Derm-backed actives for pigmentation, aging & acne.</p>
-                            </div>
-                            <img loading="lazy" decoding="async" src="./assets/img/logo.webp" class="explore_section_img" alt="Serums">
-                            <a href="#" class="explore_section_shop_now">SHOP NOW</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-3">
-                <div class="explore_section_carousel">
-                    <div>
-                        <div class="explore_section_card">
-                            <div class="explore_section_content">
-                                <h4>SERUMS</h4>
-                                <p>Derm-backed actives for pigmentation, aging & acne.</p>
-                            </div>
-                            <img loading="lazy" decoding="async" src="./assets/img/logo.webp" class="explore_section_img" alt="Serums">
-                            <a href="#" class="explore_section_shop_now">SHOP NOW</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
 
 
 
 
 
-
-
-
-        </div>
-
-    </div>
-</section> -->
-
-
-
-<!-- <section class="video_section_wrapper d-block d-lg-none">
-    <div class="container">
-        <h2 class="video_section_title">EXPLORE OUR CATEGORIES</h2>
-        <div class="video_section_carousel ">
-
-            <div class="swiper-container team-slider">
-                <div class="swiper-wrapper">
-
-                    <div class="swiper-slide">
-                        <div class="px-2">
-                            <div class="video_section_card">
-                                <div class="video_section_container">
-                                    <video autoplay controls muted loop playsinline poster="./assets/img/reel_1.mp4">
-                                        <source src="./assets/img/reel_1.mp4" type="video/mp4">
-                                        Your browser does not support the video tag.
-                                    </video>
-                                </div>
-
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="swiper-slide " >
-                        <div class="px-2">
-                            <div class="video_section_card">
-                                <div class="video_section_container">
-                                    <video autoplay controls muted loop playsinline poster="./assets/img/new_video_1.mp4">
-                                        <source src="./assets/img/new_video_1.mp4" type="video/mp4">
-                                        Your browser does not support the video tag.
-                                    </video>
-                                </div>
-
-                            </div>
-                        </div>
-                    </div>
-
-
-
-                    <div class="swiper-slide">
-                        <div class="px-2">
-                            <div class="video_section_card">
-                                <div class="video_section_container">
-                                    <video autoplay controls muted loop playsinline poster="./assets/img/UV Aqua.mp4">
-                                        <source src="./assets/img/UV Aqua.mp4" type="video/mp4">
-                                        Your browser does not support the video tag.
-                                    </video>
-                                </div>
-
-                            </div>
-                        </div>
-                    </div>
-
-
-
-
-                    <div class="swiper-slide">
-                        <div class="px-2">
-                            <div class="video_section_card">
-                                <div class="video_section_container">
-                                    <video autoplay controls muted loop playsinline poster="./assets/img/nivis glow.mp4">
-                                        <source src="./assets/img/nivis glow.mp4" type="video/mp4">
-                                        Your browser does not support the video tag.
-                                    </video>
-                                </div>
-
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
-
-
-
-
-
-    </div>
-</section> -->
 
 
 
@@ -2512,32 +2035,7 @@ foreach (['all', 'acne', 'anti-ageing', 'dehydration', 'grey-hair', 'thin-hair',
 
 <!-- skinthesis section  -->
 <!-- SECTION 1: STRAIGHT UP (FORMER SKINTHESIS) -->
-<!-- <section class="index_straight-up_section">
-    <div class="container">
-        <h5 class="text-uppercase ls-2 text-white">/NIVIS SKIN GUIDE/</h5>
-        <h2 class="fw-bold mb-4 text-white">Clear answers for everyday skincare decisions</h2>
 
-        <div class="search-box mx-auto nivis-inline-search">
-            <div class="input-group">
-                <span class="input-group-text bg-white border-0">
-                    <i class="fa fa-search text-muted"></i>
-                </span>
-                <input type="search" class="form-control border-0" id="indexGuideSearchInput" autocomplete="off" placeholder="Search products and categories">
-            </div>
-            <div class="nivis-search-results nivis-search-results--inline" id="indexGuideSearchResults"></div>
-        </div>
-
-        <div class="d-flex flex-wrap justify-content-center mt-4">
-
-            <a href="general_advice.php" class="index_img_section__badge mx-1">Advice</a>
-            <a href="skin_condition.php" class="index_img_section__badge mx-1">Conditions</a>
-            <a href="how-tos.php" class="index_img_section__badge mx-1">How-To</a>
-            <a href="integrety.php" class="index_img_section__badge mx-1">Ingredients</a>
-            <a href="index.php" class="index_img_section__badge mx-1">Index</a>
-
-        </div>
-    </div>
-</section> -->
 
 
 
@@ -2548,277 +2046,15 @@ foreach (['all', 'acne', 'anti-ageing', 'dehydration', 'grey-hair', 'thin-hair',
 
 
 
-<!-- <section class="index_straight-up_section">
-    <div class="container">
 
-        <h5 class="text-uppercase ls-2">NIVIS SKIN GUIDE</h5>
-
-        <h2 class="fw-bold mb-4">
-            Clear answers for everyday
-            <span>skincare decisions</span>
-        </h2>
-
-        <div class="search-box mx-auto nivis-inline-search">
-            <div class="input-group">
-                <span class="input-group-text bg-white border-0">
-                    <i class="fa fa-search"></i>
-                </span>
-
-                <input type="search"
-                    class="form-control border-0"
-                    id="indexGuideSearchInput"
-                    autocomplete="off"
-                    placeholder="Search products and categories">
-
-            </div>
-
-            <div class="nivis-search-results nivis-search-results--inline"
-                id="indexGuideSearchResults">
-            </div>
-        </div>
-
-
-        <div class="d-flex flex-wrap justify-content-center mt-4 index-guide-categories">
-
-            <a href="general_advice.php"
-                class="index_img_section__badge mx-1">
-                Advice
-            </a>
-
-            <a href="skin_condition.php"
-                class="index_img_section__badge mx-1">
-                Conditions
-            </a>
-
-            <a href="how-tos.php"
-                class="index_img_section__badge mx-1">
-                How-To
-            </a>
-
-            <a href="integrety.php"
-                class="index_img_section__badge mx-1">
-                Ingredients
-            </a>
-
-            <a href="index.php"
-                class="index_img_section__badge mx-1">
-                Index
-            </a>
-
-        </div>
-
-    </div>
-</section> -->
 <!-- SECTION 2: ICONS -->
-<!-- <section class="index_last_second">
-    <div class="container">
-        <div class="row text-center">
-            <div class="col-6 col-md-3 mb-3 icon-box">
-                <img loading="lazy" decoding="async" src="https://cdn-icons-png.flaticon.com/512/2833/2833315.png" style="width: 100px;">
-                <p>Quality-Focused Formulas</p>
-            </div>
-            <div class="col-6 col-md-3 mb-3 icon-box">
-                <img loading="lazy" decoding="async" src="https://cdn-icons-png.flaticon.com/512/3063/3063822.png" style="width: 100px;">
-                <p>Skin-Friendly Approach</p>
-            </div>
-            <div class="col-6 col-md-3 mb-3 icon-box">
-                <img loading="lazy" decoding="async" src="https://cdn-icons-png.flaticon.com/512/2913/2913564.png" style="width: 100px;">
-                <p>Thoughtful Ingredient Selection</p>
-            </div>
-            <div class="col-6 col-md-3 mb-3 icon-box">
-                <img loading="lazy" decoding="async" src="https://cdn-icons-png.flaticon.com/512/802/802826.png" style="width: 100px;">
-                <p>Built for Daily Routines</p>
-            </div>
-        </div>
-    </div>
-</section> -->
-
-
-<!-- <section class="explore_section_wrapper">
-    <div class="container">
-
-        <h2 class="explore_section_title">EXPLORE OUR CATEGORIES</h2>
-
-        <div class="row g-3">
-            <div class="col-md-6 col-xl-3">
-
-                <a href="category.php?category=face-serum" class="explore_section_card">
-
-                    <div class="explore_section_content">
-                        <h4>Face Serum</h4>
-                        <p>Targeted actives for glow, acne marks, and uneven tone.</p>
-                    </div>
-                    <img loading="lazy" decoding="async" src="./assets/img/FACE SERUM.webp" class="explore_section_img" alt="Face Serum">
-                    <span class="explore_section_shop_now">SHOP NOW</span>
-
-                </a>
-
-            </div>
-
-            <div class="col-md-6 col-xl-3">
-
-                <a href="category.php?category=moisturizers" class="explore_section_card">
-                    <div class="explore_section_content">
-                        <h4>Moisturizers</h4>
-                        <p>Hydration and barrier repair for daily skin comfort.</p>
-                    </div>
-                    <img loading="lazy" decoding="async" src="./assets/img/foot cream.webp" class="explore_section_img" alt="Moisturizers">
-                    <span class="explore_section_shop_now">SHOP NOW</span>
-                </a>
-
-            </div>
-
-            <div class="col-md-6 col-xl-3">
-
-                <a href="category.php?category=sunscreen" class="explore_section_card">
-                    <div class="explore_section_content">
-                        <h4>Sunscreen</h4>
-                        <p>Advanced UV protection for everyday outdoor care.</p>
-                    </div>
-                    <img loading="lazy" decoding="async" src="./assets/img/face spray.webp" class="explore_section_img" alt="Sunscreen">
-                    <span class="explore_section_shop_now">SHOP NOW</span>
-                </a>
-
-            </div>
-
-            <div class="col-md-6 col-xl-3">
-                <a href="category.php?category=face-cleanser" class="explore_section_card">
-                    <div class="explore_section_content">
-                        <h4>Face Cleanser</h4>
-                        <p>Gentle daily cleansing for fresh, balanced skin.</p>
-                    </div>
-                    <img loading="lazy" decoding="async" src="./assets/img/SUNSCFREEN.webp" class="explore_section_img" alt="Face Cleanser">
-                    <span class="explore_section_shop_now">SHOP NOW</span>
-                </a>
-            </div>
-        </div>
-
-
-    </div>
 
 
 
 
-</section>
 
 
 
-
-<section>
-    <div class="faq-section">
-
-        <h2 class="faq-title">FREQUENTLY ASKED</h2>
-        <p class="faq-subtitle">
-            Quick answers about Nivis Labs, our product approach, and how to choose the right formula for your routine.
-        </p>
-
-        <div class="accordion" id="faqAccordion">
-
-
-            <div class="accordion-item">
-                <h2 class="accordion-header">
-                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
-                        What is Nivis Labs?
-                    </button>
-                </h2>
-                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
-                    <div class="accordion-body">
-                        Nivis Labs is a skincare brand focused on practical, science-aware formulas for everyday skin
-                        needs like hydration, cleansing, sun protection, brightening, and barrier support.
-                    </div>
-                </div>
-            </div>
-
-
-            <div class="accordion-item">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                        data-bs-target="#faq2">
-                        How does Nivis Labs choose products?
-                    </button>
-                </h2>
-                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                    <div class="accordion-body">
-                        We build around real use cases first, then choose ingredients, textures, and product formats
-                        that make the formula easy to understand and easy to use consistently.
-                    </div>
-                </div>
-            </div>
-
-
-            <div class="accordion-item">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                        data-bs-target="#faq3">
-                        Why choose Nivis Labs?
-                    </button>
-                </h2>
-                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                    <div class="accordion-body">
-                        Nivis Labs keeps skincare simple: clear categories, focused formulas, transparent product
-                        information, and routines that support healthy-looking skin without unnecessary confusion.
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
-    </div>
-</section> -->
-
-
-<!-- <section class="featured-section">
-    <div class="container">
-
-        <h2 class="featured-title">FEATURED IN</h2>
-        <div class="featured-line"></div>
-
-        <p class="featured-subtitle">
-            Trusted by customers looking for clear, practical skincare from Nivis Labs.
-        </p>
-
-         <div class="row g-4 justify-content-center">
-
-            <div class="col-6 col-md-4 col-lg-2">
-                <div class="last_section">
-                    <img loading="lazy" decoding="async" src="./assets/img/FACE SERUM.webp" alt="products" class="img-fluid">
-                </div>
-            </div>
-
-            <div class="col-6 col-md-4 col-lg-2">
-                <div class="last_section">
-                    <img loading="lazy" decoding="async" src="./assets/img/face spray.webp" alt="product" class="img-fluid">
-                </div>
-            </div>
-
-            <div class="col-6 col-md-4 col-lg-2">
-                <div class="last_section">
-                    <img loading="lazy" decoding="async" src="./assets/img/foot cream.webp" alt="product" class="img-fluid">
-                </div>
-            </div>
-
-            <div class="col-6 col-md-4 col-lg-2">
-                <div class="last_section">
-                    <img loading="lazy" decoding="async" src="./assets/img/SUNSCFREEN.webp" alt="product" class="img-fluid">
-                </div>
-            </div>
-
-            <div class="col-6 col-md-4 col-lg-2">
-                <div class="last_section">
-                    <img loading="lazy" decoding="async" src="./assets/img/INSTA GLOW.webp" alt="product" class="img-fluid">
-                </div>
-            </div>
-
-            <div class="col-6 col-md-4 col-lg-2">
-                <div class="last_section">
-                    <img loading="lazy" decoding="async" src="./assets/img/face spray.webp" alt="product" class="img-fluid">
-                </div>
-            </div>
-
-        </div>
-
-    </div>
-</section> -->
 
 
 
@@ -2828,209 +2064,7 @@ foreach (['all', 'acne', 'anti-ageing', 'dehydration', 'grey-hair', 'thin-hair',
      EXPLORE OUR CATEGORIES
 ========================================================= -->
 
-<!-- <section class=" py-5">
 
- 
-    <div class="container ">
-
-       
-        <div class="nivis_index_fifth_section__kicker">
-            <span></span>
-            DISCOVER SOLUTIONS
-            <span></span>
-        </div>
-
-       
-        <h2 class="nivis_index_fifth_section__title">
-            Explore Our <strong>Categories</strong>
-        </h2>
-
-        
-        <p class="nivis_index_fifth_section__subtitle">
-            Science-backed skincare for every unique need
-        </p>
-
-
-        
-        <div class="row g-3
-                    nivis_index_fifth_section__cards">
-
-         
-            <div class="col-md-6 col-xl-3">
-
-                <a href="category.php?category=face-serum"
-                    class="nivis_index_fifth_section__card">
-
-                    <span class="nivis_index_fifth_section__number">
-                        01
-                    </span>
-
-                    <div class="nivis_index_fifth_section__content">
-
-                        <h4>Face Serum</h4>
-
-                        <p>
-                            Targeted actives for glow, acne marks,
-                            and uneven tone.
-                        </p>
-
-                    </div>
-
-                    <div class="nivis_index_fifth_section__product">
-
-                        <img loading="lazy" decoding="async" src="./assets/img/FACE SERUM.webp"
-                            alt="Face Serum">
-
-                    </div>
-
-                    <span class="nivis_index_fifth_section__shop">
-
-                        <span>SHOP NOW</span>
-
-                        <b>
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </b>
-
-                    </span>
-
-                </a>
-
-            </div>
-
-
-           
-            <div class="col-md-6 col-xl-3">
-
-                <a href="category.php?category=moisturizers"
-                    class="nivis_index_fifth_section__card">
-
-                    <span class="nivis_index_fifth_section__number">
-                        02
-                    </span>
-
-                    <div class="nivis_index_fifth_section__content">
-
-                        <h4>Moisturizers</h4>
-
-                        <p>
-                            Hydration and barrier repair for daily
-                            skin comfort.
-                        </p>
-
-                    </div>
-
-                    <div class="nivis_index_fifth_section__product">
-
-                        <img loading="lazy" decoding="async" src="./assets/img/foot cream.webp"
-                            alt="Moisturizers">
-
-                    </div>
-
-                    <span class="nivis_index_fifth_section__shop">
-
-                        <span>SHOP NOW</span>
-
-                        <b>
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </b>
-
-                    </span>
-
-                </a>
-
-            </div>
-
-
-           
-            <div class="col-md-6 col-xl-3">
-
-                <a href="category.php?category=sunscreen"
-                    class="nivis_index_fifth_section__card">
-
-                    <span class="nivis_index_fifth_section__number">
-                        03
-                    </span>
-
-                    <div class="nivis_index_fifth_section__content">
-
-                        <h4>Sunscreen</h4>
-
-                        <p>
-                            Advanced UV protection for everyday
-                            outdoor care.
-                        </p>
-
-                    </div>
-
-                    <div class="nivis_index_fifth_section__product">
-
-                        <img loading="lazy" decoding="async" src="./assets/img/face spray.webp"
-                            alt="Sunscreen">
-
-                    </div>
-
-                    <span class="nivis_index_fifth_section__shop">
-
-                        <span>SHOP NOW</span>
-
-                        <b>
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </b>
-
-                    </span>
-
-                </a>
-
-            </div>
-
-
-            
-            <div class="col-md-6 col-xl-3">
-
-                <a href="category.php?category=face-cleanser"
-                    class="nivis_index_fifth_section__card">
-
-                    <span class="nivis_index_fifth_section__number">
-                        04
-                    </span>
-
-                    <div class="nivis_index_fifth_section__content">
-
-                        <h4>Face Cleanser</h4>
-
-                        <p>
-                            Gentle daily cleansing for fresh,
-                            balanced skin.
-                        </p>
-
-                    </div>
-
-                    <div class="nivis_index_fifth_section__product">
-
-                        <img loading="lazy" decoding="async" src="./assets/img/SUNSCFREEN.webp"
-                            alt="Face Cleanser">
-
-                    </div>
-
-                    <span class="nivis_index_fifth_section__shop">
-
-                        <span>SHOP NOW</span>
-
-                        <b>
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </b>
-
-                    </span>
-
-                </a>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section> -->
 
 
 
@@ -3039,586 +2073,22 @@ foreach (['all', 'acne', 'anti-ageing', 'dehydration', 'grey-hair', 'thin-hair',
      FREQUENTLY ASKED QUESTIONS
 ========================================================= -->
 
-<!-- <section class="nivis_index_sixth_section">
 
-   
-    <div class="nivis_index_sixth_section__side
-                nivis_index_sixth_section__side--left">
 
-        <span>FORMULAS</span>
-        <span>FOR A</span>
-        <span>BRIGHTER</span>
-        <span>YOU</span>
 
-        <i></i>
 
-    </div>
 
 
-  
-    <div class="container">
 
-        <div class="nivis_index_sixth_section__panel">
 
-           
-            <div class="nivis_index_sixth_section__kicker">
 
-                ANSWERS YOU CAN TRUST
+<script src="./assets/js/home-carousels.min.js?v=<?= filemtime(__DIR__ . '/assets/js/home-carousels.min.js') ?>" defer></script>
 
-                <span></span>
 
-            </div>
 
 
-           
-            <h2 class="nivis_index_sixth_section__title">
-                Frequently Asked
-                <strong>Questions</strong>
-            </h2>
-
-
-           
-            <p class="nivis_index_sixth_section__subtitle">
-
-                Quick answers about Nivis Labs, our product approach,
-                and how to choose the right formula for your routine.
-
-            </p>
-
-
-         
-            <div class="accordion
-                        nivis_index_sixth_section__accordion"
-                id="faqAccordion">
-
-
-               
-                <div class="accordion-item">
-
-                    <h2 class="accordion-header">
-
-                        <button class="accordion-button"
-                            type="button"
-                            data-bs-toggle="collapse"
-                            data-bs-target="#faq1"
-                            aria-expanded="true"
-                            aria-controls="faq1">
-
-                            What is Nivis Labs?
-
-                        </button>
-
-                    </h2>
-
-
-                    <div id="faq1"
-                        class="accordion-collapse collapse show"
-                        data-bs-parent="#faqAccordion">
-
-                        <div class="accordion-body">
-
-                            Nivis Labs is a skincare brand focused on
-                            practical, science-aware formulas for everyday
-                            skin needs like hydration, cleansing,
-                            sun protection, brightening, and barrier support.
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-               
-                <div class="accordion-item">
-
-                    <h2 class="accordion-header">
-
-                        <button class="accordion-button collapsed"
-                            type="button"
-                            data-bs-toggle="collapse"
-                            data-bs-target="#faq2"
-                            aria-expanded="false"
-                            aria-controls="faq2">
-
-                            How does Nivis Labs choose products?
-
-                        </button>
-
-                    </h2>
-
-
-                    <div id="faq2"
-                        class="accordion-collapse collapse"
-                        data-bs-parent="#faqAccordion">
-
-                        <div class="accordion-body">
-
-                            We build around real use cases first, then choose
-                            ingredients, textures, and product formats that
-                            make the formula easy to understand and easy to
-                            use consistently.
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-               
-                <div class="accordion-item">
-
-                    <h2 class="accordion-header">
-
-                        <button class="accordion-button collapsed"
-                            type="button"
-                            data-bs-toggle="collapse"
-                            data-bs-target="#faq3"
-                            aria-expanded="false"
-                            aria-controls="faq3">
-
-                            Why choose Nivis Labs?
-
-                        </button>
-
-                    </h2>
-
-
-                    <div id="faq3"
-                        class="accordion-collapse collapse"
-                        data-bs-parent="#faqAccordion">
-
-                        <div class="accordion-body">
-
-                            Nivis Labs keeps skincare simple: clear categories,
-                            focused formulas, transparent product information,
-                            and routines that support healthy-looking skin
-                            without unnecessary confusion.
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section> -->
-
-
-
-
-
-
-
-
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
-
-<script>
-    $(document).ready(function() {
-        const spotlightCarousel = $('#spotlightProductCarousel');
-        const SPOTLIGHT_IMAGE_INTERVAL_MS = 2500;
-        const SPOTLIGHT_SLIDE_MS = 400;
-        const spotlightReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-        let spotlightImageTimer;
-        let lastSpotlightSnapshot = null;
-        let spotlightRequestPending = false;
-
-        function escapeSpotlightHtml(value) {
-            return String(value ?? '').replace(/[&<>"']/g, function(char) {
-                return {
-                    '&': '&amp;',
-                    '<': '&lt;',
-                    '>': '&gt;',
-                    '"': '&quot;',
-                    "'": '&#039;'
-                } [char];
-            });
-        }
-
-        function spotlightProductCard(product) {
-            const fallbackImage = './assets/img/logo.webp';
-            const imageUrl = (product.images && product.images.length > 0) ?
-                product.images[0] :
-                (product.imageUrl || product.primaryImage || fallbackImage);
-            const slideImages = [
-                ...(Array.isArray(product.images) ? product.images : []),
-                product.imageUrl,
-                product.primaryImage,
-                product.secondaryImageUrl
-            ].filter(Boolean)
-                .filter((image, index, list) => list.indexOf(image) === index)
-                .filter(image => !String(image).toLowerCase().includes('/assets/img/product.webp'));
-            if (!slideImages.length) slideImages.push(imageUrl);
-            // A copy of the first image goes at the end, so the last image slides
-            // forward into the first one instead of rewinding back through all of them.
-            const loopImages = slideImages.length > 1 ? [...slideImages, slideImages[0]] : slideImages;
-            const slidesHtml = loopImages.map((image, index) => `
-                <img class="spotlight-slide" ${index === 0 ? 'src' : 'data-src'}="${escapeSpotlightHtml(image)}" alt="${index >= slideImages.length ? '' : `${escapeSpotlightHtml(product.name || 'Product')}${index ? ` view ${index + 1}` : ''}`}"${index >= slideImages.length ? ' aria-hidden="true"' : ''} ${index === 0 ? 'loading="lazy"' : ''} decoding="async" onerror="this.onerror=null;this.src='${fallbackImage}';">
-            `).join('');
-            const dotsHtml = slideImages.length > 1 ?
-                `<div class="spotlight-slide-dots">${slideImages.map((_, index) => `<span class="${index === 0 ? 'is-active' : ''}"></span>`).join('')}</div>` :
-                '';
-            const productKey = product.urlKey || product.url_key || product.sku || product.id || product.name || '';
-            const link = `product-detail.php?product=${encodeURIComponent(productKey)}`;
-            const subtitle = product.subtitle || product.displayConcern || product.concern || product.category || 'Skincare';
-            const size = product.size ? `<span class="spotlight-product-size">${escapeSpotlightHtml(product.size)}</span>` : '';
-            const priceNumber = Number(String(product.priceNumber || product.price || '0').replace(/,/g, '').replace(/[^0-9.]/g, '')) || 0;
-            const priceLabel = window.NivisPricing.html(priceNumber);
-
-            return `
-                <div class="px-2">
-                    <div class="spotlight-card"
-                        data-product-id="${escapeSpotlightHtml(productKey)}"
-                        data-product-name="${escapeSpotlightHtml(product.name || 'Product')}"
-                        data-product-price="${escapeSpotlightHtml(priceNumber)}"
-                        data-product-image="${escapeSpotlightHtml(imageUrl)}"
-                        data-price="${escapeSpotlightHtml(priceNumber)}">
-                        <a href="${escapeSpotlightHtml(link)}">
-                            <div class="product-img-wrap spotlight-image-wrap spotlight-image-slider mb-3" data-slide-index="0" data-slide-count="${slideImages.length}">
-                                <div class="spotlight-slides">${slidesHtml}</div>
-                                ${dotsHtml}
-                            </div>
-                            <h6 class="fw-bold">${escapeSpotlightHtml(product.name || 'Product')} ${size}</h6>
-                            <p class="small text-muted mb-2">${escapeSpotlightHtml(subtitle)}</p>
-                            
-                            <div class="spotlight-card__price mb-3"><span class="ms-1">${priceLabel}</span></div>
-                        </a>
-                        <div class="spotlight-card__popover">
-                            <div class="spotlight-card__popover-title">${escapeSpotlightHtml(product.name || 'Product')}</div>
-                            <p class="spotlight-card__popover-text">${escapeSpotlightHtml(subtitle)}</p>
-                            <div class="spotlight-card__popover-meta">${escapeSpotlightHtml(product.type || 'Product')} ${product.size ? `• ${escapeSpotlightHtml(product.size)}` : ''} • <span class="nivis-product-price">${priceLabel}</span></div>
-                        </div>
-                        <button type="button" class="btn btn-dark spotlight-card__btn w-100 rounded-0">ADD TO CART</button>
-                    </div>
-                </div>
-            `;
-        }
-
-        function initProductCarousel() {
-            if (!spotlightCarousel.length || spotlightCarousel.hasClass('slick-initialized')) return;
-
-            spotlightCarousel.slick({
-                slidesToShow: 4,
-                slidesToScroll: 1,
-                autoplay: true,
-                // Slow enough that each card's image slider is visible before the cards move on.
-                autoplaySpeed: 3000,
-                speed: 450,
-                responsive: [{
-                        breakpoint: 1024,
-                        settings: {
-                            slidesToShow: 3
-                        }
-                    },
-                    {
-                        breakpoint: 768,
-                        settings: {
-                            slidesToShow: 2
-                        }
-                    },
-                    {
-                        breakpoint: 480,
-                        settings: {
-                            slidesToShow: 1
-                        }
-                    }
-                ]
-            });
-        }
-
-        async function loadSpotlightProducts() {
-            if (!spotlightCarousel.length || spotlightRequestPending) return;
-            spotlightRequestPending = true;
-
-            try {
-                const earlyRequest = window.nivisHomeCatalogRequest;
-                window.nivisHomeCatalogRequest = null;
-                let result = await earlyRequest;
-                if (!result) {
-                    const response = await fetch('fetch_category_products.php?category=all', {
-                        headers: { Accept: 'application/json' }
-                    });
-                    if (!response.ok) throw new Error('Product request failed');
-                    result = await response.json();
-                }
-                if (!Array.isArray(result.products)) throw new Error('Invalid product response');
-                const products = result.products;
-                window.dispatchEvent(new CustomEvent('nivis-home-catalog', { detail: products }));
-                const snapshot = JSON.stringify(products);
-                if (snapshot === lastSpotlightSnapshot) return;
-
-                if (spotlightCarousel.hasClass('slick-initialized')) {
-                    spotlightCarousel.slick('unslick');
-                }
-                if (products.length > 0) {
-                    spotlightCarousel.html(products.map(spotlightProductCard).join(''));
-                } else {
-                    spotlightCarousel.html('<p class="text-muted mb-0 px-3">No products found.</p>');
-                }
-                lastSpotlightSnapshot = snapshot;
-            } catch (error) {
-                console.error('Unable to load spotlight products:', error);
-                if (lastSpotlightSnapshot === null) {
-                    spotlightCarousel.html('<p class="text-danger mb-0 px-3">Unable to load products.</p>');
-                }
-            } finally {
-                spotlightRequestPending = false;
-            }
-
-            if (spotlightCarousel.children().length > 1) {
-                initProductCarousel();
-                if (spotlightCarousel.is(':hover') || spotlightCarousel[0].contains(document.activeElement)) {
-                    spotlightCarousel.slick('slickPause');
-                }
-            }
-            restartSpotlightImageTimer();
-        }
-
-        spotlightCarousel.on('mouseenter focusin', function() {
-            if (spotlightCarousel.hasClass('slick-initialized')) {
-                spotlightCarousel.slick('slickPause');
-            }
-        });
-
-        spotlightCarousel.on('mouseleave focusout', function() {
-            if (!this.matches(':hover') && !this.contains(document.activeElement) &&
-                spotlightCarousel.hasClass('slick-initialized')) {
-                spotlightCarousel.slick('slickPlay');
-                restartSpotlightImageTimer();
-            }
-        });
-
-        spotlightCarousel.on('click', '.spotlight-card__btn', function(e) {
-            e.preventDefault();
-            e.stopPropagation();
-
-            const card = this.closest('[data-product-id]');
-            if (!card || !window.NivisCart) return;
-
-            const product = window.NivisCart.fromCard(card);
-            if (!product) return;
-
-            if (typeof window.addProductToCart === 'function') {
-                window.addProductToCart(product);
-                return;
-            }
-
-            window.NivisCart.add(product, 1);
-
-            const drawer = document.getElementById('cartDrawer');
-            if (drawer && window.bootstrap) {
-                bootstrap.Offcanvas.getOrCreateInstance(drawer).show();
-            }
-        });
-
-        $(document).on('click', '#hair-routine-content .hair-result-btn', function(e) {
-            e.preventDefault();
-            e.stopPropagation();
-
-            const card = this.closest('[data-product-id]');
-            if (!card || !window.NivisCart) return;
-
-            const product = window.NivisCart.fromCard(card);
-            if (!product) return;
-
-            if (typeof window.addProductToCart === 'function') {
-                window.addProductToCart(product);
-                return;
-            }
-
-            window.NivisCart.add(product, 1);
-
-            const drawer = document.getElementById('cartDrawer');
-            if (drawer && window.bootstrap) {
-                bootstrap.Offcanvas.getOrCreateInstance(drawer).show();
-            }
-        });
-
-        spotlightCarousel.on('mouseenter focusin', '.spotlight-card', function() {
-            this.classList.add('is-hovered');
-        });
-
-        spotlightCarousel.on('mouseleave focusout', '.spotlight-card', function() {
-            this.classList.remove('is-hovered');
-        });
-
-        function setSpotlightTrack(track, index, animate) {
-            track.style.transition = animate && !spotlightReducedMotion.matches ? `transform ${SPOTLIGHT_SLIDE_MS}ms ease-in-out` : 'none';
-            track.style.transform = `translateX(-${index * 100}%)`;
-        }
-
-        function getSpotlightImageSliders() {
-            const selector = spotlightCarousel.hasClass('slick-initialized') ?
-                '.slick-active .spotlight-image-slider' : '.spotlight-image-slider';
-            return Array.from(spotlightCarousel[0]?.querySelectorAll(selector) ?? []);
-        }
-
-        function prepareSpotlightSlide(slider) {
-            const count = Number(slider.dataset.slideCount) || 1;
-            const track = slider.querySelector('.spotlight-slides');
-            if (!track || count < 2) return null;
-
-            const current = Number(slider.dataset.slideIndex) || 0;
-            const next = (current % count) + 1;
-            const image = track.children[next];
-            if (!image) return null;
-
-            if (image.dataset.src) {
-                image.src = image.dataset.src;
-                delete image.dataset.src;
-            }
-            return { slider, track, count, current, next, image };
-        }
-
-        function advanceSpotlightSlide({ slider, track, count, current, next }) {
-            // The last slide is a copy of the first image for a seamless loop.
-            if (current === count) {
-                setSpotlightTrack(track, 0, false);
-                void track.offsetWidth;
-            }
-
-            slider.dataset.slideIndex = String(next);
-            setSpotlightTrack(track, next, true);
-
-            slider.querySelectorAll('.spotlight-slide-dots span').forEach((dot, dotIndex) => {
-                dot.classList.toggle('is-active', dotIndex === next % count);
-            });
-
-            if (next === count) {
-                window.setTimeout(function() {
-                    if (Number(slider.dataset.slideIndex) !== count) return;
-                    slider.dataset.slideIndex = '0';
-                    setSpotlightTrack(track, 0, false);
-                }, SPOTLIGHT_SLIDE_MS + 50);
-            }
-        }
-
-        function advanceSpotlightSlides() {
-            const carousel = spotlightCarousel[0];
-            if (document.hidden || !carousel) return;
-            const bounds = carousel.getBoundingClientRect();
-            if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) return;
-
-            const slides = getSpotlightImageSliders().map(prepareSpotlightSlide).filter(Boolean);
-            // Keep the group on its current images while any next image is still loading.
-            if (slides.some(({ image }) => !image.complete)) return;
-
-            const readySlides = slides.filter(({ image }) => image.naturalWidth > 0);
-            readySlides.forEach(advanceSpotlightSlide);
-            readySlides.forEach(({ slider }) => prepareSpotlightSlide(slider));
-        }
-
-        function restartSpotlightImageTimer() {
-            window.clearInterval(spotlightImageTimer);
-            const sliders = getSpotlightImageSliders();
-            if (!sliders.length) return;
-            const bounds = spotlightCarousel[0].getBoundingClientRect();
-            if (bounds.bottom > -200 && bounds.top < window.innerHeight + 200) {
-                sliders.forEach(prepareSpotlightSlide);
-            }
-            spotlightImageTimer = window.setInterval(advanceSpotlightSlides, SPOTLIGHT_IMAGE_INTERVAL_MS);
-        }
-
-        spotlightCarousel.on('beforeChange', function() {
-            window.clearInterval(spotlightImageTimer);
-        });
-        spotlightCarousel.on('afterChange breakpoint', restartSpotlightImageTimer);
-
-        loadSpotlightProducts();
-        window.setInterval(function() {
-            if (!document.hidden) loadSpotlightProducts();
-        }, 60000);
-
-        // 2. Countdown Timer Logic
-        function startTimer(duration) {
-            var timer = duration,
-                hours, minutes, seconds;
-            setInterval(function() {
-                hours = parseInt(timer / 3600, 10);
-                minutes = parseInt((timer % 3600) / 60, 10);
-                seconds = parseInt(timer % 60, 10);
-
-                $('#hrs').text(hours < 10 ? "0" + hours : hours);
-                $('#min').text(minutes < 10 ? "0" + minutes : minutes);
-                $('#sec').text(seconds < 10 ? "0" + seconds : seconds);
-
-                if (--timer < 0) {
-                    timer = duration;
-                }
-            }, 1000);
-        }
-        startTimer(33593); // 09:19:53 in seconds
-    });
-</script>
-
-<!-- explore stylings  -->
-<script>
-    $(document).ready(function() {
-        const labsCarousel = $('.nivis_labs_section__carousel');
-        labsCarousel.slick({
-            slidesToShow: 4,
-            slidesToScroll: 1,
-            autoplay: true,
-            autoplaySpeed: 4000,
-            arrows: true,
-            dots: false,
-            responsive: [{
-                    breakpoint: 1200,
-                    settings: {
-                        slidesToShow: 2
-                    }
-                },
-                {
-                    breakpoint: 768,
-                    settings: {
-                        slidesToShow: 1,
-                        arrows: false
-                    }
-                }
-            ]
-        });
-
-        labsCarousel.on('mouseenter focusin', function() {
-            labsCarousel.slick('slickPause');
-        });
-        labsCarousel.on('mouseleave focusout', function() {
-            if (!this.matches(':hover') && !this.contains(document.activeElement)) {
-                labsCarousel.slick('slickPlay');
-            }
-        });
-
-        $('.explore_section_carousel').slick({
-            slidesToShow: 4,
-            slidesToScroll: 1,
-            infinite: false,
-            responsive: [{
-                    breakpoint: 1024,
-                    settings: {
-                        slidesToShow: 2
-                    }
-                },
-                {
-                    breakpoint: 768,
-                    settings: {
-                        slidesToShow: 1
-                    }
-                }
-            ]
-        });
-    });
-</script>
-
-
-
-
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Preserve Bootstrap's homepage cascade order using the stylesheet already loaded in the head. -->
+<link rel="stylesheet" href="./assets/vendor/bootstrap-5.3.3.min.css?v=5.3.3">
 <section class="trust-features-section">
     <div class="container">
         <div class="row g-4 justify-content-center">
@@ -3722,9 +2192,8 @@ foreach (['all', 'acne', 'anti-ageing', 'dehydration', 'grey-hair', 'thin-hair',
 
 <div class="container">
 
-<!-- Elfsight Google Reviews | Untitled Google Reviews -->
-<script src="https://elfsightcdn.com/platform.js" async></script>
-<div class="elfsight-app-8c17be01-a274-45f5-9624-9ee479de203a" data-elfsight-app-lazy></div>
+<!-- Elfsight Google Reviews -->
+<div class="elfsight-app-8c17be01-a274-45f5-9624-9ee479de203a" data-elfsight-app-lazy data-home-reviews></div>
 </div>
 
 

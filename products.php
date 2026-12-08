@@ -22,4 +22,8 @@ include __DIR__ . '/navbar.php';
     </div>
 </div>
 
-<?php include 'footer.php'; ?>
+<?php
+require_once __DIR__ . '/public_catalog_cache.php';
+outputCategoryCatalogSnapshot($allProducts ? 'products' : $category);
+include 'footer.php';
+?>
