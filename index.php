@@ -724,10 +724,59 @@
 
 
 
+<?php
+// Read the last successful catalog responses without waiting for EverShop during page rendering.
+$homeConcernProducts = [];
+foreach (['all', 'acne', 'anti-ageing', 'dehydration', 'grey-hair', 'thin-hair', 'hair-fall'] as $homeConcernCategory) {
+    $cacheFile = __DIR__ . '/cache/category-products-' . NIVIS_CATEGORY_CACHE_VERSION . '-' . $homeConcernCategory . '.json';
+    $cached = is_file($cacheFile) ? @file_get_contents($cacheFile) : false;
+    $products = $cached !== false ? (json_decode($cached, true)['products'] ?? null) : null;
+    if (is_array($products)) {
+        $homeConcernProducts[$homeConcernCategory] = $products;
+    }
+}
+?>
+<script type="application/json" id="homeConcernProducts"><?= json_encode((object) $homeConcernProducts, JSON_HEX_TAG | JSON_INVALID_UTF8_SUBSTITUTE) ?></script>
 <script>
+    const homeConcernProducts = new Map(Object.entries(JSON.parse(document.getElementById('homeConcernProducts').textContent)));
+    const homeConcernRequests = new Map();
+    const homeConcernRefreshTimes = new Map();
+    let initialHomeConcernCatalog = window.nivisHomeCatalogRequest;
+
+    async function loadHomeConcernProducts(category) {
+        if (homeConcernRefreshTimes.get(category) > Date.now()) {
+            return homeConcernProducts.get(category);
+        }
+
+        if (!homeConcernRequests.has(category)) {
+            const initialRequest = category === 'all' ? initialHomeConcernCatalog : null;
+            if (initialRequest) initialHomeConcernCatalog = null;
+
+            const request = (initialRequest || requestHomeCatalog(category))
+                .then(result => {
+                    if (!result) throw new Error('Product request failed');
+                    const { products } = result;
+                    homeConcernProducts.set(category, products);
+                    homeConcernRefreshTimes.set(category, Date.now() + <?= NIVIS_CATALOG_CACHE_TTL * 1000 ?>);
+                    return products;
+                })
+                .finally(() => {
+                    homeConcernRequests.delete(category);
+                });
+            homeConcernRequests.set(category, request);
+        }
+
+        const request = homeConcernRequests.get(category);
+        if (homeConcernProducts.has(category)) {
+            request.catch(() => {});
+            return homeConcernProducts.get(category);
+        }
+        return request;
+    }
+
     const dermatCategoryMap = {
         acne: 'acne',
-        'anti-ageing': 'anti-aging',
+        'anti-ageing': 'anti-ageing',
         dehydration: 'dehydration',
         'grey-hair': 'grey-hair',
         'thin-hair': 'thin-hair',
@@ -748,7 +797,6 @@
     let dermatAllProducts = [];
     let dermatCurrentRoutine = [];
     let dermatRequestId = 0;
-    let dermatBrightCatalog;
 
     function escapeDermatHtml(value) {
         return String(value ?? '').replace(/[&<>"']/g, function(char) {
@@ -1274,29 +1322,13 @@
         return String(product.urlKey || product.url_key || '').trim().toLowerCase();
     }
 
-    function loadDermatBrightCatalog() {
-        if (!dermatBrightCatalog) {
-            dermatBrightCatalog = fetch('fetch_category_products.php?category=all')
-                .then(async response => {
-                    if (!response.ok) throw new Error('Product request failed');
-                    const result = await response.json();
-                    if (result.error || !Array.isArray(result.products)) throw new Error('Invalid product response');
-                    return result.products;
-                })
-                .catch(error => {
-                    dermatBrightCatalog = undefined;
-                    throw error;
-                });
-        }
-        return dermatBrightCatalog;
-    }
-
     async function loadDermatProducts(type) {
         const requestId = ++dermatRequestId;
         const contentArea = document.getElementById('routine-content');
         if (!contentArea) return;
 
-        contentArea.innerHTML = `
+        const category = dermatBrightTopics.has(type) ? 'all' : (dermatCategoryMap[type] || type);
+        contentArea.innerHTML = homeConcernProducts.has(category) ? '' : `
             <div class="text-center py-4">
                 <div class="spinner-border text-dark" role="status"></div>
                 <p class="mt-2 mb-0">Loading products...</p>
@@ -1305,7 +1337,7 @@
 
         try {
             if (dermatBrightTopics.has(type)) {
-                const products = await loadDermatBrightCatalog();
+                const products = await loadHomeConcernProducts(category);
                 if (requestId !== dermatRequestId) return;
 
                 const faceWash = products.find(product => dermatCatalogKey(product) === 'nivis-bright-glutathione-vit-c-face-wash');
@@ -1319,32 +1351,26 @@
                 return;
             }
 
-            const category = dermatCategoryMap[type] || type;
             if (dermatAssignedTopics.has(type)) {
-                const response = await fetch(`fetch_category_products.php?category=${encodeURIComponent(category)}`);
-                if (!response.ok) throw new Error('Product request failed');
-                const result = await response.json();
-                if (result.error || !Array.isArray(result.products)) throw new Error(result.error || 'Invalid product response');
+                const products = await loadHomeConcernProducts(category);
                 if (requestId !== dermatRequestId) return;
 
-                dermatAllProducts = result.products;
-                dermatCurrentType = type;
-                dermatVisibleProducts = result.products;
+                dermatAllProducts = products;
+                dermatVisibleProducts = products;
                 dermatCurrentRoutine = [];
-                contentArea.innerHTML = result.products.length ?
-                    '' :
-                    '<p class="text-center">No products in this category yet.</p>';
-                if (result.products.length) renderDermatProductChoices(type, result.products);
+                if (products.length) {
+                    renderDermatProductChoices(type, products);
+                } else {
+                    contentArea.innerHTML = '<p class="text-center">No products in this category yet.</p>';
+                }
                 return;
             }
 
-            const [categoryResult, allResult] = await Promise.all([
-                fetch(`fetch_category_products.php?category=${encodeURIComponent(category)}`).then(response => response.json()),
-                fetch('fetch_category_products.php?category=all').then(response => response.json())
+            const [categoryProducts, allProducts] = await Promise.all([
+                loadHomeConcernProducts(category),
+                loadHomeConcernProducts('all')
             ]);
             if (requestId !== dermatRequestId) return;
-            const categoryProducts = categoryResult.data?.products || categoryResult.products || [];
-            const allProducts = allResult.data?.products || allResult.products || [];
             dermatAllProducts = mergeDermatProducts('all', allProducts.length ? allProducts : categoryProducts);
             const matchedProducts = dermatConcernProductsFromAll(type, dermatAllProducts);
             renderDermatProducts(type, categoryProducts.length ? categoryProducts.concat(matchedProducts) : matchedProducts);
@@ -1913,15 +1939,11 @@
             return;
         }
 
-        content.innerHTML = '<div class="text-center py-4"><div class="spinner-border text-dark"></div><p>Loading products...</p></div>';
+        content.innerHTML = homeConcernProducts.has(category) ? '' : '<div class="text-center py-4"><div class="spinner-border text-dark"></div><p>Loading products...</p></div>';
         try {
-            const response = await fetch(`fetch_category_products.php?category=${encodeURIComponent(category)}`);
-            if (!response.ok) throw new Error('Product request failed');
-            const payload = await response.json();
-            if (payload.error || !Array.isArray(payload.products)) throw new Error(payload.error || 'Invalid product response');
+            const products = await loadHomeConcernProducts(category);
             if (requestId !== hairConcernRequestId) return;
 
-            const products = payload.products;
             const productCards = products.map((product, index) => {
                 const key = product.urlKey || product.url_key || product.sku || product.id || product.name || '';
                 const image = product.imageUrl || './assets/img/product.webp';
@@ -1951,7 +1973,7 @@
             content.innerHTML = `<div class="dermat-products-grid text-start">${productCards}${hairConcernComingSoonCard(category)}</div>`;
         } catch (error) {
             if (requestId !== hairConcernRequestId) return;
-            content.innerHTML = `<div class="dermat-products-grid text-start">${hairConcernComingSoonCard(category)}</div>`;
+            content.innerHTML = '<p class="text-center">Unable to load products right now.</p>';
         }
         results.scrollIntoView({
             behavior: 'smooth',

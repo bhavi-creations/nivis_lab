@@ -881,7 +881,7 @@ $magicCollection = canonicalSeeTheMagicCollection($categorySlug);
 $categorySlug = $careCategory ?: ($climateCollection ?: ($magicCollection ?: $categorySlug));
 $isAllProductsCategory = in_array($categorySlug, ["all", "products", "all-products"], true);
 $cacheDir = __DIR__ . "/cache";
-$cacheVersion = $climateCollection ? "v20" : ($magicCollection ? "v16" : "v15");
+$cacheVersion = $climateCollection ? "v20" : ($magicCollection ? "v16" : NIVIS_CATEGORY_CACHE_VERSION);
 $cacheFile = $cacheDir . "/category-products-" . $cacheVersion . "-" . $categorySlug . ".json";
 
 if (!$forceRefresh && is_file($cacheFile) && time() - filemtime($cacheFile) < NIVIS_CATALOG_CACHE_TTL) {

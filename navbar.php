@@ -40,9 +40,24 @@
     <link rel="preconnect" href="<?= htmlspecialchars(EVERSHOP_ASSET_BASE_URL, ENT_QUOTES, 'UTF-8') ?>">
     <?php if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'index.php'): ?>
     <script>
-        window.nivisHomeCatalogRequest = fetch('fetch_category_products.php?category=all', {
-            headers: { Accept: 'application/json' }
-        }).then(response => response.ok ? response.json() : null).catch(() => null);
+        async function requestHomeCatalog(category) {
+            const controller = new AbortController();
+            const timeout = setTimeout(() => controller.abort(), 18000);
+            try {
+                const response = await fetch(`fetch_category_products.php?category=${encodeURIComponent(category)}`, {
+                    headers: { Accept: 'application/json' },
+                    signal: controller.signal
+                });
+                if (!response.ok) throw new Error('Product request failed');
+                const result = await response.json();
+                if (result?.error || !Array.isArray(result?.products)) throw new Error('Invalid product response');
+                return result;
+            } finally {
+                clearTimeout(timeout);
+            }
+        }
+
+        window.nivisHomeCatalogRequest = requestHomeCatalog('all').catch(() => null);
     </script>
     <?php endif; ?>
 
