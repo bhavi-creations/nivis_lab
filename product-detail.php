@@ -731,7 +731,6 @@
 
     setText('breadcrumbProduct', product.name || 'Product');
     setText('productTitle', product.name || 'Product');
-    const description = product.whatIs || product.description || product.subtitle || '';
     const subtitle = product.subtitle || product.description || product.concern || '';
     setText('productSubtitle', subtitle);
     document.getElementById('productSubtitle').style.display = subtitle ? '' : 'none';
@@ -750,7 +749,7 @@
       typeBadge.style.display = 'none';
     }
 
-    document.getElementById('tab-desc').textContent = description;
+    setText('tab-desc', subtitle);
     document.getElementById('tab-how').textContent = product.howToUse || 'Use as directed on the product label.';
 
     renderGallery(product);
