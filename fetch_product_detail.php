@@ -205,11 +205,12 @@ function normalizeProduct($product)
         $displayConcern ?: "daily skincare",
         $description
     );
-    $benefits = array_values(array_filter([
-        $displayConcern ? "Helps with " . $displayConcern : "",
-        $displayIngredient ? "Powered by " . $displayIngredient : "",
-        $displayType ? "Fits into your routine as a " . $displayType : ""
-    ]));
+    $productSlugKey = slugifyValue($productSlug);
+    $benefitsByProduct = require __DIR__ . '/private/product-benefits.php';
+    $benefits = $benefitsByProduct[$productSlugKey] ?? [];
+    $usageByProduct = require __DIR__ . '/private/product-usage.php';
+    $howToUse = $usageByProduct[$productSlugKey]
+        ?? "Use as directed on the product label. Patch test before first use and apply consistently as part of your skincare routine.";
 
     return [
         "id" => normalizeText($product["id"] ?? $product["sku"] ?? $product["name"] ?? ""),
@@ -221,7 +222,7 @@ function normalizeProduct($product)
         "description" => $description,
         "whatIs" => $whatIs,
         "benefits" => $benefits,
-        "howToUse" => "Use as directed on the product label. Patch test before first use and apply consistently as part of your skincare routine.",
+        "howToUse" => $howToUse,
         "price" => normalizeText($price),
         "priceNumber" => (float) $numericPrice,
         "imageUrl" => $images[0],

@@ -16,6 +16,17 @@
     font-size: 18px;
   }
 
+  .product-detail-page #benefitsList:has(> .benefit-item:nth-child(4):last-child) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    column-gap: 20px;
+  }
+
+  .product-detail-page .benefit-item {
+    align-items: center;
+    cursor: default;
+  }
+
   .product-detail-page .info-tab {
     background: #075563;
     /* background: #3d33335e; */
@@ -292,7 +303,6 @@
       <!-- <div class="badge-stamp" id="productBadge">NIVIS<br>LABS<br>*</div> -->
       <div class="product-brand">Nivis Labs International</div>
       <h1 class="product-title" id="productTitle">Loading product...</h1>
-      <div class="product-subtitle" id="productSubtitle"></div>
 
       <div class="pd-rating" id="productRating" hidden>
         <button type="button" class="pd-rating__trigger" id="productRatingTrigger" aria-expanded="false" aria-controls="productRatingPopover">
@@ -660,8 +670,7 @@
     block.style.display = '';
     list.innerHTML = benefits.map(benefit => `
       <div class="benefit-item">
-        
-        <div class="benefit-icon" >✦</div>
+        <div class="benefit-icon" aria-hidden="true">✦</div>
         <div class="benefit-text">${escapeHtml(benefit)}</div>
       </div>
     `).join('');
@@ -731,13 +740,9 @@
 
     setText('breadcrumbProduct', product.name || 'Product');
     setText('productTitle', product.name || 'Product');
-    const subtitle = product.subtitle || product.description || product.concern || '';
-    setText('productSubtitle', subtitle);
-    document.getElementById('productSubtitle').style.display = subtitle ? '' : 'none';
     setRatingStars(product);
 
     document.getElementById('productPrice').innerHTML = window.NivisPricing.html(product.priceNumber || product.price);
-    // Show the summary once beneath the product name, without a second copy here.
     setText('productDesc', '');
     setText('boughtNote', product.boughtTag || '');
 
@@ -749,7 +754,7 @@
       typeBadge.style.display = 'none';
     }
 
-    setText('tab-desc', subtitle);
+    setText('tab-desc', product.subtitle || product.description || product.concern || '');
     document.getElementById('tab-how').textContent = product.howToUse || 'Use as directed on the product label.';
 
     renderGallery(product);
