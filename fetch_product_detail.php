@@ -139,6 +139,25 @@ function normalizeAttributes($attributes)
     return $items;
 }
 
+function detailAttributeValues($attributes)
+{
+    $values = [];
+    foreach ($attributes as $attribute) {
+        $value = normalizeText($attribute["optionText"] ?? $attribute["value"] ?? "");
+        if ($value === "") {
+            continue;
+        }
+
+        $code = slugifyValue($attribute["attributeCode"] ?? $attribute["code"] ?? "");
+        $name = slugifyValue($attribute["attributeName"] ?? $attribute["name"] ?? "");
+        $values[$code] ??= $value;
+        $values[$name] ??= $value;
+    }
+
+    unset($values[""]);
+    return $values;
+}
+
 function normalizeProduct($product)
 {
     $price = nestedValue($product, ["price", "regular", "text"], "₹0");
@@ -196,7 +215,6 @@ function normalizeProduct($product)
     $description = cleanDescriptionText($product["subtitle"] ?? $product["description"] ?? "", normalizeText($concern ?: $categoryName ?: "Skincare"));
     $sku = normalizeText($product["sku"] ?? "");
     $displayConcern = normalizeText($product["displayConcern"] ?? $concern);
-    $displayIngredient = normalizeText($ingredient);
     $displayType = normalizeText($productType);
     $whatIs = sprintf(
         "%s is a %s made for %s. %s",
@@ -211,6 +229,18 @@ function normalizeProduct($product)
     $usageByProduct = require __DIR__ . '/private/product-usage.php';
     $howToUse = $usageByProduct[$productSlugKey]
         ?? "Use as directed on the product label. Patch test before first use and apply consistently as part of your skincare routine.";
+    $detailsByProduct = require __DIR__ . '/private/product-details.php';
+    $details = $detailsByProduct[$productSlugKey] ?? [];
+    $detailAttributes = detailAttributeValues(array_merge($product["attributes"] ?? [], $product["attributeIndex"] ?? []));
+    $detailProductCode = normalizeText($product["productCode"] ?? $product["product_code"] ?? "");
+    if ($detailProductCode === "") {
+        $detailProductCode = $detailAttributes["product-code"] ?? $detailAttributes["productcode"] ?? $sku;
+    }
+    $detailConcern = $details["concern"] ?? $detailAttributes["skin-concern"] ?? $detailAttributes["concern"] ?? "";
+    $detailIngredients = $details["ingredients"]
+        ?? $detailAttributes["key-ingredients"] ?? $detailAttributes["ingredients"]
+        ?? $detailAttributes["ingredient"] ?? $detailAttributes["key-ingredient"] ?? "";
+    $detailType = $details["type"] ?? $detailAttributes["product-type"] ?? $detailAttributes["type"] ?? "";
 
     return [
         "id" => normalizeText($product["id"] ?? $product["sku"] ?? $product["name"] ?? ""),
@@ -237,12 +267,12 @@ function normalizeProduct($product)
         "category" => $categoryName,
         "attributes" => normalizeAttributes($attributes),
         "details" => [
-            ["label" => "Product Code", "value" => $sku ?: normalizeText($product["id"] ?? $productSlug)],
+            ["label" => "Product Code", "value" => $detailProductCode],
             ["label" => "SKU", "value" => $sku],
-            ["label" => "Category", "value" => $categoryName],
-            ["label" => "Skin Concern", "value" => $displayConcern],
-            ["label" => "Ingredient", "value" => $displayIngredient],
-            ["label" => "Product Type", "value" => $displayType],
+            ["label" => "Category", "value" => $details["category"] ?? $categoryName],
+            ["label" => "Skin Concern", "value" => $detailConcern],
+            ["label" => "Key Ingredients", "value" => $detailIngredients],
+            ["label" => "Product Type", "value" => $detailType],
             ["label" => "URL Key", "value" => $productSlug],
             ["label" => "Price", "value" => normalizeText($price)]
         ],
@@ -402,6 +432,11 @@ for ($page = 1; $page <= $maxPages; $page++) {
                 image { url }
                 gallery { url }
                 attributeIndex {
+                    attributeCode
+                    attributeName
+                    optionText
+                }
+                attributes {
                     attributeCode
                     attributeName
                     optionText

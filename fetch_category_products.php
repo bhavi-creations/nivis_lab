@@ -138,6 +138,11 @@ function fetchAllCatalogProducts()
                         attributeName
                         optionText
                     }
+                    attributes {
+                        attributeCode
+                        attributeName
+                        optionText
+                    }
                     category { name }
                 }
             }
@@ -428,18 +433,20 @@ function normalizeAttributes($attributes)
     $items = [];
 
     foreach (($attributes ?? []) as $attribute) {
-        $name = normalizeText($attribute["attributeName"] ?? $attribute["attributeCode"] ?? "");
+        $code = normalizeText($attribute["attributeCode"] ?? "");
+        $name = normalizeText($attribute["attributeName"] ?? $code);
         $value = normalizeText($attribute["optionText"] ?? "");
 
-        if ($name && $value) {
-            $items[] = [
+        if ($name !== "" && $value !== "") {
+            $items[$code . "\0" . $name . "\0" . $value] = [
                 "name" => $name,
+                "code" => $code,
                 "value" => $value
             ];
         }
     }
 
-    return $items;
+    return array_values($items);
 }
 
 function normalizeProduct($product)
@@ -532,7 +539,7 @@ function normalizeProduct($product)
         "boughtTag" => "196+ bought in past month",
         "link" => normalizeText($product["link"] ?? "") ?: ($productSlug ? $productSlug . ".php" : "#"),
         "category" => $categoryName,
-        "attributes" => normalizeAttributes($attributes),
+        "attributes" => normalizeAttributes(array_merge($product["attributes"] ?? [], $attributes)),
         "details" => [
             ["label" => "SKU", "value" => normalizeText($product["sku"] ?? "")],
             ["label" => "Category", "value" => $categoryName],
@@ -800,6 +807,11 @@ function fetchProductsByCategorySlugs(array $slugs): array
                 image { url }
                 gallery { url }
                 attributeIndex {
+                    attributeCode
+                    attributeName
+                    optionText
+                }
+                attributes {
                     attributeCode
                     attributeName
                     optionText

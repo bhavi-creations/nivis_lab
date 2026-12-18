@@ -38,6 +38,34 @@
     border-bottom-color: #e2b373;
   }
 
+  .product-detail-page .product-details-table {
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  .product-detail-page .product-details-table :is(th, td) {
+    padding: 0;
+    text-align: start;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+
+  .product-detail-page .product-details-table th {
+    width: 8rem;
+    padding-inline-end: 12px;
+  }
+
+  .product-detail-page .product-details-table .product-details-separator {
+    width: 1rem;
+    text-align: center;
+  }
+
+  @media (max-width: 480px) {
+    .product-detail-page .product-details-table th {
+      width: 38%;
+    }
+  }
+
   .product-detail-page .product-purchase-actions {
     display: flex;
     flex-wrap: wrap;
@@ -679,10 +707,17 @@
   function renderDetails(product) {
     const details = (Array.isArray(product.details) ? product.details : [])
       .filter(item => item && item.value)
-      .map(item => `<strong>${escapeHtml(item.label)}:</strong> ${escapeHtml(item.value)}`)
-      .join('<br>');
+      .map(item => `
+        <tr>
+          <th scope="row">${escapeHtml(item.label)}</th>
+          <td class="product-details-separator" aria-hidden="true">:</td>
+          <td>${escapeHtml(item.value)}</td>
+        </tr>
+      `).join('');
 
-    document.getElementById('tab-details').innerHTML = details || 'No additional details available.';
+    document.getElementById('tab-details').innerHTML = details
+      ? `<table class="product-details-table"><tbody>${details}</tbody></table>`
+      : 'No additional details available.';
   }
 
   function updateProductMetadata(product) {
