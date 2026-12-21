@@ -389,6 +389,20 @@ include 'navbar.php';
 
 
 <style>
+    #dermatConcernRow .concern-item {
+        padding: 0;
+        background: transparent;
+        border: 0;
+    }
+
+    #dermatConcernRow .concern-item:focus-visible {
+        outline-offset: -2px;
+    }
+
+    #dermatConcernRow .concern-item span {
+        display: block;
+    }
+
     #dermatConcernRow .concern-card {
         overflow: visible;
         border: 0;
@@ -425,7 +439,7 @@ include 'navbar.php';
         transform-origin: var(--concern-photo-origin, center);
     }
 
-    #dermatConcernRow .routine-concern-arrow {
+    #dermatConcernRow .concern-item .routine-concern-arrow {
         position: absolute;
         bottom: 0;
         left: 50%;
@@ -459,10 +473,103 @@ include 'navbar.php';
     }
 
     #dermatConcernRow .concern-card.active-dermat .routine-concern-photo {
-        border-color: var(--nivis-gold, #b02a37);
+        border-color: #075563;
+    }
+
+    #routine-content .dermat-choice-grid {
+        grid-template-columns: repeat(2, minmax(0, 242px));
+    }
+
+    #routine-content .dermat-choice-grid:has(> :only-child) {
+        grid-template-columns: minmax(0, 242px);
+    }
+
+    #routine-content .dermat-choice-card {
+        min-width: 0;
+        padding: clamp(10px, 2vw, 16px);
+    }
+
+    #routine-content .dermat-choice-card.active {
+        border-color: #075563 !important;
+        box-shadow: 0 0 0 1px #075563 !important;
+    }
+
+    #routine-content .product-name {
+        font-size: clamp(14px, 1.5vw, 17px) !important;
+        overflow-wrap: anywhere;
+    }
+
+    #routine-content .dermat-choice-footer {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #routine-content .product-price {
+        font-size: 16px !important;
+    }
+
+    #routine-content .nivis-price-current {
+        color: #075563;
+    }
+
+    #routine-content .dermat-select-pill {
+        width: 100%;
+        min-height: 40px;
+        margin-top: 8px;
+        font-size: 13px !important;
+        font-weight: 700;
+    }
+
+    #routine-content .dermat-choice-card > .dermat-product-details-link {
+        border: 1px solid #075563;
+        background: white !important;
+        color: #075563 !important;
+    }
+
+    #routine-content .dermat-choice-card .dermat-select-pill:hover,
+    #routine-content .dermat-select-pill[aria-expanded="true"] {
+        background: #092f46 !important;
+        color: white !important;
+    }
+
+    #routine-content .dermat-routine-check {
+        width: 22px;
+        height: 22px;
+        cursor: pointer;
+        accent-color: #075563;
+    }
+
+    #routine-content .dermat-complete-cart:disabled {
+        opacity: .5;
+        cursor: not-allowed;
+    }
+
+    #routine-content .dermat-routine-step-copy {
+        overflow-wrap: anywhere;
+    }
+
+    #routine-content .dermat-routine-summary {
+        flex-wrap: wrap;
     }
 
     @media (max-width: 576px) {
+        #routine-content, #dermatRoutineDetails {
+            scroll-margin-bottom: 84px;
+        }
+
+        #routine-content .product-price {
+            font-size: 14px !important;
+        }
+
+        #routine-content .dermat-choice-footer .nivis-price-pair {
+            gap: 4px;
+        }
+
+        #routine-content .dermat-routine-step {
+            padding: 14px 8px;
+            gap: 8px;
+        }
+
         #dermatConcernRow .concern-item {
             flex: 0 0 calc((100% - 24px) / 3);
             min-width: 0;
@@ -479,7 +586,7 @@ include 'navbar.php';
             border-width: 3px;
         }
 
-        #dermatConcernRow .routine-concern-arrow {
+        #dermatConcernRow .concern-item .routine-concern-arrow {
             min-width: 26px;
         }
 
@@ -499,86 +606,83 @@ include 'navbar.php';
         <div class="d-flex flex-nowrap justify-content-start overflow-auto pb-3 no-scrollbar dermat-concern-row" id="dermatConcernRow">
 
 
-            <div class="concern-item" onclick="showDermatRoutine('acne', this, 1)">
-                <div class="concern-card">
-                    <div class="routine-concern-image" style="--concern-photo-zoom: 2; --concern-photo-position: 75% center;">
-                        <div class="routine-concern-photo"><img src="./assets/img/Acne.webp" srcset="./assets/img/Acne-320w.webp 320w, ./assets/img/Acne.webp 400w" sizes="320px" width="400" height="400" loading="lazy" decoding="async" alt="Nivis Labs Acne"></div>
+            <button type="button" class="concern-item" aria-expanded="false" aria-controls="dermat-results" onclick="showDermatRoutine('acne', this)">
+                <span class="concern-card">
+                    <span class="routine-concern-image" style="--concern-photo-zoom: 2; --concern-photo-position: 75% center;">
+                        <span class="routine-concern-photo"><img src="./assets/img/Acne.webp" srcset="./assets/img/Acne-320w.webp 320w, ./assets/img/Acne.webp 400w" sizes="320px" width="400" height="400" loading="lazy" decoding="async" alt=""></span>
                         <span class="routine-concern-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="m9 5 7 7-7 7" />
                             </svg></span>
-                    </div>
-                    <div class="concern-overlay">Acne</div>
-                </div>
-            </div>
+                    </span>
+                    <span class="concern-overlay">Acne</span>
+                </span>
+            </button>
 
 
 
-            <div class="concern-item" onclick="showDermatRoutine('pigmentation', this, 2)">
-                <div class="concern-card">
-                    <div class="routine-concern-image" style="--concern-photo-zoom: 2; --concern-photo-origin: 65% 25%;">
-                        <div class="routine-concern-photo"><img src="./assets/img/pigmentation.webp" srcset="./assets/img/pigmentation-320w.webp 320w, ./assets/img/pigmentation.webp 400w" sizes="320px" width="400" height="400" loading="lazy" decoding="async" alt="Nivis Labs Pigmentation"></div>
+            <button type="button" class="concern-item" aria-expanded="false" aria-controls="dermat-results" onclick="showDermatRoutine('pigmentation', this)">
+                <span class="concern-card">
+                    <span class="routine-concern-image" style="--concern-photo-zoom: 2; --concern-photo-origin: 65% 25%;">
+                        <span class="routine-concern-photo"><img src="./assets/img/pigmentation.webp" srcset="./assets/img/pigmentation-320w.webp 320w, ./assets/img/pigmentation.webp 400w" sizes="320px" width="400" height="400" loading="lazy" decoding="async" alt=""></span>
                         <span class="routine-concern-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="m9 5 7 7-7 7" />
                             </svg></span>
-                    </div>
-                    <div class="concern-overlay">Pigmentation</div>
-                </div>
-            </div>
+                    </span>
+                    <span class="concern-overlay">Pigmentation</span>
+                </span>
+            </button>
 
-            <div class="concern-item" onclick="showDermatRoutine('acne-marks', this, 3)">
-                <div class="concern-card">
-                    <div class="routine-concern-image" style="--concern-photo-zoom: 1.3;">
-                        <div class="routine-concern-photo"><img src="./assets/img/Acne Marks.webp" srcset="./assets/img/Acne%20Marks-320w.webp 320w, ./assets/img/Acne%20Marks.webp 400w" sizes="320px" width="400" height="400" loading="lazy" decoding="async" alt="Nivis Labs Acne Marks"></div>
+            <button type="button" class="concern-item" aria-expanded="false" aria-controls="dermat-results" onclick="showDermatRoutine('acne-marks', this)">
+                <span class="concern-card">
+                    <span class="routine-concern-image" style="--concern-photo-zoom: 1.3;">
+                        <span class="routine-concern-photo"><img src="./assets/img/Acne Marks.webp" srcset="./assets/img/Acne%20Marks-320w.webp 320w, ./assets/img/Acne%20Marks.webp 400w" sizes="320px" width="400" height="400" loading="lazy" decoding="async" alt=""></span>
                         <span class="routine-concern-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="m9 5 7 7-7 7" />
                             </svg></span>
-                    </div>
-                    <div class="concern-overlay">Acne Marks</div>
-                </div>
-            </div>
+                    </span>
+                    <span class="concern-overlay">Acne Marks</span>
+                </span>
+            </button>
 
-            <div class="concern-item" onclick="showDermatRoutine('dark-spots', this, 4)">
-                <div class="concern-card">
-                    <div class="routine-concern-image" style="--concern-photo-zoom: 1.2;">
-                        <div class="routine-concern-photo"><img src="./assets/img/Dark Spots.webp" srcset="./assets/img/Dark%20Spots-320w.webp 320w, ./assets/img/Dark%20Spots.webp 400w" sizes="320px" width="400" height="400" loading="lazy" decoding="async" alt="Nivis Labs Dark Spots"></div>
+            <button type="button" class="concern-item" aria-expanded="false" aria-controls="dermat-results" onclick="showDermatRoutine('dark-spots', this)">
+                <span class="concern-card">
+                    <span class="routine-concern-image" style="--concern-photo-zoom: 1.2;">
+                        <span class="routine-concern-photo"><img src="./assets/img/Dark Spots.webp" srcset="./assets/img/Dark%20Spots-320w.webp 320w, ./assets/img/Dark%20Spots.webp 400w" sizes="320px" width="400" height="400" loading="lazy" decoding="async" alt=""></span>
                         <span class="routine-concern-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="m9 5 7 7-7 7" />
                             </svg></span>
-                    </div>
-                    <div class="concern-overlay">Dark Spots</div>
-                </div>
-            </div>
+                    </span>
+                    <span class="concern-overlay">Dark Spots</span>
+                </span>
+            </button>
 
-            <div class="concern-item" onclick="showDermatRoutine('anti-ageing', this, 5)">
-                <div class="concern-card">
-                    <div class="routine-concern-image">
-                        <div class="routine-concern-photo"><img src="./assets/img/Anti-Aging.webp" srcset="./assets/img/Anti-Aging-320w.webp 320w, ./assets/img/Anti-Aging.webp 400w" sizes="320px" width="400" height="400" loading="lazy" decoding="async" alt="Nivis Labs Anti-Aging"></div>
+            <button type="button" class="concern-item" aria-expanded="false" aria-controls="dermat-results" onclick="showDermatRoutine('anti-ageing', this)">
+                <span class="concern-card">
+                    <span class="routine-concern-image">
+                        <span class="routine-concern-photo"><img src="./assets/img/Anti-Aging.webp" srcset="./assets/img/Anti-Aging-320w.webp 320w, ./assets/img/Anti-Aging.webp 400w" sizes="320px" width="400" height="400" loading="lazy" decoding="async" alt=""></span>
                         <span class="routine-concern-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="m9 5 7 7-7 7" />
                             </svg></span>
-                    </div>
-                    <div class="concern-overlay">Anti-Aging</div>
-                </div>
-            </div>
+                    </span>
+                    <span class="concern-overlay">Anti-Aging</span>
+                </span>
+            </button>
 
-            <div class="concern-item" onclick="showDermatRoutine('dehydration', this, 6)">
-                <div class="concern-card">
-                    <div class="routine-concern-image" style="--concern-photo-zoom: 1.2;">
-                        <div class="routine-concern-photo"><img src="./assets/img/Dehydration.webp" srcset="./assets/img/Dehydration-320w.webp 320w, ./assets/img/Dehydration.webp 400w" sizes="320px" width="400" height="400" loading="lazy" decoding="async" alt="Nivis Labs Dehydration"></div>
+            <button type="button" class="concern-item" aria-expanded="false" aria-controls="dermat-results" onclick="showDermatRoutine('dehydration', this)">
+                <span class="concern-card">
+                    <span class="routine-concern-image" style="--concern-photo-zoom: 1.2;">
+                        <span class="routine-concern-photo"><img src="./assets/img/Dehydration.webp" srcset="./assets/img/Dehydration-320w.webp 320w, ./assets/img/Dehydration.webp 400w" sizes="320px" width="400" height="400" loading="lazy" decoding="async" alt=""></span>
                         <span class="routine-concern-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="m9 5 7 7-7 7" />
                             </svg></span>
-                    </div>
-                    <div class="concern-overlay">Dehydration</div>
-                </div>
-            </div>
+                    </span>
+                    <span class="concern-overlay">Dehydration</span>
+                </span>
+            </button>
 
         </div>
 
         <div id="dermat-results" class="mt-4" style="display:none;">
-            <!-- <p class="text-muted small mb-3" id="dermatResultHint">Choose a product to build your routine:</p> -->
-
-
             <div id="routine-content" class="mx-auto" style="max-width: 1100px;"></div>
         </div>
     </div>
@@ -641,28 +745,10 @@ foreach (['all', 'acne', 'anti-ageing', 'dehydration', 'grey-hair', 'thin-hair',
         return request;
     }
 
-    const dermatCategoryMap = {
-        acne: 'acne',
-        'anti-ageing': 'anti-ageing',
-        dehydration: 'dehydration',
-        'grey-hair': 'grey-hair',
-        'thin-hair': 'thin-hair',
-        'hair-fall': 'hair-fall',
-        dandruff: 'dandruff',
-        'sun-protection': 'sunscreen'
-    };
-    const dermatAssignedTopics = new Set(['acne', 'anti-ageing', 'dehydration']);
-    const dermatBrightTopics = new Map([
-        ['pigmentation', 'Pigmentation'],
-        ['acne-marks', 'Acne Marks'],
-        ['dark-spots', 'Dark Spots']
-    ]);
+    <?php readfile(__DIR__ . '/assets/js/home-skin-routine.js'); ?>
 
-    let dermatSelectedIndex = 1;
     let dermatCurrentType = '';
-    let dermatVisibleProducts = [];
-    let dermatAllProducts = [];
-    let dermatCurrentRoutine = [];
+    let dermatRoutine = null;
     let dermatRequestId = 0;
 
     function escapeDermatHtml(value) {
@@ -691,177 +777,8 @@ foreach (['all', 'acne', 'anti-ageing', 'dehydration', 'grey-hair', 'thin-hair',
             (product.imageUrl || product.primaryImage || './assets/img/product.webp');
     }
 
-    function dermatFallbackProducts(type) {
-        const samples = {
-            acne: [{
-                    name: 'Acne Control Treatment',
-                    urlKey: 'acne',
-                    category: 'Acne',
-                    concern: 'Acne',
-                    type: 'Treatment',
-                    priceNumber: 500,
-                    price: 'Rs. 500',
-                    imageUrl: './assets/img/Acne.webp'
-                },
-                {
-                    name: 'Acne Marks Care',
-                    urlKey: 'acnemarks',
-                    category: 'Acne',
-                    concern: 'Acne Marks',
-                    type: 'Treatment',
-                    priceNumber: 520,
-                    price: 'Rs. 520',
-                    imageUrl: './assets/img/Acne Marks.webp'
-                }
-            ],
-            pigmentation: [{
-                    name: 'Pigmentation Brightening Care',
-                    urlKey: 'pigmentation',
-                    category: 'Pigmentation',
-                    concern: 'Pigmentation',
-                    type: 'Treatment',
-                    priceNumber: 520,
-                    price: 'Rs. 520',
-                    imageUrl: './assets/img/pigmentation.webp'
-                },
-                {
-                    name: 'Dark Spots Correcting Care',
-                    urlKey: 'dark-spots',
-                    category: 'Pigmentation',
-                    concern: 'Dark Spots',
-                    type: 'Treatment',
-                    priceNumber: 500,
-                    price: 'Rs. 500',
-                    imageUrl: './assets/img/Dark Spots.webp'
-                }
-            ],
-            'acne-marks': [{
-                    name: 'Acne Marks Care',
-                    urlKey: 'acnemarks',
-                    category: 'Acne',
-                    concern: 'Acne Marks',
-                    type: 'Treatment',
-                    priceNumber: 520,
-                    price: 'Rs. 520',
-                    imageUrl: './assets/img/Acne Marks.webp'
-                },
-                {
-                    name: 'Post Acne Spot Care',
-                    urlKey: 'acne-marks',
-                    category: 'Acne',
-                    concern: 'Acne Marks',
-                    type: 'Treatment',
-                    priceNumber: 500,
-                    price: 'Rs. 500',
-                    imageUrl: './assets/img/Acne.webp'
-                }
-            ],
-            'dark-spots': [{
-                    name: 'Dark Spots Correcting Care',
-                    urlKey: 'dark-spots',
-                    category: 'Pigmentation',
-                    concern: 'Dark Spots',
-                    type: 'Treatment',
-                    priceNumber: 500,
-                    price: 'Rs. 500',
-                    imageUrl: './assets/img/Dark Spots.webp'
-                },
-                {
-                    name: 'Brightening Support Care',
-                    urlKey: 'pigmentation',
-                    category: 'Pigmentation',
-                    concern: 'Pigmentation',
-                    type: 'Treatment',
-                    priceNumber: 520,
-                    price: 'Rs. 520',
-                    imageUrl: './assets/img/pigmentation.webp'
-                }
-            ],
-            'anti-ageing': [{
-                    name: 'Anti-Aging Routine Care',
-                    urlKey: 'anti-aging',
-                    category: 'Anti-Aging',
-                    concern: 'Anti-Aging',
-                    type: 'Treatment',
-                    priceNumber: 540,
-                    price: 'Rs. 540',
-                    imageUrl: './assets/img/Anti-Aging.webp'
-                },
-                {
-                    name: 'Night Repair Cream',
-                    urlKey: 'korean-moon-light-night-cream',
-                    category: 'Night Cream',
-                    concern: 'Anti-Aging',
-                    type: 'Night Cream',
-                    priceNumber: 360,
-                    price: 'Rs. 360',
-                    imageUrl: './assets/img/night cream.webp'
-                }
-            ],
-            dehydration: [{
-                    name: 'Hydration Support Care',
-                    urlKey: 'dehydration',
-                    category: 'Dehydration',
-                    concern: 'Dehydration',
-                    type: 'Moisturizer',
-                    priceNumber: 500,
-                    price: 'Rs. 500',
-                    imageUrl: './assets/img/Dehydration.webp'
-                },
-                {
-                    name: 'Hydromist Moisturizing Spray',
-                    urlKey: 'hydromist-moisturizing-spray',
-                    category: 'Face Mist',
-                    concern: 'Dehydration',
-                    type: 'Spray',
-                    priceNumber: 260,
-                    price: 'Rs. 260',
-                    imageUrl: './assets/img/face spray.webp'
-                }
-            ]
-        };
-
-        return (samples[type] || samples.acne).map(product => ({
-            ...product,
-            id: product.urlKey,
-            sku: product.urlKey,
-            images: [product.imageUrl],
-            subtitle: product.concern,
-            displayConcern: product.concern,
-            reviewsCount: '120',
-            boughtTag: 'Sample routine pick'
-        }));
-    }
-
-    function dermatHasNivisImage(product) {
-        const image = dermatProductImage(product);
-        if (!image) return false;
-
-        const normalized = String(image).toLowerCase();
-        const isUsableImage = !normalized.includes('/assets/img/product.webp') &&
-            !normalized.includes('/assets/img/logo.webp');
-
-        return isUsableImage &&
-            (normalized.includes('localhost:3000') ||
-                normalized.includes('/assets/img/') ||
-                /^https?:\/\//.test(normalized) ||
-                normalized.startsWith('./assets/img/'));
-    }
-
     function dermatPriceNumber(product) {
-        const displayPrice = String(product.price || '').replace(/,/g, '');
-        const displayAmount = Number(displayPrice.replace(/[^0-9.]/g, ''));
-        if (displayAmount) return displayAmount;
-
-        const rawAmount = Number(product.priceNumber || 0);
-        if (!rawAmount) return 0;
-
-        return rawAmount;
-    }
-
-    function dermatPriceLabel(product) {
-        const amount = dermatPriceNumber(product);
-        return amount ? `Rs. ${amount.toLocaleString('en-IN')}` : 'Rs. 0';
+        return window.NivisPricing.amount(product.price) || window.NivisPricing.amount(product.priceNumber);
     }
 
     function dermatCartAttrs(product) {
@@ -870,7 +787,7 @@ foreach (['all', 'acne', 'anti-ageing', 'dehydration', 'grey-hair', 'thin-hair',
 
         return `
             data-product-id="${escapeDermatHtml(dermatProductKey(product))}"
-            data-sku="${escapeDermatHtml(product.sku || '')}"
+            data-sku="${escapeDermatHtml(product.sku || product.productCode || product.id || '')}"
             data-product-name="${escapeDermatHtml(product.name || 'Product')}"
             data-product-price="${escapeDermatHtml(priceNumber)}"
             data-product-image="${escapeDermatHtml(imageUrl)}"
@@ -878,16 +795,16 @@ foreach (['all', 'acne', 'anti-ageing', 'dehydration', 'grey-hair', 'thin-hair',
         `;
     }
 
-    function dermatProductCard(product, index, active = false) {
+    function dermatProductCard(product, index) {
         const fallbackImage = './assets/img/product.webp';
         const imageUrl = dermatProductImage(product);
         const name = product.name || 'Product';
-        const price = dermatPriceLabel(product);
+        const price = dermatPriceNumber(product);
         const productKey = product.urlKey || product.url_key || product.sku || product.id || product.name || '';
         const detailLink = `product-detail.php?product=${encodeURIComponent(productKey)}`;
 
         return `
-            <div class="product-card dermat-choice-card${active ? ' active' : ''}" ${dermatCartAttrs(product)} data-dermat-select="${index}">
+            <div class="product-card dermat-choice-card" ${dermatCartAttrs(product)} data-dermat-select="${index}">
                 <div class="dermat-choice-inner">
                     <div class="product-img-wrap">
                         <img class="img-primary" src="${escapeDermatHtml(imageUrl)}" alt="${escapeDermatHtml(name)}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackImage}';">
@@ -896,130 +813,39 @@ foreach (['all', 'acne', 'anti-ageing', 'dehydration', 'grey-hair', 'thin-hair',
                         <div class="product-name">${escapeDermatHtml(name)}</div>
                         <div class="dermat-choice-footer">
                             <span class="product-price">${window.NivisPricing.html(price)}</span>
-                            <button class="dermat-select-pill" type="button" aria-label="Select ${escapeDermatHtml(name)}" aria-pressed="${active}">Select</button>
+                            <button class="dermat-select-pill" type="button" aria-label="Select ${escapeDermatHtml(name)}" aria-expanded="false" aria-controls="dermatRoutineDetails">Select</button>
                         </div>
                     </div>
                 </div>
-                <a class="dermat-product-details-link dermat-select-pill" href="${escapeDermatHtml(detailLink)}">View details</a>
+                <a class="dermat-product-details-link dermat-select-pill" href="${escapeDermatHtml(detailLink)}" aria-label="View details for ${escapeDermatHtml(name)}">View details</a>
             </div>
         `;
     }
 
-    function dermatRoutineItem(step, item, label) {
-        const product = item.product || item;
+    function dermatRoutineItem({ product, label }, index, selectedProduct) {
+        const name = escapeDermatHtml(product.name || 'Product');
         const imageUrl = dermatProductImage(product);
-        const price = dermatPriceLabel(product);
 
         return `
-            <div class="dermat-routine-step${item.active === false ? ' inactive' : ''}" ${dermatCartAttrs(product)}>
-                <button class="dermat-routine-check" type="button" data-routine-toggle="${step - 1}" aria-label="Toggle ${escapeDermatHtml(product.name || 'Product')}"><i class="fa fa-check"></i></button>
-                <img src="${escapeDermatHtml(imageUrl)}" alt="${escapeDermatHtml(product.name || 'Product')}" loading="lazy" onerror="this.onerror=null;this.src='./assets/img/product.webp';">
+            <div class="dermat-routine-step" ${dermatCartAttrs(product)}>
+                <input class="dermat-routine-check" type="checkbox" data-routine-toggle="${index}" aria-label="Include ${name}" checked>
+                <img src="${escapeDermatHtml(imageUrl)}" alt="${name}" loading="lazy" onerror="this.onerror=null;this.src='./assets/img/product.webp';">
                 <div class="dermat-routine-step-copy">
-                    <div class="dermat-routine-step-label">STEP ${step}  ${escapeDermatHtml(label)}</div>
-                    <div class="dermat-routine-step-name">${escapeDermatHtml(product.name || 'Product')}</div>
-                    <div class="dermat-routine-step-price">${window.NivisPricing.html(price)}</div>
+                    <div class="dermat-routine-step-label">Step ${index + 1} &middot; ${escapeDermatHtml(label)}${product === selectedProduct ? ' &middot; Your pick' : ''}</div>
+                    <div class="dermat-routine-step-name">${name}</div>
+                    <div class="dermat-routine-step-price">${window.NivisPricing.html(dermatPriceNumber(product))}</div>
                 </div>
-                <button class="dermat-direct-cart" type="button">ADD</button>
+                <button class="dermat-direct-cart" type="button" aria-label="Add ${name} to cart">ADD</button>
             </div>
         `;
     }
 
-    function dermatProductSearchText(product) {
-        return [
-            product.name,
-            product.subtitle,
-            product.description,
-            product.type,
-            product.category,
-            product.concern,
-            product.displayConcern,
-            product.ingredient,
-            product.urlKey,
-            product.sku
-        ].filter(Boolean).join(' ').toLowerCase();
-    }
-
-    function dermatFindProduct(products, matchers, excludedKeys = new Set()) {
-        return (products || []).find(product => {
-            const key = dermatProductKey(product);
-            const text = dermatProductSearchText(product);
-            return key && !excludedKeys.has(key) && matchers.some(matcher => matcher(text, product));
-        });
-    }
-
-    function dermatBuildRoutine(type, selectedProduct, products = dermatAllProducts) {
-        const availableProducts = mergeDermatProducts(type, products);
-        if (dermatBrightTopics.has(type)) {
-            const serum = availableProducts.find(product => dermatCatalogKey(product) === 'biowallice-skarstat-face-serums');
-            const moisturizer = availableProducts.find(product => dermatCatalogKey(product) === 'nivis-labs-hydrofresh-hydrating-light-moisturiser-lotion')
-                || availableProducts.find(product => /^moisturi[sz]er$/i.test(product.type || ''));
-            const sunscreen = availableProducts.find(product => /\bsunscreen\b/i.test(product.type || product.name || ''));
-
-            return [
-                { label: 'CLEANSER', product: selectedProduct },
-                { label: 'SERUM', product: serum },
-                { label: 'MOISTURIZER', product: moisturizer },
-                { label: 'SUNSCREEN', product: sunscreen }
-            ].filter(item => item.product);
+    function dermatAddCardToCart(...cards) {
+        if (!cards.length || !window.NivisCart) return;
+        for (const card of cards) {
+            const product = window.NivisCart.fromCard(card);
+            if (product) window.NivisCart.add(product, 1);
         }
-
-        const selectedKey = dermatProductKey(selectedProduct);
-        const usedKeys = new Set(selectedKey ? [selectedKey] : []);
-        const routine = [];
-
-        const cleanser = dermatFindProduct(availableProducts, [
-            text => text.includes('cleanser') || text.includes('face wash') || text.includes('face-wash')
-        ], usedKeys);
-        if (cleanser) {
-            routine.push({
-                label: 'CLEANSER',
-                product: cleanser
-            });
-            usedKeys.add(dermatProductKey(cleanser));
-        }
-
-        if (selectedProduct) {
-            routine.push({
-                label: 'TREATMENT',
-                product: selectedProduct
-            });
-        }
-
-        const moisturizer = dermatFindProduct(availableProducts, [
-            text => text.includes('moisturizer') || text.includes('moisturiser') || text.includes('cream')
-        ], usedKeys);
-        if (moisturizer) {
-            routine.push({
-                label: 'MOISTURIZER',
-                product: moisturizer
-            });
-            usedKeys.add(dermatProductKey(moisturizer));
-        }
-
-        const sunscreen = dermatFindProduct(availableProducts, [
-            text => text.includes('sunscreen') || text.includes('spf') || text.includes('sun protection')
-        ], usedKeys);
-        if (sunscreen) {
-            routine.push({
-                label: 'SUNSCREEN',
-                product: sunscreen
-            });
-        }
-
-        return routine;
-    }
-
-    function dermatRoutineDoctor(type) {
-        return 'Nivis Labs International';
-    }
-
-    function dermatAddCardToCart(card) {
-        if (!card || !window.NivisCart) return;
-
-        const product = window.NivisCart.fromCard(card);
-        if (!product) return;
-
-        window.NivisCart.add(product, 1);
 
         const drawer = document.getElementById('cartDrawer');
         if (drawer && window.bootstrap) {
@@ -1027,314 +853,161 @@ foreach (['all', 'acne', 'anti-ageing', 'dehydration', 'grey-hair', 'thin-hair',
         }
     }
 
+    function dermatSelectedSteps() {
+        return Array.from(document.querySelectorAll('#dermatRoutineDetails [data-routine-toggle]:checked'),
+            checkbox => checkbox.closest('.dermat-routine-step'));
+    }
+
     function dermatUpdateRoutineSummary() {
-        const activeItems = dermatCurrentRoutine.filter(item => item.active !== false);
-        const total = activeItems.reduce((sum, item) => sum + dermatPriceNumber(item.product), 0);
-        const oldTotal = total ? Math.round(total / 0.72) : 0;
-        const save = oldTotal - total;
+        const { format, referencePrice } = window.NivisPricing;
+        const selected = dermatSelectedSteps();
+        const prices = selected.map(card => Number(card.dataset.price));
+        const total = prices.reduce((sum, price) => sum + Math.round(price * 100), 0) / 100;
+        const oldTotal = prices.reduce((sum, price) => sum + Math.round(referencePrice(price) * 100), 0) / 100;
+        const count = selected.length;
 
-        const countEl = document.getElementById('dermatRoutineCount');
-        const oldEl = document.getElementById('dermatRoutineOld');
-        const totalEl = document.getElementById('dermatRoutineTotal');
-        const saveEl = document.getElementById('dermatRoutineSave');
-        const offerEl = document.getElementById('dermatRoutineOffer');
-
-        if (countEl) countEl.textContent = `${activeItems.length} items selected`;
-        if (oldEl) oldEl.textContent = oldTotal ? `Rs. ${oldTotal.toLocaleString('en-IN')}` : '';
-        if (totalEl) totalEl.textContent = `Rs. ${total.toLocaleString('en-IN')}`;
-        if (saveEl) saveEl.textContent = `You save Rs. ${save.toLocaleString('en-IN')}`;
-        if (offerEl) offerEl.textContent = `Buy ${activeItems.length} @ Rs. ${total.toLocaleString('en-IN')}`;
+        document.getElementById('dermatRoutineCount').textContent = `${count} item${count === 1 ? '' : 's'} selected`;
+        document.getElementById('dermatRoutineOld').textContent = count ? format(oldTotal) : '';
+        document.getElementById('dermatRoutineTotal').textContent = format(total);
+        document.getElementById('dermatRoutineSave').textContent = count ? `You save ${format(oldTotal - total)}` : '';
+        const button = document.querySelector('#dermatRoutineDetails .dermat-complete-cart');
+        button.disabled = !count;
+        button.textContent = count === dermatRoutine.steps.length ? 'ADD COMPLETE ROUTINE' : 'ADD SELECTED TO CART';
     }
 
-    function dermatSetRoutineFromProduct(type, selectedProduct) {
-        dermatCurrentRoutine = dermatBuildRoutine(type, selectedProduct).map(item => ({
-            product: item.product,
-            label: item.label,
-            active: true
-        }));
-    }
+    function toggleDermatRoutine(selectionCard) {
+        const details = document.getElementById('dermatRoutineDetails');
+        const selectedProduct = dermatRoutine?.choices[selectionCard.dataset.dermatSelect];
+        if (!details || !selectedProduct) return;
 
-    function renderDermatRoutineMode(type, visibleProducts, selectedProductIndex = 0, includeChoices = false) {
-        const contentArea = document.getElementById('routine-content');
-        const hint = document.getElementById('dermatResultHint');
-        const selectedProduct = visibleProducts[selectedProductIndex] || visibleProducts[0];
-        if (!contentArea || !selectedProduct) return;
+        const shouldClose = selectionCard.classList.contains('active');
+        document.querySelectorAll('#routine-content [data-dermat-select]').forEach(card => {
+            const active = !shouldClose && card === selectionCard;
+            card.classList.toggle('active', active);
+            const select = card.querySelector('button.dermat-select-pill');
+            select.setAttribute('aria-expanded', String(active));
+            select.setAttribute('aria-label', `${active ? 'Close routine for' : 'Select'} ${card.dataset.productName}`);
+            select.textContent = active ? 'Close' : 'Select';
+        });
 
-        dermatSetRoutineFromProduct(type, selectedProduct);
-        const choicesHtml = includeChoices ?
-            `<div class="dermat-products-grid dermat-choice-grid text-start">${visibleProducts.map((product, index) => dermatProductCard(product, index, index === selectedProductIndex)).join('')}</div>` :
-            '';
-        if (hint) {
-            hint.textContent = 'Selected product and related routine:';
+        details.hidden = shouldClose;
+        if (shouldClose) {
+            details.replaceChildren();
+            selectionCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            return;
         }
-        const routineConcern = dermatBrightTopics.get(type) || selectedProduct.displayConcern || selectedProduct.concern || selectedProduct.category || 'Skincare';
 
-        contentArea.innerHTML = `
-            ${choicesHtml}
-
+        details.innerHTML = `
             <div class="dermat-routine-card">
                 <div class="dermat-routine-head">
                     <div class="dermat-brand-mark">NIVIS<br>LABS</div>
                     <div>
-                        <div class="dermat-routine-doctor">${escapeDermatHtml(dermatRoutineDoctor(type))}</div>
-                        <div class="dermat-routine-tag">ROUTINE FOR ${escapeDermatHtml(routineConcern.toUpperCase())}</div>
+                        <div class="dermat-routine-doctor">Nivis Labs International</div>
+                        <div class="dermat-routine-tag">ROUTINE FOR ${escapeDermatHtml(dermatRoutine.title.toUpperCase())}</div>
                     </div>
                 </div>
                 <div class="dermat-routine-body">
-                    ${dermatCurrentRoutine.map((item, index) => dermatRoutineItem(index + 1, item, item.label || 'PRODUCT')).join('')}
+                    ${dermatRoutine.steps.map((item, index) => dermatRoutineItem(item, index, selectedProduct)).join('')}
                 </div>
-                <div class="dermat-routine-summary">
-                    <span id="dermatRoutineCount">4 items selected</span>
+                <div class="dermat-routine-summary" aria-live="polite">
+                    <span id="dermatRoutineCount"></span>
                     <span class="dermat-routine-old" id="dermatRoutineOld"></span>
-                    <strong id="dermatRoutineTotal">Rs. 0</strong>
+                    <strong id="dermatRoutineTotal"></strong>
                 </div>
-                <div class="dermat-routine-saving"><span id="dermatRoutineOffer"></span> <em id="dermatRoutineSave"></em></div>
-                <button class="dermat-complete-cart" type="button">ADD COMPLETE ROUTINE</button>
+                <div class="dermat-routine-saving" id="dermatRoutineSave"></div>
+                <button class="dermat-complete-cart" type="button"></button>
                 <div class="dermat-routine-individual">or add products individually</div>
             </div>
         `;
 
         dermatUpdateRoutineSummary();
-    }
-
-    function renderDermatProductChoices(type, visibleProducts) {
-        const contentArea = document.getElementById('routine-content');
-        const hint = document.getElementById('dermatResultHint');
-        if (!contentArea) return;
-
-        visibleProducts = dedupeDermatProducts(visibleProducts);
-        dermatCurrentType = type;
-        dermatVisibleProducts = visibleProducts;
-        dermatCurrentRoutine = [];
-
-        if (hint) {
-            hint.textContent = 'Choose a product to build your routine:';
-        }
-
-        contentArea.innerHTML = `
-            <div class="dermat-products-grid dermat-choice-grid text-start">
-                ${visibleProducts.map((product, index) => dermatProductCard(product, index)).join('')}
-            </div>
-        `;
-    }
-
-    // Drop repeats: same id/sku, same product name, or same image file (even if hosted under a different folder).
-    function dedupeDermatProducts(products) {
-        const seen = new Set();
-
-        return (products || []).filter(product => {
-            const idKey = String(product.id || product.sku || product.urlKey || product.url_key || '').trim().toLowerCase();
-            const nameKey = String(product.name || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-            const image = String(dermatProductImage(product) || '').split(/[?#]/)[0];
-            const imageFile = image.split('/').pop().toLowerCase();
-            const imageKey = imageFile && !imageFile.startsWith('product.') ? imageFile : '';
-
-            const keys = [
-                idKey && `id:${idKey}`,
-                nameKey && `name:${nameKey}`,
-                imageKey && `img:${imageKey}`
-            ].filter(Boolean);
-
-            if (!keys.length || keys.some(key => seen.has(key))) return false;
-            keys.forEach(key => seen.add(key));
-            return true;
-        });
-    }
-
-    function mergeDermatProducts(type, products) {
-        return dedupeDermatProducts((products || []).filter(dermatHasNivisImage));
-    }
-
-    function dermatConcernProductsFromAll(type, products) {
-        const concernAliases = {
-            acne: ['acne', 'pimple', 'breakout', 'salicylic'],
-            pigmentation: ['pigmentation', 'brightening', 'vitamin c', 'alpha arbutin', 'depigmentation'],
-            'acne-marks': ['acne mark', 'acne marks', 'blemish', 'spot correcting'],
-            'dark-spots': ['dark spot', 'dark spots', 'pigmentation', 'alpha arbutin'],
-            'anti-ageing': ['anti ageing', 'anti aging', 'wrinkle', 'retinol', 'bakuchiol', 'peptide'],
-            dehydration: ['dehydration', 'hydrating', 'hyaluronic', 'ceramide', 'moisture'],
-            'sun-protection': ['sunscreen', 'spf', 'sun protection'],
-            'grey-hair': ['grey hair', 'gray hair', 'premature greying', 'hair color'],
-            'thin-hair': ['thin hair', 'hair volume', 'hair growth', 'hair density'],
-            'hair-fall': ['hair fall', 'hair loss', 'alopecia', 'scalp', 'anti hair fall'],
-            dandruff: ['dandruff', 'dry scalp', 'scalp']
-        };
-        const aliases = concernAliases[type] || [type.replace(/-/g, ' ')];
-
-        return mergeDermatProducts(type, products).filter(product => {
-            const text = dermatProductSearchText(product);
-            return aliases.some(alias => text.includes(alias));
-        });
-    }
-
-    function renderDermatProducts(type, products) {
-        const contentArea = document.getElementById('routine-content');
-        if (!contentArea) return;
-
-        let visibleProducts = dermatConcernProductsFromAll(type, products);
-        if (!visibleProducts.length) {
-            visibleProducts = mergeDermatProducts(type, products);
-        }
-
-        if (!visibleProducts.length) {
-            visibleProducts = dermatFallbackProducts(type);
-        }
-
-        dermatCurrentType = type;
-        dermatVisibleProducts = visibleProducts;
-        renderDermatProductChoices(type, visibleProducts);
-    }
-
-    function dermatCatalogKey(product) {
-        return String(product.urlKey || product.url_key || '').trim().toLowerCase();
+        details.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     async function loadDermatProducts(type) {
         const requestId = ++dermatRequestId;
         const contentArea = document.getElementById('routine-content');
         if (!contentArea) return;
-
-        const category = dermatBrightTopics.has(type) ? 'all' : (dermatCategoryMap[type] || type);
-        contentArea.innerHTML = homeConcernProducts.has(category) ? '' : `
-            <div class="text-center py-4">
-                <div class="spinner-border text-dark" role="status"></div>
+        dermatRoutine = null;
+        contentArea.innerHTML = `
+            <div class="text-center py-4" role="status">
+                <div class="spinner-border text-dark"></div>
                 <p class="mt-2 mb-0">Loading products...</p>
             </div>
         `;
 
-        try {
-            if (dermatBrightTopics.has(type)) {
-                const products = await loadHomeConcernProducts(category);
-                if (requestId !== dermatRequestId) return;
+        // Reuse the homepage catalogue. Only request separate categories if a pick is missing.
+        const category = {
+            pigmentation: 'anti-ageing', // Nivis Glow Face Serum
+            'acne-marks': 'acne',
+            'dark-spots': 'sunscreen'
+        }[type] || type;
+        const products = await loadHomeConcernProducts('all').catch(() => []);
+        if (requestId !== dermatRequestId) return;
 
-                const faceWash = products.find(product => dermatCatalogKey(product) === 'nivis-bright-glutathione-vit-c-face-wash');
-                if (!faceWash) {
-                    contentArea.innerHTML = '<p class="text-center">Nivis Bright Face Wash is currently unavailable.</p>';
-                    return;
-                }
-
-                dermatAllProducts = products;
-                renderDermatProductChoices(type, [{ ...faceWash, name: 'Nivis Bright Face Wash' }]);
-                return;
-            }
-
-            if (dermatAssignedTopics.has(type)) {
-                const products = await loadHomeConcernProducts(category);
-                if (requestId !== dermatRequestId) return;
-
-                dermatAllProducts = products;
-                dermatVisibleProducts = products;
-                dermatCurrentRoutine = [];
-                if (products.length) {
-                    renderDermatProductChoices(type, products);
-                } else {
-                    contentArea.innerHTML = '<p class="text-center">No products in this category yet.</p>';
-                }
-                return;
-            }
-
-            const [categoryProducts, allProducts] = await Promise.all([
-                loadHomeConcernProducts(category),
-                loadHomeConcernProducts('all')
+        let routine = buildHomeSkinRoutine(type, products, homeConcernProducts.get(category));
+        if (routine.choices.length < 2) {
+            // EverShop assigns both the bright face wash and Korean night cream to Brightening.
+            const [assigned, brightening] = await Promise.all([
+                loadHomeConcernProducts(category).catch(() => []),
+                type === 'acne' || type === 'dehydration' ? [] : loadHomeConcernProducts('brightening').catch(() => [])
             ]);
             if (requestId !== dermatRequestId) return;
-            dermatAllProducts = mergeDermatProducts('all', allProducts.length ? allProducts : categoryProducts);
-            const matchedProducts = dermatConcernProductsFromAll(type, dermatAllProducts);
-            renderDermatProducts(type, categoryProducts.length ? categoryProducts.concat(matchedProducts) : matchedProducts);
-        } catch (error) {
-            if (requestId !== dermatRequestId) return;
-            if (dermatAssignedTopics.has(type) || dermatBrightTopics.has(type)) {
-                contentArea.innerHTML = '<p class="text-center">Unable to load products right now.</p>';
-                return;
-            }
-            renderDermatProducts(type, []);
+            routine = buildHomeSkinRoutine(type, [...products, ...brightening], assigned);
         }
-    }
-
-    function showDermatRoutine(type, element, index = 1) {
-        const results = document.getElementById('dermat-results');
-        const shouldClose = dermatCurrentType === type && results && results.style.display !== 'none';
-        document.querySelectorAll('.dermat-routine-section .concern-card').forEach(card => {
-            card.classList.remove('active-dermat');
-        });
-
-        if (shouldClose) {
-            ++dermatRequestId;
-            results.style.display = 'none';
-            dermatCurrentType = '';
-            dermatVisibleProducts = [];
-            dermatCurrentRoutine = [];
-            const contentArea = document.getElementById('routine-content');
-            if (contentArea) contentArea.innerHTML = '';
+        dermatRoutine = routine;
+        if (!dermatRoutine.choices.length) {
+            contentArea.innerHTML = '<p class="text-center" role="status">No products available for this concern right now.</p>';
             return;
         }
 
-        dermatSelectedIndex = index;
-        dermatCurrentType = type;
-        if (results) results.style.display = '';
+        contentArea.innerHTML = `
+            <div class="dermat-products-grid dermat-choice-grid text-start">
+                ${dermatRoutine.choices.map((product, index) => dermatProductCard(product, index)).join('')}
+            </div>
+            <div id="dermatRoutineDetails" hidden></div>
+        `;
+        contentArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
 
-        if (element) {
-            element.querySelector('.concern-card')?.classList.add('active-dermat');
-        }
-
-        loadDermatProducts(type);
-        document.getElementById('routine-content')?.scrollIntoView({
-            behavior: 'smooth',
-            block: 'nearest'
+    function showDermatRoutine(type, element) {
+        const results = document.getElementById('dermat-results');
+        const shouldClose = dermatCurrentType === type;
+        document.querySelectorAll('#dermatConcernRow .concern-item').forEach(item => {
+            const active = !shouldClose && item === element;
+            item.setAttribute('aria-expanded', String(active));
+            item.querySelector('.concern-card').classList.toggle('active-dermat', active);
         });
+
+        results.style.display = shouldClose ? 'none' : '';
+        dermatCurrentType = shouldClose ? '' : type;
+        if (shouldClose) {
+            ++dermatRequestId;
+            dermatRoutine = null;
+            document.getElementById('routine-content').innerHTML = '';
+            return;
+        }
+        loadDermatProducts(type);
     }
 
     document.addEventListener('DOMContentLoaded', function() {
-        const dermatSection = document.querySelector('.dermat-routine-section');
-        dermatSection?.addEventListener('click', function(event) {
+        const content = document.getElementById('routine-content');
+        content.addEventListener('change', function(event) {
+            const checkbox = event.target.closest('[data-routine-toggle]');
+            if (!checkbox) return;
+            checkbox.closest('.dermat-routine-step').classList.toggle('inactive', !checkbox.checked);
+            dermatUpdateRoutineSummary();
+        });
+
+        content.addEventListener('click', function(event) {
+            if (event.target.closest('a')) return;
             const selectionCard = event.target.closest('[data-dermat-select]');
-            if (selectionCard && !event.target.closest('.dermat-product-details-link')) {
-                const selectedIndex = Number(selectionCard.dataset.dermatSelect || 0);
-                renderDermatRoutineMode(dermatCurrentType, dermatVisibleProducts, selectedIndex, true);
-                document.querySelector('.dermat-routine-card')?.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'nearest'
-                });
-                event.preventDefault();
-                return;
-            }
-
-            const toggleButton = event.target.closest('[data-routine-toggle]');
-            if (toggleButton) {
-                const index = Number(toggleButton.dataset.routineToggle || 0);
-                if (dermatCurrentRoutine[index]) {
-                    dermatCurrentRoutine[index].active = dermatCurrentRoutine[index].active === false;
-                    toggleButton.closest('.dermat-routine-step')?.classList.toggle('inactive', dermatCurrentRoutine[index].active === false);
-                    dermatUpdateRoutineSummary();
-                }
-                event.preventDefault();
-                return;
-            }
-
-            const directButton = event.target.closest('.dermat-direct-cart');
-            if (directButton) {
-                const card = directButton.closest('[data-product-id]');
-                dermatAddCardToCart(card);
-                event.preventDefault();
-                return;
-            }
-
-            const completeButton = event.target.closest('.dermat-complete-cart');
-            if (completeButton && window.NivisCart) {
-                dermatCurrentRoutine.filter(item => item.active !== false).forEach(item => {
-                    const product = item.product;
-                    window.NivisCart.add({
-                        id: dermatProductKey(product),
-                        sku: product.sku || product.productCode || product.id || '',
-                        name: product.name || 'Product',
-                        price: dermatPriceNumber(product),
-                        image: dermatProductImage(product),
-                        quantity: 1
-                    }, 1);
-                });
-                const drawer = document.getElementById('cartDrawer');
-                if (drawer && window.bootstrap) bootstrap.Offcanvas.getOrCreateInstance(drawer).show();
-                event.preventDefault();
+            if (selectionCard) {
+                toggleDermatRoutine(selectionCard);
+            } else if (event.target.closest('.dermat-direct-cart')) {
+                dermatAddCardToCart(event.target.closest('.dermat-routine-step'));
+            } else if (event.target.closest('.dermat-complete-cart')) {
+                dermatAddCardToCart(...dermatSelectedSteps());
             }
         });
         initDermatMobileSlider();
@@ -1352,10 +1025,10 @@ foreach (['all', 'acne', 'anti-ageing', 'dehydration', 'grey-hair', 'thin-hair',
                 const item = row.querySelector('.concern-item');
                 if (!item) return;
 
-                const nextLeft = row.scrollLeft + item.offsetWidth + 12;
-                const maxLeft = row.scrollWidth - row.clientWidth - 4;
+                if (dermatCurrentType || row.contains(document.activeElement)) return;
+                const maxLeft = row.scrollWidth - row.clientWidth;
                 row.scrollTo({
-                    left: nextLeft >= maxLeft ? 0 : nextLeft,
+                    left: row.scrollLeft >= maxLeft - 4 ? 0 : row.scrollLeft + item.offsetWidth + 12,
                     behavior: 'smooth'
                 });
             }, 2600);

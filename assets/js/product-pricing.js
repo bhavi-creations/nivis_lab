@@ -19,6 +19,10 @@
             maximumFractionDigits: 2
         });
     }
+    function referencePrice(value) {
+        // The catalogue price is already the selling price.
+        return Math.round(amount(value) / (1 - DISCOUNT_PERCENT / 100) * 100) / 100;
+    }
     function html(value, { showDiscount = true } = {}) {
         const price = amount(value);
         if (!price) return '';
@@ -26,8 +30,7 @@
         const current = `<span class="nivis-price-current">${format(price)}</span>`;
         if (!showDiscount) return current;
 
-        // The catalogue price is already the selling price. Work back from it to the reference price.
-        const reference = Math.round(price / (1 - DISCOUNT_PERCENT / 100) * 100) / 100;
+        const reference = referencePrice(price);
         if (!Number.isFinite(reference) || reference <= price) return current;
 
         return `<span class="nivis-price-pair">` +
@@ -35,5 +38,5 @@
             current +
             `<span class="nivis-price-off">${DISCOUNT_PERCENT}% OFF</span></span>`;
     }
-    return { amount, format, html };
+    return { amount, format, referencePrice, html };
 }));
